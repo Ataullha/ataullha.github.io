@@ -1,9 +1,9 @@
 # Portfolio and FreeBoard deployment
 
 The GitHub Pages workflow publishes this portfolio at `https://ataullha.github.io/`
-and FreeBoard at `https://ataullha.github.io/FreeBoard/`. The whiteboard icon beside
-Classroom opens the hosted application. Classroom retains its existing Google
-Drive destination.
+and FreeBoard at `https://ataullha.github.io/FreeBoard/`. The FreeBoard whiteboard
+link beside Classroom resources, in the Contact section, opens the hosted
+application. Classroom retains its existing Google Drive destination.
 
 The workflow builds FreeBoard from the public `Ataullha/FreeBoard` repository,
 runs its formatting, TypeScript, test, production-build and production-dependency
@@ -36,7 +36,25 @@ portfolio itself retains its existing content and rights notices.
 FreeBoard is published only at `/FreeBoard/`. The earlier `/FreePod/` deployment
 and its compatibility redirect have been removed from the site. The workflow
 checks that the published artifact contains no `FreePod` directory. The portfolio
-icon and source repository link to `/FreeBoard/`.
+link and source repository link to `/FreeBoard/`.
 
 Saved boards remain in the same origin's IndexedDB; removing the old deployment
 does not clear browser storage. Use the FreeBoard address for future visits.
+
+## Editing the portfolio
+
+The portfolio is plain HTML, CSS and a little JavaScript. There is no build step
+and nothing to install.
+
+- `index.html` holds all of the content. Each part of the page is a
+  `<section id="...">`.
+- `assets/style.css` and `assets/main.js` hold the styling and behaviour. The page
+  makes no third-party requests.
+- `cv/Md_Ataullha_CV.pdf` is the file behind the Download CV button. Replace it to
+  update the CV.
+- `images/portrait.jpg` is the photo in the introduction.
+- To add a publication, copy an existing `<li class="pub">` in the publications
+  list, set `data-type` to `journal`, `conference` or `preprint`, and edit the
+  text. Search, the filter counts and Copy citation pick it up automatically.
+- To preview locally, run `python3 -m http.server` in this folder and open
+  `http://localhost:8000`.

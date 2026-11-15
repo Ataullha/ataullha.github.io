@@ -1,967 +1,544 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Md. Ataullha - Academic Portfolio</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            /*  Default light theme colors */
-            --background: 255 255 255;
-            --foreground: 15 23 42;
-            --muted: 248 250 252;
-            --muted-foreground: 100 116 139;
-            --accent: 59 130 246;
-            --accent-foreground: 255 255 255;
-            --border: 226 232 240;
-        }
-
-        /*  Dark theme colors */
-        [data-theme="dark"] {
-            --background: 15 23 42;
-            --foreground: 248 250 252;
-            --muted: 30 41 59;
-            --muted-foreground: 148 163 184;
-            --accent: 59 130 246;
-            --accent-foreground: 248 250 252;
-            --border: 51 65 85;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: rgb(var(--background));
-            color: rgb(var(--foreground));
-            transition: background-color 0.3s ease, color 0.3s ease;
-        }
-
-        .text-accent {
-            color: rgb(var(--accent));
-        }
-
-        .text-muted {
-            color: rgb(var(--muted-foreground));
-        }
-
-        .bg-muted {
-            background-color: rgb(var(--muted));
-        }
-
-        .border-muted {
-            border-color: rgb(var(--border));
-        }
-
-        .smooth-scroll {
-            scroll-behavior: smooth;
-        }
-
-        .fade-in {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .nav-link {
-            position: relative;
-            transition: color 0.3s ease;
-        }
-
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            bottom: -4px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background-color: rgb(var(--accent));
-            transition: width 0.3s ease;
-        }
-
-        .nav-link:hover::after,
-        .nav-link.active::after {
-            width: 100%;
-        }
-
-        .project-card {
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .project-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
-        }
-
-        [data-theme="dark"] .project-card:hover {
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
-        }
-
-        .skill-tag {
-            background-color: rgba(59, 130, 246, 0.1);
-            color: rgb(var(--accent));
-            border: 1px solid rgba(59, 130, 246, 0.2);
-        }
-
-        /*  Theme toggle button styles */
-        .theme-toggle {
-            background-color: rgb(var(--muted));
-            border: 1px solid rgb(var(--border));
-            transition: all 0.3s ease;
-        }
-
-        .theme-toggle:hover {
-            background-color: rgb(var(--accent));
-            color: rgb(var(--accent-foreground));
-        }
-
-        /*  CV upload section styles */
-        .cv-upload-area {
-            border: 2px dashed rgb(var(--border));
-            background-color: rgb(var(--muted));
-            transition: all 0.3s ease;
-        }
-
-        .cv-upload-area:hover {
-            border-color: rgb(var(--accent));
-            background-color: rgba(59, 130, 246, 0.05);
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Md. Ataullha | Lecturer in Computer Science and Engineering</title>
+  <meta name="description" content="Md. Ataullha is a Lecturer in Computer Science and Engineering at Green University of Bangladesh. Research on speech synthesis, speech recognition and language technology for low-resource languages. CV, publications and projects.">
+  <meta name="author" content="Md. Ataullha">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fdfcf9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151613" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://ataullha.github.io/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Md. Ataullha">
+  <meta property="og:description" content="Lecturer in Computer Science and Engineering at Green University of Bangladesh. Speech synthesis and language technology for low-resource languages.">
+  <meta property="og:url" content="https://ataullha.github.io/">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>
+    /* Runs before first paint: mark JS as available and restore a saved theme. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+      } catch (e) { /* storage unavailable */ }
+    })();
+  </script>
 </head>
 
-<body class="smooth-scroll">
-    <!-- Navigation -->
-    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-muted" data-theme-nav>
-        <div class="max-w-6xl mx-auto px-6 py-4">
-            <div class="flex items-center justify-between">
-                <div id="nav-name" class="text-xl font-semibold"></div>
-                <div class="hidden md:flex space-x-8">
-                    <a href="#about" class="nav-link text-sm font-medium hover:text-accent">About</a>
-                    <a href="#experience" class="nav-link text-sm font-medium hover:text-accent">Experience</a>
-                    <a href="#education" class="nav-link text-sm font-medium hover:text-accent">Education</a>
-                    <a href="#publications" class="nav-link text-sm font-medium hover:text-accent">Publications</a>
-                    <a href="#projects" class="nav-link text-sm font-medium hover:text-accent">Projects</a>
-                    <a href="#contact" class="nav-link text-sm font-medium hover:text-accent">Contact</a>
-                </div>
-                <div class="flex items-center space-x-4">
-                    <!--  Theme toggle button -->
-                    <button id="theme-toggle" class="theme-toggle p-2 rounded-lg">
-                        <svg id="sun-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z">
-                            </path>
-                        </svg>
-                        <svg id="moon-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor"
-                            viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z">
-                            </path>
-                        </svg>
-                    </button>
-                    <button id="mobile-menu-btn" class="md:hidden">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M4 6h16M4 12h16M4 18h16"></path>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </nav>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="live" class="sr-only" role="status" aria-live="polite"></div>
 
-    <!-- Mobile Menu -->
-    <div id="mobile-menu" class="fixed inset-0 z-40 bg-white/95 backdrop-blur-md hidden" data-theme-mobile>
-        <div class="flex flex-col items-center justify-center h-full space-y-8">
-            <a href="#about" class="mobile-nav-link text-xl font-medium hover:text-accent">About</a>
-            <a href="#experience" class="mobile-nav-link text-xl font-medium hover:text-accent">Experience</a>
-            <a href="#education" class="mobile-nav-link text-xl font-medium hover:text-accent">Education</a>
-            <a href="#publications" class="mobile-nav-link text-xl font-medium hover:text-accent">Publications</a>
-            <a href="#projects" class="mobile-nav-link text-xl font-medium hover:text-accent">Projects</a>
-            <a href="#contact" class="mobile-nav-link text-xl font-medium hover:text-accent">Contact</a>
-        </div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">Md. Ataullha</a>
+
+      <nav class="nav" id="site-nav" aria-label="Sections">
+        <ul class="nav-list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#publications">Publications</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#service">Service</a></li>
+          <li><a href="#honors">Honors</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button class="icon-btn theme-btn" id="theme-toggle" type="button" aria-pressed="false"
+        aria-label="Dark mode" title="Toggle dark mode">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"></circle>
+          <path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"></path>
+        </svg>
+      </button>
+      <button class="menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     </div>
+  </header>
 
-    <!-- Hero Section -->
-    <section class="min-h-screen flex items-center justify-center px-6 pt-20">
-        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-            <div class="fade-in">
-                <h1 id="hero-name" class="text-5xl md:text-6xl font-bold mb-6 text-balance"></h1>
-                <h2 id="hero-title" class="text-xl md:text-2xl text-muted mb-6"></h2>
-                <p id="hero-bio" class="text-lg text-muted leading-relaxed mb-8"></p>
-                <div class="flex flex-wrap gap-4">
-                    <a href="#contact"
-                        class="bg-accent text-accent-foreground px-6 py-3 rounded-lg font-medium hover:bg-blue-600 transition-colors">
-                        Get in Touch
-                    </a>
-                    <a href="#publications"
-                        class="border border-muted px-6 py-3 rounded-lg font-medium hover:bg-muted transition-colors">
-                        View Publications
-                    </a>
-                </div>
-            </div>
-            <div class="fade-in flex justify-center">
-                <!-- <div class="w-80 h-80 bg-muted rounded-2xl flex items-center justify-center"> -->
-                <div class="flex items-center justify-center"></div>
-                <img id="profile-photo" src="/placeholder.svg?height=320&width=320" alt="Profile Photo"
-                    class="w-full h-full object-cover rounded-2xl">
-            </div>
-        </div>
-        </div>
+  <main id="main" class="wrap">
+
+    <!-- Introduction -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-id">
+        <h1>Md. Ataullha</h1>
+        <p class="role"><strong>Lecturer</strong>, Department of CSE<br>Green University of Bangladesh, Dhaka</p>
+      </div>
+
+      <img class="hero-photo" src="images/portrait.jpg" width="560" height="700"
+        alt="Portrait of Md. Ataullha" decoding="async" fetchpriority="high">
+
+      <div class="hero-body">
+        <p class="intro">I work on speech technologies and language tools for low-resource and regional languages, currently expressive code-mixed Bangla–English text-to-speech, alongside LLM evaluation and applied machine learning. I am also an M.Eng. student at Shahjalal University of Science and Technology (SUST).</p>
+      </div>
+
+      <div class="actions">
+        <a class="btn" href="cv/Md_Ataullha_CV.pdf" download="Md_Ataullha_CV.pdf">Download CV</a>
+        <a href="mailto:ataullha00@gmail.com">Email</a>
+        <a class="ext" href="https://scholar.google.com/citations?user=N2dzzwsAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+        <a class="ext" href="https://github.com/Ataullha" target="_blank" rel="noopener">GitHub</a>
+        <a class="ext" href="https://www.linkedin.com/in/ataullha/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
     </section>
 
-    <!-- CV Download Section -->
-    <section class="py-12 px-6 bg-muted/20">
-        <div class="max-w-4xl mx-auto">
-            <div class="fade-in">
-                <h2 class="text-2xl font-bold mb-6 text-center">Curriculum Vitae</h2>
-                <div class="cv-upload-area p-8 rounded-lg text-center">
-                    <div class="flex items-center justify-center mb-4">
-                        <svg class="w-12 h-12 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
-                            </path>
-                        </svg>
-                    </div>
-                    <p class="text-lg font-medium mb-2">Download My CV</p>
-                    <p class="text-muted mb-6">Get the latest version of my academic curriculum vitae</p>
-                    <div class="flex justify-center space-x-4">
-                        <a id="cv-view-link" href="./cv/Md_Ataullha_CV.pdf" target="_blank"
-                            class="bg-accent text-accent-foreground px-6 py-3 rounded-lg font-medium hover:bg-blue-600 transition-colors inline-flex items-center">
-                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z">
-                                </path>
-                            </svg>
-                            View CV
-                        </a>
-                        <a id="cv-download-link" href="./cv/Md_Ataullha_CV.pdf" download="Md_Ataullha_CV.pdf"
-                            class="border border-muted px-6 py-3 rounded-lg font-medium hover:bg-muted transition-colors inline-flex items-center">
-                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M12 10v6m0 0l-4-4m4 4l4-4m-4 4V3"></path>
-                            </svg>
-                            Download PDF
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <!-- About -->
+    <section id="about">
+      <h2 class="section-title">About</h2>
+      <p>I am a Lecturer in the Department of Computer Science and Engineering at Green University of Bangladesh (GUB) in Dhaka, where I teach machine learning, data mining and natural language processing, and co-supervise undergraduate thesis groups. I completed my B.Sc. in Computer Science and Engineering at SUST in 2024 and am now pursuing an M.Eng. there.</p>
+      <p>My research focuses on multilingual speech technologies and accessible language tools for underrepresented communities, particularly regional and low-resource languages. My M.Eng. thesis, supervised by Prof. Dr. M. Shahidur Rahman, develops an expressive Bangla–English code-mixed text-to-speech framework with a dedicated code-mix normalization front end. My wider interests include applied machine learning, LLM evaluation, and the intersection of ecological informatics with machine learning and speech technologies.</p>
+      <p>I previously worked as an AI Engineer at Synesis IT PLC (March 2024 – February 2025), building speech and conversational systems, including a voicebot for the Bangladesh Election Commission. I aim to advance speech processing, natural language understanding and text-to-speech systems to develop accessible AI products that drive progress in technology, education, and conservation.</p>
+
+      <h3 class="subtitle">Research interests</h3>
+      <ul class="interests">
+        <li>Text-to-speech synthesis for code-mixed and low-resource Bangla</li>
+        <li>Bangla automatic speech recognition and speaker diarization</li>
+        <li>Large language model (LLM) evaluation</li>
+        <li>Low-resource machine translation</li>
+        <li>Domain-specific chatbots and voicebots</li>
+        <li>Code generation from Bangla instructions</li>
+        <li>Time series forecasting</li>
+        <li>Object detection and image classification</li>
+        <li>Dataset creation</li>
+      </ul>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="py-20 px-6">
-        <div class="max-w-4xl mx-auto">
-            <div class="fade-in">
-                <h2 class="text-3xl font-bold mb-8">About</h2>
-                <div class="prose prose-lg text-muted leading-relaxed">
-                    <p class="mb-6">
-                        I hold a B.Sc. in Computer Science and Engineering from Shahjalal University of Science and
-                        Technology (SUST)
-                        and currently work as a full-time Lecturer in the Department of Computer Science and Engineering
-                        at Green
-                        University of Bangladesh in Dhaka.
-                    </p>
-                    <p class="mb-6">
-                        With a background in AI engineering, my research focuses on multilingual speech technologies and
-                        the development
-                        of accessible language tools for underrepresented communities, particularly those involving
-                        regional and
-                        low-resource languages. My academic interests include applied machine learning, large language
-                        model (LLM)
-                        evaluation, and the intersection of ecological informatics with machine learning and speech
-                        technologies.
-                    </p>
-                    <p>
-                        I aim to advance speech processing, natural language understanding (NLU), and text-to-speech
-                        (TTS) systems
-                        to develop accessible AI products that drive progress in technology, education, and
-                        conservation.
-                    </p>
-                </div>
-            </div>
+    <!-- Experience -->
+    <section id="experience">
+      <h2 class="section-title">Experience</h2>
+
+      <h3 class="subtitle">Work</h3>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h4 class="entry-title">Lecturer, Department of CSE</h4>
+          <span class="entry-meta nowrap">Jan 2025 – Present</span>
         </div>
+        <p class="entry-sub">Green University of Bangladesh</p>
+        <ul class="bullets">
+          <li>Teaching Machine Learning, Data Mining, Natural Language Processing, Object-Oriented Programming, Operating Systems, Integrated Design Project, and Computational Thinking.</li>
+          <li>Co-supervising 10+ undergraduate thesis groups on NLP, speech processing, LLM evaluation, and applied artificial intelligence.</li>
+          <li>Advising project teams on applied AI, including development of a medical image diagnosis system.</li>
+          <li>Served as a member of the Departmental Internship Coordination Board for five consecutive semesters, supporting internship planning, coordination, and student-industry engagement.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h4 class="entry-title">AI Engineer</h4>
+          <span class="entry-meta nowrap">Mar 2024 – Feb 2025</span>
+        </div>
+        <p class="entry-sub">Synesis IT PLC</p>
+        <ul class="bullets">
+          <li>Designed an AI voicebot for the Bangladesh Election Commission (Project 105).</li>
+          <li>Enhanced Bangla-English ASR for out-of-vocabulary word handling and speaker diarization using Pyannote.</li>
+          <li>Built Azure-hosted MLM- and LLM-based conversational chatbots.</li>
+          <li>Integrated real-time Bangla-English closed captioning using ASR.</li>
+          <li>Contributed to SIT Convay denoiser improvements for speech-quality enhancement.</li>
+        </ul>
+      </article>
+
+      <h3 class="subtitle">Research</h3>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h4 class="entry-title">Expressive Code-Mixed Bangla TTS with Code-Mix Normalization <span class="qualifier">(M.Eng. Thesis)</span></h4>
+          <span class="entry-meta nowrap">Ongoing</span>
+        </div>
+        <ul class="bullets">
+          <li>Supervisor: Prof. Dr. M. Shahidur Rahman, Department of CSE, Shahjalal University of Science and Technology (SUST).</li>
+          <li>Developing an expressive Bangla-English code-mixed TTS framework that integrates a dedicated code-mix normalization front end with speech synthesis to improve handling of mixed-language text.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h4 class="entry-title">UGC-Funded Code-Mixed Bangla TTS Project</h4>
+          <span class="entry-meta nowrap">2025 – 2026</span>
+        </div>
+        <p class="entry-sub">Research Assistant, SUST</p>
+        <ul class="bullets">
+          <li>Completed the UGC-funded research project as a Research Assistant under Prof. Dr. M. Shahidur Rahman.</li>
+          <li>Contributed to the research and development of a Bangla-English code-mixed TTS pipeline, including language normalization and speech-synthesis components.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h4 class="entry-title">Low-Resource Machine Translation</h4>
+        </div>
+        <ul class="bullets">
+          <li>Implemented Transformer and Seq2Seq+LSTM models for Hajong ↔ Bangla machine translation.</li>
+        </ul>
+      </article>
     </section>
 
-    <!-- Experience Section -->
-    <section id="experience" class="py-20 px-6 bg-muted/20">
-        <div class="max-w-4xl mx-auto">
-            <div class="fade-in">
-                <h2 class="text-3xl font-bold mb-12">Experience</h2>
-                <div class="space-y-8">
-                    <div class="border-l-2 border-accent pl-6">
-                        <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-2">
-                            <h3 class="text-xl font-semibold">Lecturer</h3>
-                            <span class="text-muted text-sm">2025 — Present</span>
-                        </div>
-                        <p class="text-accent font-medium mb-2">Green University of Bangladesh</p>
-                        <p class="text-muted">
-                            Teaching courses in Machine Learning, Data Mining, Operating Systems, and Object Oriented
-                            Programming.
-                            Supervising multiple thesis groups working on AI and NLP projects.
-                        </p>
-                    </div>
+    <!-- Education -->
+    <section id="education">
+      <h2 class="section-title">Education</h2>
 
-                    <div class="border-l-2 border-muted pl-6">
-                        <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-2">
-                            <h3 class="text-xl font-semibold">AI Engineer</h3>
-                            <span class="text-muted text-sm">Sep 2024 — Mar 2025</span>
-                        </div>
-                        <p class="text-accent font-medium mb-2">Synesis IT PLC</p>
-                        <p class="text-muted">
-                            Developed low-resource chatbot systems and worked on multilingual AI solutions for
-                            underrepresented languages.
-                        </p>
-                    </div>
-
-                    <div class="border-l-2 border-muted pl-6">
-                        <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-2">
-                            <h3 class="text-xl font-semibold">NLP Engineer</h3>
-                            <span class="text-muted text-sm">Mar 2024 — Aug 2024</span>
-                        </div>
-                        <p class="text-accent font-medium mb-2">Synesis IT PLC</p>
-                        <p class="text-muted">
-                            Specialized in low-resource Automatic Speech Recognition (ASR) and callbot development for
-                            regional languages.
-                        </p>
-                    </div>
-                </div>
-            </div>
+      <article class="entry">
+        <div class="entry-head">
+          <h3 class="entry-title">Shahjalal University of Science and Technology</h3>
+          <span class="entry-meta nowrap">Oct 2025 – Ongoing</span>
         </div>
+        <p class="entry-sub">M.Eng. in Computer Science and Engineering</p>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h3 class="entry-title">Shahjalal University of Science and Technology</h3>
+          <span class="entry-meta nowrap">Feb 2019 – Feb 2024</span>
+        </div>
+        <p class="entry-sub split">
+          <span>B.Sc. in Computer Science and Engineering</span>
+          <span class="grade">CGPA: 3.74/4.00</span>
+        </p>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h3 class="entry-title">Notre Dame College, Dhaka</h3>
+          <span class="entry-meta nowrap">Jun 2016 – Jan 2018</span>
+        </div>
+        <p class="entry-sub split">
+          <span>Higher Secondary Certificate</span>
+          <span class="grade">GPA: 5.00/5.00 (Scholarship)</span>
+        </p>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h3 class="entry-title">Shamsul Hoque Khan School and College, Dhaka</h3>
+          <span class="entry-meta nowrap">Jan 2009 – Feb 2016</span>
+        </div>
+        <p class="entry-sub split">
+          <span>Secondary School Certificate</span>
+          <span class="grade">GPA: 5.00/5.00</span>
+        </p>
+      </article>
     </section>
 
-    <!-- Education Section -->
-    <section id="education" class="py-20 px-6">
-        <div class="max-w-4xl mx-auto">
-            <div class="fade-in">
-                <h2 class="text-3xl font-bold mb-12">Education</h2>
-                <div class="space-y-8">
-                    <div class="border-l-2 border-accent pl-6">
-                        <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-2">
-                            <h3 class="text-xl font-semibold">Master of Engineering (ME) in Computer Science</h3>
-                            <span class="text-muted text-sm">Oct 2025 — Onwards</span>
-                        </div>
-                        <p class="text-accent font-medium">Shahjalal University of Science and Technology</p>
-                    </div>
+    <!-- Publications -->
+    <section id="publications">
+      <h2 class="section-title">Publications</h2>
+      <p>Journal articles, conference papers and a preprint. My <a class="ext" href="https://scholar.google.com/citations?user=N2dzzwsAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a> profile lists citations.</p>
 
-                    <div class="border-l-2 border-muted pl-6">
-                        <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-2">
-                            <h3 class="text-xl font-semibold">Bachelor of Engineering (BE) in Computer Science</h3>
-                            <span class="text-muted text-sm">Feb 2019 — Dec 2024</span>
-                        </div>
-                        <p class="text-accent font-medium mb-2">Shahjalal University of Science and Technology</p>
-                        <p class="text-muted">CGPA: 3.74/4.00 (Last 4 Semesters: 3.90/4.00)</p>
-                    </div>
-
-                    <div class="border-l-2 border-muted pl-6">
-                        <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-2">
-                            <h3 class="text-xl font-semibold">Higher Secondary Certificate (HSC)</h3>
-                            <span class="text-muted text-sm">Jul 2016 — Jun 2018</span>
-                        </div>
-                        <p class="text-accent font-medium mb-2">Notre Dame College, Dhaka</p>
-                        <p class="text-muted">GPA: 5.00/5.00 - Government Scholarship for academic excellence</p>
-                    </div>
-                </div>
-            </div>
+      <div class="pub-tools">
+        <div class="search">
+          <label class="sr-only" for="pub-search">Search publications</label>
+          <input id="pub-search" type="search" placeholder="Search by title, author or venue" autocomplete="off" spellcheck="false">
         </div>
+        <div class="filters" role="group" aria-label="Filter publications by type">
+          <button class="filter" type="button" data-filter="all" aria-pressed="true">All <span class="n"></span></button>
+          <button class="filter" type="button" data-filter="journal" aria-pressed="false">Journal <span class="n"></span></button>
+          <button class="filter" type="button" data-filter="conference" aria-pressed="false">Conference <span class="n"></span></button>
+          <button class="filter" type="button" data-filter="preprint" aria-pressed="false">Preprint <span class="n"></span></button>
+        </div>
+      </div>
+      <p class="pub-count" id="pub-count" aria-live="polite"></p>
+
+      <ol class="pubs" id="pub-list" role="list">
+        <li class="pub" data-type="journal">
+          <div>
+            <p class="pub-title">End-to-End Variational Speech Synthesis for the Endangered Sylheti Nagri Language</p>
+            <p class="pub-authors"><strong>Md. Ataullha</strong>, Soumik Paul Jisun, and M. Shahidur Rahman</p>
+            <p class="pub-venue">Systems and Soft Computing, Elsevier, 2026, Article 200496</p>
+            <div class="pub-meta">
+              <span class="tag">Journal</span>
+              <a class="pub-id" href="https://doi.org/10.1016/j.sasc.2026.200496" target="_blank" rel="noopener">DOI: 10.1016/j.sasc.2026.200496</a>
+              <button class="link-btn" type="button" data-cite>Copy citation</button>
+            </div>
+          </div>
+        </li>
+
+        <li class="pub" data-type="journal">
+          <div>
+            <p class="pub-title">Mathematical Analysis and Prediction of Future Outbreak of Dengue on Time-Varying Contact Rates Using a Machine Learning Approach</p>
+            <p class="pub-authors">Md Shahidul Islam, Pabel Shahrear, Goutam Saha, <strong>Md Ataullha</strong>, and M. Shahidur Rahman</p>
+            <p class="pub-venue">Computers in Biology and Medicine, Elsevier, 2024</p>
+            <div class="pub-meta">
+              <span class="tag">Journal</span>
+              <a class="pub-id" href="https://doi.org/10.1016/j.compbiomed.2024.108707" target="_blank" rel="noopener">DOI: 10.1016/j.compbiomed.2024.108707</a>
+              <button class="link-btn" type="button" data-cite>Copy citation</button>
+            </div>
+          </div>
+        </li>
+
+        <li class="pub" data-type="conference">
+          <div>
+            <p class="pub-title">PyBangla at BLP-2025 Task 2: Enhancing Bangla-to-Python Code Generation with Iterative Self-Correction and Multilingual Agents</p>
+            <p class="pub-authors">Jahidul Islam, <strong>Md Ataullha</strong>, and Saiful Azad</p>
+            <p class="pub-venue">IJCNLP-AACL 2025</p>
+            <div class="pub-meta">
+              <span class="tag">Conference</span>
+              <button class="link-btn" type="button" data-cite>Copy citation</button>
+            </div>
+          </div>
+        </li>
+
+        <li class="pub" data-type="conference">
+          <div>
+            <p class="pub-title">Evaluating and Enhancing Large Language Models for Islamic Question Answering</p>
+            <p class="pub-authors">Md. Naimul Haque, Mostahid Hasan Fahim, M. Reza Selim, Md. Minhajul Haque, Md. Fuad Al Amin, <strong>Md Ataullha</strong>, and M. Shahidur Rahman</p>
+            <p class="pub-venue">ICCIT 2025</p>
+            <div class="pub-meta">
+              <span class="tag">Conference</span>
+              <button class="link-btn" type="button" data-cite>Copy citation</button>
+            </div>
+          </div>
+        </li>
+
+        <li class="pub" data-type="conference">
+          <div>
+            <p class="pub-title">PakhiderChobi: A Comprehensive Dataset for Real-Time Detection of Bangladeshi Birds</p>
+            <p class="pub-authors"><strong>Md Ataullha</strong>, Mushfiqur Rahman, and M. Shahidur Rahman</p>
+            <p class="pub-venue">ICCIT 2023, IEEE</p>
+            <div class="pub-meta">
+              <span class="tag">Conference</span>
+              <a class="pub-id" href="https://doi.org/10.1109/ICCIT60459.2023.10441421" target="_blank" rel="noopener">DOI: 10.1109/ICCIT60459.2023.10441421</a>
+              <button class="link-btn" type="button" data-cite>Copy citation</button>
+            </div>
+          </div>
+        </li>
+
+        <li class="pub" data-type="conference">
+          <div>
+            <p class="pub-title">BanFish: A Dataset for Classifying Common Bangladeshi Fish Species</p>
+            <p class="pub-authors"><strong>Md Ataullha</strong>, Soumik Paul Jisun, Ishrat Jahan, and Mushfiqur Rahman</p>
+            <p class="pub-venue">ICEEICT 2024, IEEE</p>
+            <div class="pub-meta">
+              <span class="tag">Conference</span>
+              <a class="pub-id" href="https://doi.org/10.1109/ICEEICT62016.2024.10534462" target="_blank" rel="noopener">DOI: 10.1109/ICEEICT62016.2024.10534462</a>
+              <button class="link-btn" type="button" data-cite>Copy citation</button>
+            </div>
+          </div>
+        </li>
+
+        <li class="pub" data-type="conference">
+          <div>
+            <p class="pub-title">BHPD-220: A Novel Dataset and EfficientNet-B0 Framework for Comprehensive Historical Place Classification in Bangladesh</p>
+            <p class="pub-authors">Md. Shajahan Apurba, Nadira Jahan Ony, Sarwar Hosen, Hasimunnahar Shanta, <strong>Md Ataullha</strong>, and M. Shahidur Rahman</p>
+            <p class="pub-venue">IEEE QPAIN, 2026</p>
+            <div class="pub-meta">
+              <span class="tag">Conference</span>
+              <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=N2dzzwsAAAAJ&amp;citation_for_view=N2dzzwsAAAAJ:2P1L_qKh6hAC" target="_blank" rel="noopener">Google Scholar</a>
+              <button class="link-btn" type="button" data-cite>Copy citation</button>
+            </div>
+          </div>
+        </li>
+
+        <li class="pub" data-type="conference">
+          <div>
+            <p class="pub-title">Structured Prompting and a Heterogeneous LLM Multi-Agent Framework for Financial Sentiment Analysis</p>
+            <p class="pub-authors">Adnan Sami Pavel, Sraboni Akhter, Asha Mony, <strong>Md Ataullha</strong>, and Muhammad Aminur Rahaman</p>
+            <p class="pub-venue">IEEE i-COSTE 2025</p>
+            <div class="pub-meta">
+              <span class="tag">Conference</span>
+              <button class="link-btn" type="button" data-cite>Copy citation</button>
+            </div>
+          </div>
+        </li>
+
+        <li class="pub" data-type="conference">
+          <div>
+            <p class="pub-title">CXR-Next: An Explainable Multi-Class Deep Learning Framework for Thoracic Disease Classification from Chest X-Rays</p>
+            <p class="pub-authors">Md Faisal Hasan, Mst Rokshanara Toma, <strong>Md Ataullha</strong>, Sharifur Rahman, and M. Shahidur Rahman</p>
+            <p class="pub-venue">IDAA 2025</p>
+            <div class="pub-meta">
+              <span class="tag">Conference</span>
+              <button class="link-btn" type="button" data-cite>Copy citation</button>
+            </div>
+          </div>
+        </li>
+
+        <li class="pub" data-type="conference">
+          <div>
+            <p class="pub-title">Enhancing Code Synthesis with Bangla Instructions via Fine-Tuned Gemma-3</p>
+            <p class="pub-authors">Md. Muzahidul Islam, <strong>Md Ataullha</strong>, Sharifur Rahman, and M. Shahidur Rahman</p>
+            <p class="pub-venue">IDAA 2025</p>
+            <div class="pub-meta">
+              <span class="tag">Conference</span>
+              <button class="link-btn" type="button" data-cite>Copy citation</button>
+            </div>
+          </div>
+        </li>
+
+        <li class="pub" data-type="conference">
+          <div>
+            <p class="pub-title">D-D3N: Dropout-Regularized Deep Neural Networks for Android Malware Detection</p>
+            <p class="pub-authors">Md. Hasibul Hasan, Sourav Podder, Syed Abdullah, Saiful Azad, Saurav Chandra Das, and <strong>Md Ataullha</strong></p>
+            <p class="pub-venue">4th RAAICON</p>
+            <div class="pub-meta">
+              <span class="tag">Conference</span>
+              <button class="link-btn" type="button" data-cite>Copy citation</button>
+            </div>
+          </div>
+        </li>
+
+        <li class="pub" data-type="preprint">
+          <div>
+            <p class="pub-title">Bengali Document Layout Analysis with Detectron2</p>
+            <p class="pub-authors"><strong>Md Ataullha</strong>, Mahedi Hassan Rabby, Mushfiqur Rahman, and Tahsina Bintay Azam</p>
+            <p class="pub-venue">arXiv preprint, 2023</p>
+            <div class="pub-meta">
+              <span class="tag">Preprint</span>
+              <a class="pub-id" href="https://arxiv.org/abs/2308.13769" target="_blank" rel="noopener">arXiv:2308.13769</a>
+              <button class="link-btn" type="button" data-cite>Copy citation</button>
+            </div>
+          </div>
+        </li>
+      </ol>
+
+      <p class="pub-empty" id="pub-empty" hidden>No publications match your search. <button class="link-btn" type="button" id="pub-clear">Clear search and filters</button></p>
     </section>
 
-    <!-- Publications Section -->
-    <section id="publications" class="py-20 px-6 bg-muted/20">
-        <div class="max-w-4xl mx-auto">
-            <div class="fade-in">
-                <h2 class="text-3xl font-bold mb-12">Publications</h2>
+    <!-- Projects and skills -->
+    <section id="projects">
+      <h2 class="section-title">Projects &amp; Skills</h2>
 
-                <div class="mb-8">
-                    <h3 class="text-xl font-semibold mb-6 text-accent">Journal Publications</h3>
-                    <div class="bg-slate-800/50 p-6 rounded-lg border border-muted">
-                        <p class="text-sm text-muted mb-2">Computers in Biology and Medicine, 2024</p>
-                        <h4 class="font-semibold mb-2">
-                            Mathematical analysis and prediction of future outbreak of dengue on time-varying contact
-                            rate using machine learning approach
-                        </h4>
-                        <p class="text-muted text-sm">
-                            Md Shahidul Islam, Pabel Shahrear, Goutam Saha, <span class="text-accent">Md
-                                Ataullha</span>, and M. Shahidur Rahman
-                        </p>
-                    </div>
-                </div>
+      <h3 class="subtitle">Featured projects</h3>
 
-               <div>
-    <h3 class="text-xl font-semibold mb-6 text-accent">Publications & Proceedings</h3>
-    <div class="space-y-4">
-
-        <!-- Journal -->
-        <div class="bg-slate-800/50 p-6 rounded-lg border border-muted">
-            <p class="text-sm text-muted mb-2">Computers in Biology and Medicine, Elsevier (2024)</p>
-            <h4 class="font-semibold mb-2">
-                Mathematical Analysis and Prediction of Future Outbreak of Dengue on Time-Varying Contact Rates Using a Machine Learning Approach
-            </h4>
-            <p class="text-muted text-sm">
-                Md Shahidul Islam, Pabel Shahrear, Goutam Saha,
-                <span class="text-accent">Md Ataullha</span>, and M. Shahidur Rahman
-            </p>
-            <p class="text-xs text-muted mt-1">
-                DOI: 10.1016/j.compbiomed.2024.108707
-            </p>
+      <article class="entry">
+        <div class="entry-head">
+          <h4 class="entry-title"><a href="https://github.com/Ataullha/Freshman-Utilities" target="_blank" rel="noopener">Freshman Utilities</a></h4>
+          <span class="entry-meta">Java, Firebase, Google Directions API</span>
         </div>
+        <ul class="bullets">
+          <li>Android app to facilitate campus navigation and info sharing for freshmen.</li>
+          <li>Implemented signup, verification, profile management, FAQ, map navigation, and media uploads.</li>
+        </ul>
+      </article>
 
-        <!-- ICCIT 2023 -->
-        <div class="bg-slate-800/50 p-6 rounded-lg border border-muted">
-            <p class="text-sm text-muted mb-2">ICCIT 2023 · IEEE</p>
-            <h4 class="font-semibold mb-2">
-                PakhiderChobi: A Comprehensive Dataset for Real-Time Detection of Bangladeshi Birds
-            </h4>
-            <p class="text-muted text-sm">
-                <span class="text-accent">Md Ataullha</span>, Mushfiqur Rahman, and M. Shahidur Rahman
-            </p>
-            <p class="text-xs text-muted mt-1">
-                DOI: 10.1109/ICCIT60459.2023.10441421
-            </p>
+      <article class="entry">
+        <div class="entry-head">
+          <h4 class="entry-title"><a href="https://github.com/Ataullha/CourseTrackr-online_course_management_system" target="_blank" rel="noopener">CourseTrackr</a></h4>
+          <span class="entry-meta">Java, Servlet, JSP, MySQL</span>
         </div>
+        <ul class="bullets">
+          <li>Web-based course management system with admin, teacher, and student roles.</li>
+          <li>Implemented course registration, listing, and management modules.</li>
+        </ul>
+      </article>
 
-        <!-- ICEEICT 2024 -->
-        <div class="bg-slate-800/50 p-6 rounded-lg border border-muted">
-            <p class="text-sm text-muted mb-2">ICEEICT 2024 · IEEE</p>
-            <h4 class="font-semibold mb-2">
-                BanFish: A Dataset for Classifying Common Bangladeshi Fish Species
-            </h4>
-            <p class="text-muted text-sm">
-                <span class="text-accent">Md Ataullha</span>, Soumik Paul Jisun, Ishrat Jahan, and Mushfiqur Rahman
-            </p>
-            <p class="text-xs text-muted mt-1">
-                DOI: 10.1109/ICEEICT62016.2024.10534462
-            </p>
+      <article class="entry">
+        <div class="entry-head">
+          <h4 class="entry-title"><a href="https://github.com/Ataullha/QuesTek-Pro" target="_blank" rel="noopener">QuesTek Pro</a></h4>
+          <span class="entry-meta">Java, JavaFX, Text Files</span>
         </div>
+        <ul class="bullets">
+          <li>Desktop quiz application with admin verification and CSV result export.</li>
+        </ul>
+      </article>
 
-        <!-- arXiv -->
-        <div class="bg-slate-800/50 p-6 rounded-lg border border-muted">
-            <p class="text-sm text-muted mb-2">arXiv Preprint (2023)</p>
-            <h4 class="font-semibold mb-2">
-                Bengali Document Layout Analysis with Detectron2
-            </h4>
-            <p class="text-muted text-sm">
-                <span class="text-accent">Md Ataullha</span>, Mahedi Hassan Rabby, Mushfiqur Rahman, and Tahsina Bintay Azam
-            </p>
-            <p class="text-xs text-muted mt-1">
-                arXiv:2308.13769
-            </p>
+      <h3 class="subtitle">Technical skills</h3>
+      <dl class="skills">
+        <dt>Languages</dt>
+        <dd>Python, C/C++, Java, JavaScript, SQL</dd>
+        <dt>Frameworks</dt>
+        <dd>PyTorch, TensorFlow, FastAPI, React, Android</dd>
+        <dt>Tools</dt>
+        <dd>Git, Linux, Azure, Firebase, Pandas, Scikit-learn</dd>
+        <dt>Soft skills</dt>
+        <dd>Project Management, Time Management</dd>
+      </dl>
+    </section>
+
+    <!-- Leadership and service -->
+    <section id="service">
+      <h2 class="section-title">Academic Leadership &amp; Service</h2>
+      <ul class="rich">
+        <li><strong>Founding Deputy Moderator &amp; Head Coach</strong>, Green University Competitive Programming Community (GUBCPC). Built and led the university’s competitive programming training through regular problem-solving sessions and contest preparation, helping GUB rank <strong>2nd among private universities</strong> and <strong>11th nationally</strong> on the July 2026 Bangladesh programming leaderboard.</li>
+        <li><strong>ICPC Coach</strong>, 2025 ICPC Asia Dhaka Regional Contest. Coached a GUB team that qualified for the <strong>onsite regional round</strong> and earned an <strong>Honorable Mention</strong> (December 2025).</li>
+        <li><strong>Reviewer</strong>, ICCIT (2024, 2025, 2026) and ICECTE 2026.</li>
+        <li><strong>Co-organizer</strong>, co-located workshop at STI 2025.</li>
+        <li><strong>Judge</strong>, Hack The AI National Hackathon.</li>
+        <li><strong>Organizer</strong>, Deep Learning Enigma 1.0 Competition, SUST CSE Carnival 2024.</li>
+        <li><strong>Project Member</strong>, HEAT Project, Green University of Bangladesh (BDResNET).</li>
+        <li><strong>Research Assistant</strong>, Code-Mixed Bangla TTS Project, SUST.</li>
+        <li><strong>Grant Writing:</strong> Contributed to multiple research-grant proposals submitted to <strong>UGC</strong> and <strong>RTP</strong> as a research assistant and project member.</li>
+        <li><strong>Student Mentorship:</strong> Currently mentoring 3+ undergraduate research teams on TTS, LLM evaluation, and low-resource NMT; previously mentored teams on regional audio classification and ethnic-language TTS.</li>
+      </ul>
+    </section>
+
+    <!-- Certifications and achievements -->
+    <section id="honors">
+      <h2 class="section-title">Certifications &amp; Achievements</h2>
+
+      <h3 class="subtitle">Professional certification</h3>
+      <p><strong>Certificate in Teaching and Learning (CTL)</strong>, Center of Excellence for Teaching &amp; Learning (CETL), Green University of Bangladesh, Spring 2026. Professional development program on course design, outcome-based education, assessment, and student-centered teaching. <em>(Cert. No. CETL/CTL29/2026/021)</em></p>
+
+      <h3 class="subtitle">Achievements</h3>
+      <ul class="rich">
+        <li>Kaggle Notebook Expert (1×). <a class="ext" href="https://www.kaggle.com/ataullhasaim" target="_blank" rel="noopener">Kaggle Profile</a></li>
+        <li>Top 6% in DL Sprint 3.0, BUET CSE Fest 2024; Top 10% in DL Sprint 2.0, BUET CSE Fest 2023.</li>
+        <li>Top 28% in the Bengali.AI Speech Recognition Competition.</li>
+        <li>Awarded General Grade Government Scholarship for HSC excellence.</li>
+        <li>Participated in ICT Ministry-sponsored training on UE4-based mobile game and app development.</li>
+      </ul>
+    </section>
+
+    <!-- Contact and references -->
+    <section id="contact">
+      <h2 class="section-title">Contact</h2>
+      <p>I’m always interested in discussing research collaborations, academic opportunities, or innovative AI projects in low-resource language technologies.</p>
+
+      <dl class="contact">
+        <dt>Email</dt>
+        <dd>
+          <a href="mailto:ataullha00@gmail.com">ataullha00@gmail.com</a>
+          <button class="link-btn" type="button" data-copy="ataullha00@gmail.com">Copy address</button>
+        </dd>
+        <dt>Phone</dt>
+        <dd><a href="tel:+8801879093418">+880-1879-093418</a></dd>
+        <dt>Location</dt>
+        <dd>Dhaka, Bangladesh</dd>
+        <dt>Profiles</dt>
+        <dd>
+          <a class="ext" href="https://scholar.google.com/citations?user=N2dzzwsAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+          <a class="ext" href="https://github.com/Ataullha" target="_blank" rel="noopener">GitHub</a>
+          <a class="ext" href="https://www.linkedin.com/in/ataullha/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="ext" href="https://www.kaggle.com/ataullhasaim" target="_blank" rel="noopener">Kaggle</a>
+        </dd>
+        <dt>Teaching</dt>
+        <dd>
+          <a class="ext" href="https://drive.google.com/drive/folders/1QbEy4uw0_rb6Ky7zBQwojZA8cfYV_0Xj?usp=sharing" target="_blank" rel="noopener">Classroom resources</a>
+          <a class="ext" href="/FreeBoard/" target="_blank" rel="noopener">FreeBoard whiteboard</a>
+        </dd>
+      </dl>
+
+      <h3 class="subtitle">References</h3>
+      <div class="refs">
+        <div class="ref">
+          <p class="ref-name">Dr. Mohammad Shahidur Rahman</p>
+          <p>Professor, Department of CSE</p>
+          <p>Shahjalal University of Science and Technology</p>
+          <p>Thesis supervisor and mentor</p>
+          <p><a href="mailto:rahmanms@sust.edu">rahmanms@sust.edu</a></p>
         </div>
-
-        <!-- IEEE Robotics -->
-        <div class="bg-slate-800/50 p-6 rounded-lg border border-muted">
-            <p class="text-sm text-muted mb-2">
-                4th IEEE International Conference on Robotics, Automation, AI & IoT
-            </p>
-            <h4 class="font-semibold mb-2">
-                D-D3N: Dropout-Regularized Deep Neural Networks for Android Malware Detection
-            </h4>
-            <p class="text-muted text-sm">
-                Md. Hasibul Hasan, Sourav Podder, Syed Abdullah, Saiful Azad,
-                Saurav Chandra Das, and <span class="text-accent">Md Ataullha</span>
-            </p>
+        <div class="ref">
+          <p class="ref-name">Dr. Md. Saiful Azad</p>
+          <p>Professor and Dean, Department of CSE</p>
+          <p>Green University of Bangladesh</p>
+          <p><a href="mailto:saiful@cse.green.edu.bd">saiful@cse.green.edu.bd</a></p>
         </div>
+      </div>
+    </section>
 
-        <!-- IDAA 2025 -->
-        <div class="bg-slate-800/50 p-6 rounded-lg border border-muted">
-            <p class="text-sm text-muted mb-2">IDAA 2025</p>
-            <h4 class="font-semibold mb-2">
-                CXR-Next: An Explainable Multi-Class Deep Learning Framework for Thoracic Disease Classification from Chest X-Rays
-            </h4>
-            <p class="text-muted text-sm">
-                Md Faisal Hasan, Mst Rokshanara Toma, <span class="text-accent">Md Ataullha</span>,
-                Sharifur Rahman, and M. Shahidur Rahman
-            </p>
-        </div>
+  </main>
 
-        <!-- IDAA 2025 -->
-        <div class="bg-slate-800/50 p-6 rounded-lg border border-muted">
-            <p class="text-sm text-muted mb-2">IDAA 2025</p>
-            <h4 class="font-semibold mb-2">
-                Enhancing Code Synthesis with Bangla Instructions via Fine-Tuned Gemma-3
-            </h4>
-            <p class="text-muted text-sm">
-                Md. Muzahidul Islam, <span class="text-accent">Md Ataullha</span>,
-                Sharifur Rahman, and M. Shahidur Rahman
-            </p>
-        </div>
-
-        <!-- ICCIT 2025 -->
-        <div class="bg-slate-800/50 p-6 rounded-lg border border-muted">
-            <p class="text-sm text-muted mb-2">ICCIT 2025</p>
-            <h4 class="font-semibold mb-2">
-                Evaluating and Enhancing Large Language Models for Islamic Question Answering
-            </h4>
-            <p class="text-muted text-sm">
-                Md. Naimul Haque, Mostahid Hasan Fahim, M. Reza Selim, Md. Minhajul Haque,
-                Md. Fuad Al Amin, <span class="text-accent">Md Ataullha</span>, and M. Shahidur Rahman
-            </p>
-        </div>
-
-        <!-- IJCNLP-AACL 2025 -->
-        <div class="bg-slate-800/50 p-6 rounded-lg border border-muted">
-            <p class="text-sm text-muted mb-2">IJCNLP-AACL 2025</p>
-            <h4 class="font-semibold mb-2">
-                PyBangla at BLP-2025 Task 2: Enhancing Bangla-to-Python Code Generation with Iterative Self-Correction and Multilingual Agents
-            </h4>
-            <p class="text-muted text-sm">
-                Jahidul Islam, <span class="text-accent">Md Ataullha</span>, and Saiful Azad
-            </p>
-        </div>
-
-        <!-- IEEE i-COSTE 2025 -->
-        <div class="bg-slate-800/50 p-6 rounded-lg border border-muted">
-            <p class="text-sm text-muted mb-2">IEEE i-COSTE 2025</p>
-            <h4 class="font-semibold mb-2">
-                Structured Prompting and a Heterogeneous LLM Multi-Agent Framework for Financial Sentiment Analysis
-            </h4>
-            <p class="text-muted text-sm">
-                Adnan Sami Pavel, Sraboni Akhter, Asha Mony,
-                <span class="text-accent">Md Ataullha</span>, and Muhammad Aminur Rahaman
-            </p>
-        </div>
-
+  <footer class="footer">
+    <div class="wrap">
+      <p>&copy; <span id="year">2025–2026</span> Md. Ataullha. All rights reserved.</p>
     </div>
-</div>
+  </footer>
 
+  <a class="to-top" href="#top" aria-label="Back to top">&uarr; Top</a>
 
-                        <div class="bg-slate-800/50 p-6 rounded-lg border border-muted">
-                            <p class="text-sm text-muted mb-2">arXiv 2023</p>
-                            <h4 class="font-semibold mb-2">
-                                Bengali Document Layout Analysis with Detectron2
-                            </h4>
-                            <p class="text-muted text-sm">
-                                <span class="text-accent">Md Ataullha</span>, Mahedi Hassan Rabby, Mushfiqur Rahman,
-                                Tahsina Bintay Azam
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="mt-8 text-center">
-                    <a href="https://scholar.google.com/citations?user=N2dzzwsAAAAJ&hl=en" target="_blank"
-                        class="inline-flex items-center text-accent hover:underline">
-                        View Google Scholar Profile
-                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                        </svg>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="py-20 px-6">
-        <div class="max-w-6xl mx-auto">
-            <div class="fade-in">
-                <h2 class="text-3xl font-bold mb-12">Featured Projects</h2>
-                <div class="grid md:grid-cols-2 gap-8">
-                    <div class="project-card bg-slate-800/50 p-6 rounded-lg border border-muted">
-                        <h3 class="text-xl font-semibold mb-3">StarGaze BD</h3>
-                        <p class="text-muted mb-4">
-                            A web application for identifying prominent Bangladeshi personalities from photos using
-                            machine learning and deep learning.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="skill-tag px-3 py-1 rounded-full text-xs">Random Forest</span>
-                            <span class="skill-tag px-3 py-1 rounded-full text-xs">CNN</span>
-                            <span class="skill-tag px-3 py-1 rounded-full text-xs">Flask</span>
-                            <span class="skill-tag px-3 py-1 rounded-full text-xs">JavaScript</span>
-                        </div>
-                        <a href="#" class="text-accent hover:underline text-sm">View Project →</a>
-                    </div>
-
-                    <div class="project-card bg-slate-800/50 p-6 rounded-lg border border-muted">
-                        <h3 class="text-xl font-semibold mb-3">Freshman Utilities</h3>
-                        <p class="text-muted mb-4">
-                            An Android app designed to assist university freshmen with campus navigation and resource
-                            sharing.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="skill-tag px-3 py-1 rounded-full text-xs">Java</span>
-                            <span class="skill-tag px-3 py-1 rounded-full text-xs">Firebase</span>
-                            <span class="skill-tag px-3 py-1 rounded-full text-xs">Google API</span>
-                            <span class="skill-tag px-3 py-1 rounded-full text-xs">Jsoup</span>
-                        </div>
-                        <a href="#" class="text-accent hover:underline text-sm">View Project →</a>
-                    </div>
-
-                    <div class="project-card bg-slate-800/50 p-6 rounded-lg border border-muted">
-                        <h3 class="text-xl font-semibold mb-3">CourseTrackr</h3>
-                        <p class="text-muted mb-4">
-                            A web-based course management system featuring role-based access for admins, teachers, and
-                            students.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="skill-tag px-3 py-1 rounded-full text-xs">Java</span>
-                            <span class="skill-tag px-3 py-1 rounded-full text-xs">Servlet</span>
-                            <span class="skill-tag px-3 py-1 rounded-full text-xs">JSP</span>
-                            <span class="skill-tag px-3 py-1 rounded-full text-xs">MySQL</span>
-                        </div>
-                        <a href="#" class="text-accent hover:underline text-sm">View Project →</a>
-                    </div>
-
-                    <div class="project-card bg-slate-800/50 p-6 rounded-lg border border-muted">
-                        <h3 class="text-xl font-semibold mb-3">QuesTek Pro</h3>
-                        <p class="text-muted mb-4">
-                            A JavaFX-based desktop application for conducting and managing multiple-choice quizzes with
-                            admin verification.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="skill-tag px-3 py-1 rounded-full text-xs">Java</span>
-                            <span class="skill-tag px-3 py-1 rounded-full text-xs">JavaFX</span>
-                            <span class="skill-tag px-3 py-1 rounded-full text-xs">File I/O</span>
-                        </div>
-                        <a href="#" class="text-accent hover:underline text-sm">View Project →</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Research Interests -->
-    <section class="py-20 px-6 bg-muted/20">
-        <div class="max-w-4xl mx-auto">
-            <div class="fade-in">
-                <h2 class="text-3xl font-bold mb-8">Research Interests</h2>
-                <p class="text-muted mb-8">
-                    My research explores innovative applications of Artificial Intelligence in low-resource
-                    environments, with a strong emphasis on:
-                </p>
-                <div class="grid md:grid-cols-2 gap-6">
-                    <div class="space-y-3">
-                        <div class="flex items-center space-x-3">
-                            <div class="w-2 h-2 bg-accent rounded-full"></div>
-                            <span>Large Language Models (LLMs)</span>
-                        </div>
-                        <div class="flex items-center space-x-3">
-                            <div class="w-2 h-2 bg-accent rounded-full"></div>
-                            <span>Bangla Speaker Diarization</span>
-                        </div>
-                        <div class="flex items-center space-x-3">
-                            <div class="w-2 h-2 bg-accent rounded-full"></div>
-                            <span>Bangla Automatic Speech Recognition (ASR)</span>
-                        </div>
-                        <div class="flex items-center space-x-3">
-                            <div class="w-2 h-2 bg-accent rounded-full"></div>
-                            <span>Bangla Text-to-Speech Synthesis (TTS)</span>
-                        </div>
-                        <div class="flex items-center space-x-3">
-                            <div class="w-2 h-2 bg-accent rounded-full"></div>
-                            <span>Machine-learning-driven AI products</span>
-                        </div>
-                    </div>
-                    <div class="space-y-3">
-                        <div class="flex items-center space-x-3">
-                            <div class="w-2 h-2 bg-accent rounded-full"></div>
-                            <span>Domain Specific Chatbot</span>
-                        </div>
-                        <div class="flex items-center space-x-3">
-                            <div class="w-2 h-2 bg-accent rounded-full"></div>
-                            <span>Time Series Forecasting</span>
-                        </div>
-                        <div class="flex items-center space-x-3">
-                            <div class="w-2 h-2 bg-accent rounded-full"></div>
-                            <span>Object Detection</span>
-                        </div>
-                        <div class="flex items-center space-x-3">
-                            <div class="w-2 h-2 bg-accent rounded-full"></div>
-                            <span>Dataset Creation</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="py-20 px-6">
-        <div class="max-w-4xl mx-auto text-center">
-            <div class="fade-in">
-                <h2 class="text-3xl font-bold mb-8">Get in Touch</h2>
-                <p class="text-muted text-lg mb-12">
-                    I'm always interested in discussing research collaborations, academic opportunities,
-                    or innovative AI projects in low-resource language technologies.
-                </p>
-
-                <div class="grid md:grid-cols-3 gap-8 mb-12">
-                    <div class="bg-muted/50 p-6 rounded-lg border border-muted">
-                        <h3 class="font-semibold mb-4">Contact Information</h3>
-                        <div class="text-left space-y-2">
-                            <div class="flex items-center space-x-2">
-                                <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
-                                    </path>
-                                </svg>
-                                <a id="contact-email" href="#" class="text-accent hover:underline text-sm"></a>
-                            </div>
-                            <div class="flex items-center space-x-2">
-                                <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z">
-                                    </path>
-                                </svg>
-                                <a id="contact-phone" href="#" class="text-accent hover:underline text-sm"></a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="bg-muted/50 p-6 rounded-lg border border-muted">
-                        <h3 class="font-semibold mb-4">Academic Supervisor</h3>
-                        <div class="text-left space-y-2">
-                            <p id="supervisor-name" class="font-medium"></p>
-                            <p id="supervisor-title" class="text-muted text-sm"></p>
-                            <p id="supervisor-institution" class="text-muted text-sm"></p>
-                            <a id="supervisor-email" href="#" class="text-accent hover:underline text-sm"></a>
-                        </div>
-                    </div>
-
-                    <div class="bg-muted/50 p-6 rounded-lg border border-muted">
-                        <h3 class="font-semibold mb-4">Current Position</h3>
-                        <div class="text-left space-y-2">
-                            <p id="current-title" class="font-medium"></p>
-                            <p id="current-department" class="text-muted text-sm"></p>
-                            <p id="current-institution" class="text-muted text-sm"></p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-4" aria-label="Profile and teaching links">
-                    <a id="google-scholar-link" href="https://scholar.google.com/citations?user=N2dzzwsAAAAJ&hl=en"
-                        target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" title="Google Scholar"
-                        class="inline-flex h-11 w-11 items-center justify-center rounded-lg text-muted hover:text-accent transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
-                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                            <path
-                                d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z" />
-                        </svg>
-                    </a>
-                    <a id="github-link" href="https://github.com/Ataullha" target="_blank"
-                        rel="noopener noreferrer" aria-label="GitHub" title="GitHub"
-                        class="inline-flex h-11 w-11 items-center justify-center rounded-lg text-muted hover:text-accent transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
-                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                            <path
-                                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                        </svg>
-                    </a>
-                    <a id="teaching-link"
-                        href="https://drive.google.com/drive/folders/1QbEy4uw0_rb6Ky7zBQwojZA8cfYV_0Xj?usp=sharing"
-                        target="_blank" rel="noopener noreferrer" aria-label="Classroom resources" title="Classroom resources"
-                        class="inline-flex h-11 w-11 items-center justify-center rounded-lg text-muted hover:text-accent transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"
-                            fill="currentColor">
-                            <path
-                                d="M20 3H4a2 2 0 0 0-2 2v9h2V5h16v9h2V5a2 2 0 0 0-2-2zM11 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm-8 6v3h18v-3l-4-5H7l-4 5z" />
-                        </svg>
-
-                    </a>
-                    <a id="whiteboard-link" href="/FreeBoard/" target="_blank" rel="noopener noreferrer"
-                        aria-label="Open FreeBoard whiteboard" title="FreeBoard whiteboard"
-                        class="inline-flex h-11 w-11 items-center justify-center rounded-lg text-muted hover:text-accent transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
-                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <rect x="3" y="3" width="18" height="13" rx="2"></rect>
-                            <path d="M8 21l4-5 4 5M12 3V1M7 12l2.5-.5L15 6l-2-2-5.5 5.5L7 12zM16 12h2"></path>
-                        </svg>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="py-8 px-6 border-t border-muted">
-        <div class="max-w-4xl mx-auto text-center text-muted">
-            <p>&copy; 2025 Md. Ataullha. All Rights Reserved.</p>
-        </div>
-    </footer>
-
-    <script>
-        //  Theme toggle functionality
-        const themeToggle = document.getElementById('theme-toggle');
-        const sunIcon = document.getElementById('sun-icon');
-        const moonIcon = document.getElementById('moon-icon');
-        const html = document.documentElement;
-        const nav = document.querySelector('[data-theme-nav]');
-        const mobileMenu = document.querySelector('[data-theme-mobile]');
-
-        // Set default light theme
-        let currentTheme = 'light';
-
-        function updateTheme() {
-            if (currentTheme === 'dark') {
-                html.setAttribute('data-theme', 'dark');
-                nav.className = nav.className.replace('bg-white/80', 'bg-slate-900/80');
-                mobileMenu.className = mobileMenu.className.replace('bg-white/95', 'bg-slate-900/95');
-                sunIcon.classList.add('hidden');
-                moonIcon.classList.remove('hidden');
-            } else {
-                html.removeAttribute('data-theme');
-                nav.className = nav.className.replace('bg-slate-900/80', 'bg-white/80');
-                mobileMenu.className = mobileMenu.className.replace('bg-slate-900/95', 'bg-white/95');
-                sunIcon.classList.remove('hidden');
-                moonIcon.classList.add('hidden');
-            }
-        }
-
-        themeToggle.addEventListener('click', () => {
-            currentTheme = currentTheme === 'light' ? 'dark' : 'light';
-            updateTheme();
-            localStorage.setItem('theme', currentTheme);
-        });
-
-        // Load saved theme
-        const savedTheme = localStorage.getItem('theme');
-        if (savedTheme) {
-            currentTheme = savedTheme;
-            updateTheme();
-        }
-
-        // Mobile menu toggle
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-
-        // Close mobile menu when clicking on links
-        document.querySelectorAll('.mobile-nav-link').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-            });
-        });
-
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-
-        // Fade in animation on scroll
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.fade-in').forEach(el => {
-            observer.observe(el);
-        });
-
-        // Active navigation link highlighting
-        const sections = document.querySelectorAll('section[id]');
-        const navLinks = document.querySelectorAll('.nav-link');
-
-        window.addEventListener('scroll', () => {
-            let current = '';
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                const sectionHeight = section.clientHeight;
-                if (scrollY >= sectionTop - 200) {
-                    current = section.getAttribute('id');
-                }
-            });
-
-            navLinks.forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('href') === `#${current}`) {
-                    link.classList.add('active');
-                }
-            });
-        });
-
-        // Typing animation for hero section
-        const heroTitle = document.querySelector('h1');
-        if (heroTitle) {
-            const text = heroTitle.textContent;
-            heroTitle.textContent = '';
-            let i = 0;
-
-            const typeWriter = () => {
-                if (i < text.length) {
-                    heroTitle.textContent += text.charAt(i);
-                    i++;
-                    setTimeout(typeWriter, 100);
-                }
-            };
-
-            setTimeout(typeWriter, 500);
-        }
-
-        //  Load profile data from JSON file
-        async function loadProfileData() {
-            try {
-                const response = await fetch('/data/profile.json');
-                const data = await response.json();
-
-                // Update navigation
-                document.getElementById('nav-name').textContent = data.personal.name;
-
-                // Update hero section
-                document.getElementById('hero-name').textContent = data.personal.name;
-                document.getElementById('hero-title').textContent = data.personal.title;
-                document.getElementById('hero-bio').textContent = data.personal.bio;
-                document.getElementById('profile-photo').src = data.personal.photo;
-                document.getElementById('profile-photo').alt = data.personal.name;
-
-                // Update CV links
-                document.getElementById('cv-view-link').href = data.personal.cv;
-                document.getElementById('cv-download-link').href = data.personal.cv;
-
-                // Update contact information
-                document.getElementById('contact-email').href = `mailto:${data.personal.contact.email}`;
-                document.getElementById('contact-email').textContent = data.personal.contact.email;
-                document.getElementById('contact-phone').href = `tel:${data.personal.contact.phone}`;
-                document.getElementById('contact-phone').textContent = data.personal.contact.phone;
-
-                // Update supervisor information
-                document.getElementById('supervisor-name').textContent = data.supervisor.name;
-                document.getElementById('supervisor-title').textContent = data.supervisor.title;
-                document.getElementById('supervisor-institution').textContent = data.supervisor.institution;
-                document.getElementById('supervisor-email').href = `mailto:${data.supervisor.email}`;
-                document.getElementById('supervisor-email').textContent = data.supervisor.email;
-
-                // Update current position
-                document.getElementById('current-title').textContent = data.currentPosition.title;
-                document.getElementById('current-department').textContent = data.currentPosition.department;
-                document.getElementById('current-institution').textContent = data.currentPosition.institution;
-
-                // Update social links
-                document.getElementById('google-scholar-link').href = data.personal.social.googleScholar;
-                document.getElementById('github-link').href = data.personal.social.github;
-                document.getElementById('teaching-link').href = data.personal.social.teaching;
-
-            } catch (error) {
-                console.error('Error loading profile data:', error);
-            }
-        }
-
-        // Load profile data when page loads
-        document.addEventListener('DOMContentLoaded', loadProfileData);
-    </script>
+  <script src="assets/main.js" defer></script>
 </body>
-
 </html>
