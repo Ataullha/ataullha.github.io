@@ -630,7 +630,7 @@ html:not(.js) .verse { display: none; }
 }
 
 .section-body { min-width: 0; }
-.section-body > p { max-width: 42rem; }
+.section-body > p { max-width: 42rem; text-wrap: pretty; }
 .section-body > p + p { margin-top: 1.05rem; }
 .section-body .lead {
   font-size: clamp(1.25rem, 1.12rem + 0.55vw, 1.5rem);
