@@ -502,6 +502,7 @@ html:not(.js) .pub-count { display: none; }
   border: 1px solid var(--rule);
   border-radius: 2px;
 }
+.pub-note { color: var(--muted); }
 
 .link-btn {
   padding: 0;

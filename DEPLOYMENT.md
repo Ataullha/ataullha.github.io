@@ -56,5 +56,8 @@ and nothing to install.
 - To add a publication, copy an existing `<li class="pub">` in the publications
   list, set `data-type` to `journal`, `conference` or `preprint`, and edit the
   text. Search, the filter counts and Copy citation pick it up automatically.
+  Put an accepted but unpublished paper's status at the end of its venue line,
+  for example `(to appear)`. A note that should show on the page but stay out of
+  the copied citation goes in a `<span class="pub-note">` beside the tag.
 - To preview locally, run `python3 -m http.server` in this folder and open
   `http://localhost:8000`.
