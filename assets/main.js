@@ -28,6 +28,37 @@
   var year = $('year');
   if (year) year.textContent = '2025–' + new Date().getFullYear();
 
+  /* ---------- Local time in Dhaka (decorative chip on the portrait) ---------- */
+  var clock = $('local-time');
+  if (clock) {
+    var clockFormat = null;
+    try {
+      clockFormat = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Dhaka', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+      });
+    } catch (e) { clockFormat = null; }
+
+    var tick = function () {
+      if (!clockFormat) return;
+      var text = clockFormat.format(new Date());
+      clock.textContent = text;
+      clock.setAttribute('datetime', text);
+    };
+
+    if (clockFormat) {
+      tick();
+      /* Re-draw on the minute, not on a fixed interval, so it never lags. */
+      var schedule = function () {
+        var wait = 60000 - (Date.now() % 60000) + 50;
+        window.setTimeout(function () { tick(); schedule(); }, wait);
+      };
+      schedule();
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) tick(); });
+    } else if (clock.parentNode) {
+      clock.parentNode.hidden = true;
+    }
+  }
+
   /* ---------- Theme ---------- */
   var themeBtn = $('theme-toggle');
   var darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
@@ -192,6 +223,10 @@
     var clear = $('pub-clear');
     var type = 'all';
 
+    /* The headline number in the hero is simply how many entries are listed. */
+    var statPubs = $('stat-pubs');
+    if (statPubs) statPubs.textContent = String(items.length);
+
     var read = function (li, selector) {
       var el = li.querySelector(selector);
       return el ? el.textContent.replace(/\s+/g, ' ').trim() : '';
@@ -267,6 +302,49 @@
 
     apply();
   }
+
+  /* ---------- Fade-in on scroll ----------
+     Only elements that start below the fold are given .reveal, and only when the
+     visitor has not asked for reduced motion, so nothing is ever hidden that the
+     reader can already see. The effect is opacity and transform only: no layout
+     shift. If anything goes wrong the class is simply never added. */
+  (function () {
+    if (!('IntersectionObserver' in window)) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    var targets = [].slice.call(document.querySelectorAll(
+      '.section-head, .group-title, .about-text, .glance, .interests, .entry, .project, .skills > .card, ' +
+      '.cards-2 > .card, .pub-wrap > .pub-intro, .pub-tools, .contact-main, .link-card, .ref'
+    ));
+    var below = window.innerHeight;
+    var seen = [];
+
+    targets.forEach(function (node) {
+      if (seen.indexOf(node) !== -1) return;
+      seen.push(node);
+      if (node.getBoundingClientRect().top < below) return;
+      var siblings = node.parentNode ? [].filter.call(node.parentNode.children, function (n) {
+        return n.tagName === node.tagName && n.className === node.className;
+      }) : [node];
+      node.style.setProperty('--i', String(Math.min(siblings.indexOf(node), 4)));
+      node.classList.add('reveal');
+    });
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+
+    [].forEach.call(document.querySelectorAll('.reveal'), function (node) { io.observe(node); });
+
+    /* Printing and find-in-page must never meet hidden text. */
+    window.addEventListener('beforeprint', function () {
+      [].forEach.call(document.querySelectorAll('.reveal'), function (node) { node.classList.add('in'); });
+    });
+  })();
 
   /* ---------- Verse of the day ----------
      assets/verses.js lists the verses in a fixed, shuffled order. The verse for a

@@ -1,84 +1,134 @@
-# Portfolio and FreeBoard deployment
+# Portfolio and FreeBoard: hosting and maintenance
 
-The GitHub Pages workflow publishes this portfolio at `https://ataullha.github.io/`
-and FreeBoard at `https://ataullha.github.io/FreeBoard/`. The FreeBoard whiteboard
-link beside Classroom resources, in the Contact section, opens the hosted
-application. Classroom retains its existing Google Drive destination.
+This repository is the whole website. GitHub Pages serves it as it is: the portfolio
+at `https://ataullha.github.io/` and the FreeBoard whiteboard at
+`https://ataullha.github.io/FreeBoard/`. There is no build step for the portfolio and
+no workflow to run.
 
-The workflow builds FreeBoard from the `Ataullha/FreeBoard` repository, runs its
-formatting, TypeScript, test, production-build and production-dependency checks,
-and copies the static output into `FreeBoard/`. Its relative asset URLs, manifest
-and service-worker scope support that subdirectory. FreeBoard itself needs no
-backend or runtime CDN.
+## How it is published
 
-## Publish changes
+- **Settings → Pages → Build and deployment → Source: "Deploy from a branch",
+  Branch: `main`, folder `/ (root)`.** Merging or pushing to `main` publishes the
+  site within a minute or two. The run called "pages build and deployment" under
+  **Actions** is GitHub's own and is the one to check if a change does not appear.
+- `.nojekyll` (an empty file in the root) stops Pages from running Jekyll. Without it
+  GitHub would silently drop every file whose name starts with an underscore, and
+  FreeBoard has some (for example `FreeBoard/assets/_commonjsHelpers-….js`), so the
+  whiteboard would load blank. Do not delete it.
+- Do not switch the Pages source to "GitHub Actions" unless you also add a workflow
+  that deploys the site; with no workflow, nothing is published.
 
-- A push to this repository's `main` branch rebuilds and publishes the portfolio
-  and the latest FreeBoard `main` branch.
-- After a change made only in `Ataullha/FreeBoard`, open this repository's
-  **Actions → Publish portfolio and FreeBoard → Run workflow**. Use `main`, or a
-  reviewed FreeBoard tag or commit, in `freeboard_ref`.
-- GitHub Pages settings must use **GitHub Actions** as the publishing source.
-- Build jobs have read permissions. Only the deployment job can publish Pages;
-  GitHub supplies its short-lived deployment token.
+**Why the old workflow is gone.** Until December 2026 a workflow (`pages.yml`) checked
+out the `Ataullha/FreeBoard` repository during every deployment, built it, and
+published it next to the portfolio. That repository is private, and the checkout step
+sent no credentials, so from 16 November 2026 every run failed at that step. The
+portfolio kept being published only because Pages had an earlier successful build,
+and `/FreeBoard/` was missing. FreeBoard is now committed here as a finished build
+(next section), so nothing depends on a private repository at publishing time.
 
-**FreeBoard must be readable by the workflow.** The "Check out FreeBoard" step
-sends no credentials, so it works only while `Ataullha/FreeBoard` is public. If
-that repository is private, the step fails and nothing is published, not even the
-portfolio. The fixes are to make the repository public, or to give the checkout a
-read-only token: create a fine-grained personal access token with **Contents:
-read** on `Ataullha/FreeBoard` only, store it as the Actions secret
-`FREEBOARD_TOKEN`, and add `token: ${{ secrets.FREEBOARD_TOKEN }}` to that
-checkout step's `with:` block.
+## FreeBoard
 
-Existing visitors receive a FreeBoard update through **Save & restart**. Saved
-boards use browser storage on this website origin and survive application-cache
-updates. Visitors should download editable backups for important boards.
+FreeBoard is an offline-first whiteboard (React and Excalidraw) that runs entirely in
+the browser: no backend and no runtime CDN. Its relative asset URLs, manifest and
+service worker are scoped to `/FreeBoard/`. It is linked from the introduction (the
+row of profile links) and from the Contact section.
 
-FreeBoard's source, license, setup and verification report live in the
-[`Ataullha/FreeBoard`](https://github.com/Ataullha/FreeBoard) repository. The
-portfolio itself retains its existing content and rights notices.
+The copy in `FreeBoard/` is a production build of
+[`Ataullha/FreeBoard`](https://github.com/Ataullha/FreeBoard), commit `bdf2d2f`
+(21 October 2026, the latest `main` on 9 December 2026). `scripts/freeboard-source.txt`
+records the exact commit and the build date.
 
-## Application address
+**To update FreeBoard.** Needs Node 22.12 or newer and npm.
 
-FreeBoard is published only at `/FreeBoard/`. The earlier `/FreePod/` deployment
-and its compatibility redirect have been removed from the site. The workflow
-checks that the published artifact contains no `FreePod` directory. The portfolio
-link and source repository link to `/FreeBoard/`.
+```bash
+git clone https://github.com/Ataullha/FreeBoard ../FreeBoard-src   # or `git pull` in an existing checkout
+scripts/update-freeboard.sh ../FreeBoard-src
+git add FreeBoard scripts/freeboard-source.txt .nojekyll
+git commit -m "Update FreeBoard"
+```
 
-Saved boards remain in the same origin's IndexedDB; removing the old deployment
-does not clear browser storage. Use the FreeBoard address for future visits.
+The script runs FreeBoard's own checks (formatting, TypeScript, tests, production
+build and `npm audit --omit=dev --audit-level=high`), replaces `FreeBoard/` with the
+new build, removes the `_headers` file that only Cloudflare and Netlify understand,
+keeps `.nojekyll` in place and rewrites `scripts/freeboard-source.txt`. If the audit
+reports high or critical advisories it stops without changing anything; after you have
+judged that they do not affect the built app, run it again with
+`ALLOW_AUDIT_FAILURE=1`.
+
+**Advisories on the current build.** When this build was made the audit reported two
+advisories in FreeBoard's dependencies: `cross-spawn` (critical, a Windows-only
+problem in command-line tooling that is not part of the shipped browser bundle) and
+`dompurify` up to 3.4.18 (high, in an option, `SAFE_FOR_TEMPLATES`, that the bundle
+never turns on). The build was therefore published with `ALLOW_AUDIT_FAILURE=1`. The
+proper fix is `npm audit fix` in the FreeBoard repository, a commit there, and then
+running the script again.
+
+Each build adds about 24 MB to this repository, and Git keeps every earlier build, so
+update it when FreeBoard actually changes rather than routinely.
+
+Visitors who already have FreeBoard installed receive an update through **Save &
+restart**. Saved boards live in the browser storage of this website's origin and
+survive application-cache updates; visitors should still download editable backups of
+boards that matter. FreeBoard's source, licence, setup and verification report are in
+its own repository. FreeBoard is published only at `/FreeBoard/`; the earlier
+`/FreePod/` address has been removed.
 
 ## Editing the portfolio
 
-The portfolio is plain HTML, CSS and a little JavaScript. There is no build step
-and nothing to install. The page makes no third-party requests: fonts, scripts and
-images are all served from this repository.
+The portfolio is plain HTML, CSS and a little JavaScript. Nothing needs installing.
+The page makes no third-party requests: fonts, scripts and images are all served from
+this repository.
 
 - `index.html` holds all of the content. Each part of the page is a
-  `<section id="...">`.
-- `assets/style.css` holds the styling: light and dark themes, the responsive
-  layout, a print stylesheet and support for reduced motion, high contrast and
-  forced-colour modes. Colours and spacing are custom properties near the top.
-- `assets/main.js` holds the behaviour: theme toggle, menu, current-section
-  highlight, publication search and filters, copy buttons and the verse of the day.
+  `<section id="...">`, and the numbers 01 to 08 in the section headings are drawn by
+  CSS, so adding or removing a section renumbers the rest.
+- `assets/style.css` holds the styling: the light and dark themes (colours, spacing
+  and fonts are custom properties at the top), the responsive layout, a print
+  stylesheet, and support for reduced motion, high contrast and forced-colour modes.
+- `assets/main.js` holds the behaviour: the theme toggle, the menu, the current-section
+  highlight and progress bar, the fade-in of sections as they scroll into view, the
+  publication search, filters and Copy citation buttons, the Dhaka clock on the
+  portrait, the publication count in the introduction and the verse of the day.
+  Everything except the verse of the day also works without JavaScript.
 - `cv/Md_Ataullha_CV.pdf` is the file behind the Download CV button. Replace it to
   update the CV.
-- `images/portrait-240|480|800.webp` and `.jpg` are the photo in the introduction,
-  cropped from `images/profile.jpg`. Add a matching set of sizes if you change the
-  photo, and keep the `srcset` lists in `index.html` (the preload link and the
-  `<picture>`) in step.
+- The introduction's three numbers: "Publications" is counted from the publication
+  list automatically; "10+" thesis groups and "3" venues reviewed for are typed into
+  the `.stats` list in `index.html`.
+- **The portrait** is an illustration, not a photograph. `images/ataullha.png` is the
+  full-size master (2:3, transparent background). The page loads two sets of WebP
+  files cut from it: `ataullha-400.webp`, `-800.webp` and `-1024.webp` (the whole
+  portrait, shown from 960px up) and `ataullha-wide-512.webp`, `-768.webp` and
+  `-1024.webp` (a head-and-shoulders crop, shown below 960px, where the frame is a
+  short 5:4 window). The crop roughly halves the download on phones with sharp
+  screens. The frame behind the portrait (the soft blue gradient) is drawn by
+  `.art-frame` in the stylesheet, which is why the image can stay transparent in both
+  themes. To change the portrait, replace `images/ataullha.png` with a new 2:3 master
+  and run
+
+  ```bash
+  pip install pillow
+  python3 scripts/make-portrait-sizes.py
+  ```
+
+  which rewrites all six WebP files. If the new picture sits differently in the frame,
+  adjust the crop rows at the top of that script and the `object-position` rules on
+  `.art-frame img` in `style.css`. The `<picture>` in the introduction, the two preload
+  links in the `<head>` and the `image` field in the JSON-LD block name these files, so
+  only touch them if you change the file names or sizes. The earlier real photograph
+  is no longer used or shipped; it only survives in the Git history.
 - `images/og-image.jpg` (1200 × 630) is the preview shown when the site is shared.
-  `favicon.svg`, `favicon.ico` and `apple-touch-icon.png` are the icons.
+  `favicon.svg`, `favicon.ico` and `apple-touch-icon.png` are the icons (a white "A" with
+  a blue crossbar on a dark square; the SVG switches to a light square in dark mode).
 - `robots.txt` and `sitemap.xml` describe the site to search engines, and `404.html`
   is the page GitHub Pages shows for an unknown address.
 - To add a publication, copy an existing `<li class="pub">` in the publications
   list, set `data-type` to `journal`, `conference` or `preprint`, set the year in
-  `.pub-year`, and edit the text. Search, the filter counts and Copy citation pick
-  it up automatically. Put an accepted but unpublished paper's status at the end of
-  its venue line, for example `(to appear)`. A note that should show on the page
-  but stay out of the copied citation goes in a `<span class="pub-note">` beside
-  the tag.
+  `.pub-year`, and edit the text. Search, the filter counts, the headline count and
+  Copy citation pick it up automatically. Put an accepted but unpublished paper's
+  status at the end of its venue line, for example `(to appear)`. A note that should
+  show on the page but stay out of the copied citation goes in a
+  `<span class="pub-note">` beside the tag.
 - To preview locally, run `python3 -m http.server` in this folder and open
   `http://localhost:8000`.
 
@@ -130,13 +180,14 @@ which verse falls on every future date; that is harmless, just not predictable.
 **Arabic font.** The text is set in Amiri Quran (`assets/fonts/amiri-quran-400.woff2`),
 which carries the full set of Quranic marks and the ayah-end medallion. The page
 waits briefly for it before showing the verse, so the text does not appear in a
-fallback font and then jump.
+fallback font and then jump. The verse card reserves a little less than the height of a
+typical verse (`--verse-body-min` in `style.css`), so the sections below move only
+slightly when the verse is filled in and there is no empty gap under a short verse.
 
 ## Fonts
 
-Newsreader (headings and text), Source Sans 3 (buttons, labels and other interface
-elements) and Amiri Quran (Arabic) are served from `assets/fonts/` as WOFF2 files,
-used unmodified. All three are
-licensed under the SIL Open Font License 1.1; the licence text is in
+Geist (text and headings), Geist Mono (labels, numbers and code-style details) and
+Amiri Quran (Arabic) are served from `assets/fonts/` as WOFF2 files, used unmodified.
+All three are licensed under the SIL Open Font License 1.1; the licence text is in
 `assets/fonts/OFL.txt`. `style.css` declares a size-adjusted local fallback for each
 Latin face so the layout does not shift while the web fonts load.

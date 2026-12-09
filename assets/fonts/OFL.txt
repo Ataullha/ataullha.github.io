@@ -4,16 +4,17 @@ Fonts used by this site
 All fonts are self-hosted (no request to any third party is made when the page
 loads) and are licensed under the SIL Open Font License, Version 1.1, which is
 reproduced below. The files are the unmodified WOFF2 builds distributed by
-Google Fonts / Fontsource; they were only renamed.
+Fontsource (Latin subsets); they were only renamed.
 
-  newsreader-400.woff2, newsreader-400-italic.woff2, newsreader-600.woff2
-    Newsreader (Latin subset)
-    Copyright 2020 The Newsreader Project Authors
-    (http://github.com/productiontype/Newsreader)
+  geist-var.woff2
+    Geist (variable, weight 100-900, Latin subset)
+    Copyright 2024 The Geist Project Authors
+    (https://github.com/vercel/geist-font)
 
-  source-sans-3-400.woff2, source-sans-3-600.woff2
-    Source Sans 3 (Latin subset)
-    (c) 2023 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'
+  geist-mono-var.woff2
+    Geist Mono (variable, weight 100-900, Latin subset)
+    Copyright 2024 The Geist Project Authors
+    (https://github.com/vercel/geist-font)
 
   amiri-quran-400.woff2
     Amiri Quran (Arabic subset), used for the verse of the day
