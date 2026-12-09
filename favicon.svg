@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-<style>.bg{fill:#0b0d12}.a{stroke:#ffffff}.bar{stroke:#6c9cff}@media (prefers-color-scheme:dark){.bg{fill:#f1f3f6}.a{stroke:#0b0d12}.bar{stroke:#1f5eff}}</style>
-<rect class="bg" width="64" height="64" rx="16"/>
-<path class="a" d="M17.5 47.5 32 16.5l14.5 31" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<path class="bar" d="M24.5 38h15" fill="none" stroke-width="5" stroke-linecap="round"/>
+<style>.bg{fill:#121212}.a{fill:#fbfbf9}.bar{fill:#3ec997}@media (prefers-color-scheme:dark){.bg{fill:#f0efe9}.a{fill:#121212}.bar{fill:#0b6b4b}}</style>
+<rect class="bg" width="64" height="64"/>
+<path class="a" d="M28 10H36L54 54H44L32 24.7 20 54H10Z"/>
+<path class="bar" d="M26.6 37H37.4L40.3 44H23.7Z"/>
 </svg>

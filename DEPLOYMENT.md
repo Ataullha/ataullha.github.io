@@ -79,32 +79,36 @@ The portfolio is plain HTML, CSS and a little JavaScript. Nothing needs installi
 The page makes no third-party requests: fonts, scripts and images are all served from
 this repository.
 
+**The look.** It is deliberately plain: a flat, ruled layout on warm off-white (a
+near-black in dark mode), one green accent, serif headings and every corner square.
+There are no shadows, gradients, blur, pills, badges, icons, counters or animated
+effects, and a pointer or keyboard focus only inverts a colour or draws an outline.
+`border-radius: 0` is set once for every element in the first rules of `style.css`;
+keep it that way when adding styles.
+
 - `index.html` holds all of the content. Each part of the page is a
-  `<section id="...">`, and the numbers 01 to 08 in the section headings are drawn by
-  CSS, so adding or removing a section renumbers the rest.
+  `<section id="...">` with a short title in a left column that stays in view while
+  its section scrolls past (on phones the title sits above the content).
 - `assets/style.css` holds the styling: the light and dark themes (colours, spacing
-  and fonts are custom properties at the top), the responsive layout, a print
-  stylesheet, and support for reduced motion, high contrast and forced-colour modes.
-- `assets/main.js` holds the behaviour: the theme toggle, the menu, the current-section
-  highlight and progress bar, the fade-in of sections as they scroll into view, the
-  publication search, filters and Copy citation buttons, the Dhaka clock on the
-  portrait, the publication count in the introduction and the verse of the day.
-  Everything except the verse of the day also works without JavaScript.
+  and fonts are custom properties at the top), the responsive layout, the styles for
+  visitors with JavaScript off, a print stylesheet, and support for reduced motion,
+  high contrast and forced-colour modes.
+- `assets/main.js` holds the behaviour: the theme toggle, the phone menu, the
+  current-section highlight, the publication search, filters and Copy citation
+  buttons, the Copy address button and the verse of the day. Everything except the
+  verse of the day also works without JavaScript (the search, filters and copy buttons
+  are simply left out).
 - `cv/Md_Ataullha_CV.pdf` is the file behind the Download CV button. Replace it to
   update the CV.
-- The introduction's three numbers: "Publications" is counted from the publication
-  list automatically; "10+" thesis groups and "3" venues reviewed for are typed into
-  the `.stats` list in `index.html`.
 - **The portrait** is an illustration, not a photograph. `images/ataullha.png` is the
   full-size master (2:3, transparent background). The page loads two sets of WebP
-  files cut from it: `ataullha-400.webp`, `-800.webp` and `-1024.webp` (the whole
-  portrait, shown from 960px up) and `ataullha-wide-512.webp`, `-768.webp` and
-  `-1024.webp` (a head-and-shoulders crop, shown below 960px, where the frame is a
+  files cut from it: `ataullha-480.webp`, `-800.webp` and `-1024.webp` (the whole
+  portrait, shown from 960px up in a tall 3:4 card) and `ataullha-wide-512.webp`,
+  `-768.webp` and `-1024.webp` (a head-and-shoulders crop, shown below 960px in a
   short 5:4 window). The crop roughly halves the download on phones with sharp
-  screens. The frame behind the portrait (the soft blue gradient) is drawn by
-  `.art-frame` in the stylesheet, which is why the image can stay transparent in both
-  themes. To change the portrait, replace `images/ataullha.png` with a new 2:3 master
-  and run
+  screens. The flat tan panel behind the portrait is drawn by `.art-frame` in the
+  stylesheet, which is why the image can stay transparent in both themes. To change
+  the portrait, replace `images/ataullha.png` with a new 2:3 master and run
 
   ```bash
   pip install pillow
@@ -113,22 +117,25 @@ this repository.
 
   which rewrites all six WebP files. If the new picture sits differently in the frame,
   adjust the crop rows at the top of that script and the `object-position` rules on
-  `.art-frame img` in `style.css`. The `<picture>` in the introduction, the two preload
+  `.art-frame img` in `style.css` (8% from the top on wide screens, 0% below 960px, so
+  the hair is never cut off). The `<picture>` in the introduction, the two preload
   links in the `<head>` and the `image` field in the JSON-LD block name these files, so
   only touch them if you change the file names or sizes. The earlier real photograph
   is no longer used or shipped; it only survives in the Git history.
-- `images/og-image.jpg` (1200 × 630) is the preview shown when the site is shared.
-  `favicon.svg`, `favicon.ico` and `apple-touch-icon.png` are the icons (a white "A" with
-  a blue crossbar on a dark square; the SVG switches to a light square in dark mode).
+- `images/og-image.jpg` (1200 × 630) is the preview shown when the site is shared:
+  the name in the serif face beside the portrait on a plain panel, with a green bar
+  across the top. It is a finished picture; replace the file to change it.
+  `favicon.svg`, `favicon.ico` and `apple-touch-icon.png` are the icons: a white "A"
+  with a green crossbar on a near-black square (the SVG switches to a light square in
+  dark mode). All of them have square corners.
 - `robots.txt` and `sitemap.xml` describe the site to search engines, and `404.html`
-  is the page GitHub Pages shows for an unknown address.
+  is the page GitHub Pages shows for an unknown address. It uses the same stylesheet.
 - To add a publication, copy an existing `<li class="pub">` in the publications
   list, set `data-type` to `journal`, `conference` or `preprint`, set the year in
-  `.pub-year`, and edit the text. Search, the filter counts, the headline count and
-  Copy citation pick it up automatically. Put an accepted but unpublished paper's
-  status at the end of its venue line, for example `(to appear)`. A note that should
-  show on the page but stay out of the copied citation goes in a
-  `<span class="pub-note">` beside the tag.
+  `.pub-year`, and edit the text. Search, the filter counts and Copy citation pick it
+  up automatically. Put an accepted but unpublished paper's status at the end of its
+  venue line, for example `(to appear)`. A note that should show on the page but stay
+  out of the copied citation goes in a `<span class="pub-note">` beside the tag.
 - To preview locally, run `python3 -m http.server` in this folder and open
   `http://localhost:8000`.
 
@@ -180,14 +187,17 @@ which verse falls on every future date; that is harmless, just not predictable.
 **Arabic font.** The text is set in Amiri Quran (`assets/fonts/amiri-quran-400.woff2`),
 which carries the full set of Quranic marks and the ayah-end medallion. The page
 waits briefly for it before showing the verse, so the text does not appear in a
-fallback font and then jump. The verse card reserves a little less than the height of a
-typical verse (`--verse-body-min` in `style.css`), so the sections below move only
-slightly when the verse is filled in and there is no empty gap under a short verse.
+fallback font and then jump. The verse band reserves a little less than the height of a
+typical verse (`--verse-body-min` in `style.css`, the lower quartile of all 139 verses
+measured at each width), so the sections below move only slightly when the verse is
+filled in and there is no empty gap under a short verse. If you add or replace verses,
+the figures are still close; measure again only if you add much longer ones.
 
 ## Fonts
 
-Geist (text and headings), Geist Mono (labels, numbers and code-style details) and
-Amiri Quran (Arabic) are served from `assets/fonts/` as WOFF2 files, used unmodified.
-All three are licensed under the SIL Open Font License 1.1; the licence text is in
-`assets/fonts/OFL.txt`. `style.css` declares a size-adjusted local fallback for each
-Latin face so the layout does not shift while the web fonts load.
+IBM Plex Serif (headings, names, titles and the English verse), IBM Plex Sans (body
+text and interface) and Amiri Quran (Arabic) are served from `assets/fonts/` as WOFF2
+files, used unmodified: Plex Serif in regular, italic and semibold, Plex Sans in
+regular and semibold. All of them are licensed under the SIL Open Font License 1.1; the
+licence text is in `assets/fonts/OFL.txt`. `style.css` declares a size-adjusted local
+fallback for each Latin face so the layout does not shift while the web fonts load.

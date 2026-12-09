@@ -7,8 +7,9 @@
 The master, images/ataullha.png, is a 2:3 PNG with a transparent background
 (1024 x 1536 today). Two sets of WebP files are written next to it:
 
-  ataullha-400.webp, -800.webp, -1024.webp
-      The whole portrait. Used from 960px up, where the frame is a tall 2:3 card.
+  ataullha-480.webp, -800.webp, -1024.webp
+      The whole portrait. Used from 960px up, where the frame is a tall 3:4 card
+      (440px wide at most): 480 for ordinary screens, 800 and 1024 for sharper ones.
 
   ataullha-wide-512.webp, -768.webp, -1024.webp
       A head-and-shoulders window (rows 65 to 934 of a 1024 x 1536 master). Used
@@ -53,7 +54,7 @@ def main():
     os.makedirs(args.out, exist_ok=True)
 
     print("Whole portrait (2:3):")
-    for width in (400, 800, 1024):
+    for width in (480, 800, 1024):
         save(master.resize((width, round(width * h / w)), Image.LANCZOS), os.path.join(args.out, f"ataullha-{width}.webp"))
 
     scale = w / REF_WIDTH

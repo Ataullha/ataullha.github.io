@@ -6,15 +6,15 @@ loads) and are licensed under the SIL Open Font License, Version 1.1, which is
 reproduced below. The files are the unmodified WOFF2 builds distributed by
 Fontsource (Latin subsets); they were only renamed.
 
-  geist-var.woff2
-    Geist (variable, weight 100-900, Latin subset)
-    Copyright 2024 The Geist Project Authors
-    (https://github.com/vercel/geist-font)
+  plex-sans-400.woff2, plex-sans-600.woff2
+    IBM Plex Sans (regular and semibold, Latin subset)
+    Copyright 2019 IBM Corp. All rights reserved.
+    (https://github.com/IBM/plex)
 
-  geist-mono-var.woff2
-    Geist Mono (variable, weight 100-900, Latin subset)
-    Copyright 2024 The Geist Project Authors
-    (https://github.com/vercel/geist-font)
+  plex-serif-400.woff2, plex-serif-400-italic.woff2, plex-serif-600.woff2
+    IBM Plex Serif (regular, italic and semibold, Latin subset)
+    Copyright 2020 IBM Corp. All rights reserved.
+    (https://github.com/IBM/plex)
 
   amiri-quran-400.woff2
     Amiri Quran (Arabic subset), used for the verse of the day
