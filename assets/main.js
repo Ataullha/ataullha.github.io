@@ -6,7 +6,6 @@
 
   var root = document.documentElement;
   var live = document.getElementById('live');
-  var header = document.querySelector('.site-header');
 
   function $(id) { return document.getElementById(id); }
 
@@ -81,10 +80,10 @@
         setMenu(false);
       }
     });
-    onMedia('(min-width: 980px)', function (e) { if (e.matches) setMenu(false); });
+    onMedia('(min-width: 1080px)', function (e) { if (e.matches) setMenu(false); });
   }
 
-  /* ---------- Current section, header state, progress, back-to-top ---------- */
+  /* ---------- Current section in the navigation ---------- */
   var navLinks = {};
   var order = [];
   if (nav) {
@@ -94,7 +93,6 @@
     });
   }
   var inBand = {};
-  var toTop = document.querySelector('.to-top');
   var ticking = false;
 
   function atBottom() {
@@ -123,13 +121,6 @@
 
   function onScroll() {
     ticking = false;
-    var y = window.scrollY;
-    var max = root.scrollHeight - window.innerHeight;
-    if (header) {
-      header.classList.toggle('is-scrolled', y > 8);
-      header.style.setProperty('--p', max > 0 ? Math.min(1, y / max).toFixed(4) : '0');
-    }
-    if (toTop) toTop.classList.toggle('show', y > 700);
     markCurrent();
   }
 
@@ -226,6 +217,7 @@
         ? 'Showing all ' + items.length + ' publications'
         : 'Showing ' + shown + ' of ' + items.length + ' publications';
       empty.hidden = shown !== 0;
+      list.hidden = shown === 0;      /* no empty list is left behind for screen readers */
     };
 
     var setType = function (next) {

@@ -6,8 +6,8 @@
   <title>Page not found | Md. Ataullha</title>
   <meta name="robots" content="noindex">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#12130f" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1110" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -23,11 +23,22 @@
   </script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">Md. Ataullha</a>
+    </div>
+  </header>
+
   <main id="main" class="wrap notfound">
-    <p class="eyebrow">Error 404</p>
+    <p class="section-title">Error 404</p>
     <h1>Page not found</h1>
     <p class="intro">The page you were looking for does not exist or has moved.</p>
-    <p class="actions"><a class="btn" href="/">Go to the home page</a></p>
+    <div class="actions">
+      <a class="btn" href="/">Go to the home page</a>
+      <a class="btn btn-ghost" href="/#publications">Publications</a>
+    </div>
   </main>
 </body>
 </html>

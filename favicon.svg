@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-<style>.bg{fill:#14573f}.fg{fill:#fbfaf6}@media (prefers-color-scheme:dark){.bg{fill:#7fd1a6}.fg{fill:#0f1a14}}</style>
-<rect class="bg" width="64" height="64" rx="14"/>
-<path class="fg" d="M22.1 38.1V35H39.1V38.1ZM47.4 46.7 51.2 48.1V49.5H35.9V48.1L40.1 46.8L29.2 20.6H30.5L20.3 46.8L24.3 48.1V49.5H12.8V48.1L16.7 46.8L29.4 15.5H34.1Z"/>
+<style>.bg{fill:#121212}.a{fill:#fbfbf9}.bar{fill:#3ec997}@media (prefers-color-scheme:dark){.bg{fill:#f0efe9}.a{fill:#121212}.bar{fill:#0b6b4b}}</style>
+<rect class="bg" width="64" height="64"/>
+<path class="a" d="M28 10H36L54 54H44L32 24.7 20 54H10Z"/>
+<path class="bar" d="M26.6 37H37.4L40.3 44H23.7Z"/>
 </svg>
