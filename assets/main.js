@@ -1,10 +1,14 @@
 /* Md. Ataullha - personal site
-   Small, dependency-free enhancements. The page is fully readable without this file. */
+   Small, dependency-free enhancements. Everything except the verse of the day
+   works without this file. */
 (function () {
   'use strict';
 
   var root = document.documentElement;
   var live = document.getElementById('live');
+  var header = document.querySelector('.site-header');
+
+  function $(id) { return document.getElementById(id); }
 
   function announce(message) {
     if (!live) return;
@@ -12,12 +16,20 @@
     window.setTimeout(function () { live.textContent = message; }, 30);
   }
 
+  function onMedia(query, handler) {
+    if (!window.matchMedia) return null;
+    var mq = window.matchMedia(query);
+    if (mq.addEventListener) mq.addEventListener('change', handler);
+    else if (mq.addListener) mq.addListener(handler);
+    return mq;
+  }
+
   /* ---------- Footer year ---------- */
-  var year = document.getElementById('year');
+  var year = $('year');
   if (year) year.textContent = '2025–' + new Date().getFullYear();
 
   /* ---------- Theme ---------- */
-  var themeBtn = document.getElementById('theme-toggle');
+  var themeBtn = $('theme-toggle');
   var darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
   function isDark() {
@@ -38,15 +50,12 @@
       syncThemeButton();
     });
     syncThemeButton();
-    if (darkQuery) {
-      if (darkQuery.addEventListener) darkQuery.addEventListener('change', syncThemeButton);
-      else if (darkQuery.addListener) darkQuery.addListener(syncThemeButton);
-    }
+    onMedia('(prefers-color-scheme: dark)', syncThemeButton);
   }
 
   /* ---------- Mobile menu ---------- */
-  var menuBtn = document.getElementById('menu-toggle');
-  var nav = document.getElementById('site-nav');
+  var menuBtn = $('menu-toggle');
+  var nav = $('site-nav');
 
   function setMenu(open) {
     nav.classList.toggle('open', open);
@@ -72,47 +81,63 @@
         setMenu(false);
       }
     });
-    if (window.matchMedia) {
-      var wide = window.matchMedia('(min-width: 820px)');
-      var onWide = function (e) { if (e.matches) setMenu(false); };
-      if (wide.addEventListener) wide.addEventListener('change', onWide);
-      else if (wide.addListener) wide.addListener(onWide);
-    }
+    onMedia('(min-width: 980px)', function (e) { if (e.matches) setMenu(false); });
   }
 
-  /* ---------- Current-section highlight and back-to-top ---------- */
-  var sections = [].slice.call(document.querySelectorAll('main section[id]'));
+  /* ---------- Current section, header state, progress, back-to-top ---------- */
   var navLinks = {};
+  var order = [];
   if (nav) {
     [].forEach.call(nav.querySelectorAll('a[href^="#"]'), function (a) {
-      navLinks[a.getAttribute('href').slice(1)] = a;
+      var id = a.getAttribute('href').slice(1);
+      if (document.getElementById(id)) { navLinks[id] = a; order.push(id); }
     });
   }
+  var inBand = {};
   var toTop = document.querySelector('.to-top');
   var ticking = false;
 
-  function update() {
-    ticking = false;
-    var line = window.innerHeight * 0.3;
-    var current = null;
-    sections.forEach(function (s) {
-      if (s.getBoundingClientRect().top <= line) current = s.id;
-    });
-    var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-    if (atBottom && sections.length) current = sections[sections.length - 1].id;
+  function atBottom() {
+    return window.innerHeight + window.scrollY >= root.scrollHeight - 4;
+  }
 
-    Object.keys(navLinks).forEach(function (id) {
+  function markCurrent() {
+    var current = null;
+    order.forEach(function (id) { if (inBand[id]) current = id; });
+    if (order.length && atBottom()) current = order[order.length - 1];
+    order.forEach(function (id) {
       if (id === current) navLinks[id].setAttribute('aria-current', 'true');
       else navLinks[id].removeAttribute('aria-current');
     });
-    if (toTop) toTop.classList.toggle('show', window.scrollY > 700);
+  }
+
+  if ('IntersectionObserver' in window && order.length) {
+    /* A thin band about a third of the way down the window: the section
+       crossing it is the one being read. */
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) { inBand[entry.target.id] = entry.isIntersecting; });
+      markCurrent();
+    }, { rootMargin: '-32% 0px -67% 0px', threshold: 0 });
+    order.forEach(function (id) { spy.observe(document.getElementById(id)); });
+  }
+
+  function onScroll() {
+    ticking = false;
+    var y = window.scrollY;
+    var max = root.scrollHeight - window.innerHeight;
+    if (header) {
+      header.classList.toggle('is-scrolled', y > 8);
+      header.style.setProperty('--p', max > 0 ? Math.min(1, y / max).toFixed(4) : '0');
+    }
+    if (toTop) toTop.classList.toggle('show', y > 700);
+    markCurrent();
   }
 
   window.addEventListener('scroll', function () {
-    if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+    if (!ticking) { ticking = true; window.requestAnimationFrame(onScroll); }
   }, { passive: true });
-  window.addEventListener('resize', update);
-  update();
+  window.addEventListener('resize', onScroll);
+  onScroll();
 
   /* ---------- Copy helpers ---------- */
   function copyText(text) {
@@ -157,14 +182,14 @@
   });
 
   /* ---------- Publications: search, filter, copy citation ---------- */
-  var list = document.getElementById('pub-list');
+  var list = $('pub-list');
   if (list) {
     var items = [].slice.call(list.children);
-    var input = document.getElementById('pub-search');
+    var input = $('pub-search');
     var filters = [].slice.call(document.querySelectorAll('.filter'));
-    var count = document.getElementById('pub-count');
-    var empty = document.getElementById('pub-empty');
-    var clear = document.getElementById('pub-clear');
+    var count = $('pub-count');
+    var empty = $('pub-empty');
+    var clear = $('pub-clear');
     var type = 'all';
 
     var read = function (li, selector) {
@@ -241,5 +266,141 @@
     });
 
     apply();
+  }
+
+  /* ---------- Verse of the day ----------
+     assets/verses.js lists the verses in a fixed, shuffled order. The verse for a
+     day is entry (days since 1970-01-01, by the visitor's local date) modulo the
+     number of entries, so everyone sees the same verse on the same date and it
+     changes at local midnight. */
+  var band = $('verse');
+  var data = window.QURAN_VERSES;
+
+  if (band) {
+    if (!data || !data.verses || !data.verses.length) {
+      band.hidden = true;
+    } else {
+      initVerse();
+    }
+  }
+
+  function initVerse() {
+    var verses = data.verses;
+    var total = verses.length;
+    var els = {
+      arabic: $('verse-ar'), english: $('verse-en'), ref: $('verse-ref'), date: $('verse-date'),
+      quote: $('verse-quote'), prev: $('verse-prev'), next: $('verse-next'), today: $('verse-today'),
+      copy: $('verse-copy'), link: $('verse-link')
+    };
+    var offset = 0;                 /* days away from today that are on show */
+    var plain = '';                 /* text for the Copy button */
+    var longDate;
+    try {
+      longDate = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    } catch (e) { longDate = null; }
+
+    function dayNumber(d) {
+      return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+    }
+    function dateAt(off) {
+      var now = new Date();
+      return new Date(now.getFullYear(), now.getMonth(), now.getDate() + off);
+    }
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    function arabicDigits(n) {
+      return String(n).replace(/\d/g, function (d) { return String.fromCharCode(0x0660 + Number(d)); });
+    }
+    function el(tag, className, text) {
+      var node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text) node.textContent = text;
+      return node;
+    }
+
+    function render(speak) {
+      var date = dateAt(offset);
+      var index = ((dayNumber(date) % total) + total) % total;
+      var verse = verses[index];
+      var parts = verse.p;
+      var first = parts[0][0];
+      var last = parts[parts.length - 1][0];
+      var multi = parts.length > 1;
+      var surah = verse.n.replace(/'/g, '’');
+      var numbers = verse.s + ':' + first + (last > first ? '–' + last : '');
+
+      els.arabic.textContent = '';
+      els.english.textContent = '';
+      var arabicPlain = [];
+      var englishPlain = [];
+      parts.forEach(function (part, i) {
+        if (i) {
+          els.arabic.appendChild(document.createTextNode(' '));
+          els.english.appendChild(document.createTextNode(' '));
+        }
+        els.arabic.appendChild(document.createTextNode(part[1] + ' '));
+        els.arabic.appendChild(el('span', 'ayah-end', '۝' + arabicDigits(part[0]))).setAttribute('aria-hidden', 'true');
+        if (multi) els.english.appendChild(el('sup', 'vn', String(part[0])));
+        els.english.appendChild(document.createTextNode(part[2]));
+        arabicPlain.push(part[1] + ' ۝' + arabicDigits(part[0]));
+        englishPlain.push((multi ? '[' + part[0] + '] ' : '') + part[2]);
+      });
+
+      var refText = 'Surah ' + surah + ' · ' + numbers;
+      els.ref.textContent = refText;
+
+      var iso = date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate());
+      var label = longDate ? longDate.format(date) : date.toDateString();
+      els.date.textContent = label;
+      els.date.setAttribute('datetime', iso);
+
+      var url = 'https://quran.com/' + verse.s + '/' + first;
+      els.link.setAttribute('href', url);
+      els.quote.setAttribute('cite', url);
+      els.today.hidden = offset === 0;
+
+      plain = arabicPlain.join(' ') + '\n\n' + englishPlain.join(' ') + '\n\n' +
+        '— ' + refText.replace(' · ', ' ') + ' (' + data.translation + ')';
+
+      if (speak) announce('Verse for ' + label + ': ' + refText + '.');
+    }
+
+    render(false);
+
+    /* Show the verse once its Arabic font is ready, so it never flashes in a fallback face. */
+    var shown = false;
+    function reveal() {
+      if (shown) return;
+      shown = true;
+      band.classList.add('is-ready');
+    }
+    if (document.fonts && document.fonts.load) {
+      var wait = new Promise(function (resolve) { window.setTimeout(resolve, 1500); });
+      Promise.race([document.fonts.load('1em "Amiri Quran"', els.arabic.textContent.slice(0, 24)), wait]).then(reveal, reveal);
+    } else {
+      reveal();
+    }
+
+    els.prev.addEventListener('click', function () { offset -= 1; render(true); });
+    els.next.addEventListener('click', function () { offset += 1; render(true); });
+    els.today.addEventListener('click', function () { offset = 0; render(true); els.next.focus(); });
+    els.copy.addEventListener('click', function () { copyWithFeedback(els.copy, plain); });
+
+    /* Keep "today" correct if the page stays open past midnight. */
+    var shownDay = dayNumber(new Date());
+    function rolloverCheck() {
+      var nowDay = dayNumber(new Date());
+      if (nowDay === shownDay) return;
+      var passed = nowDay - shownDay;
+      shownDay = nowDay;
+      if (offset !== 0) offset -= passed;   /* keep the date the reader is on; "today" just moves on */
+      render(false);
+    }
+    function scheduleRollover() {
+      var now = new Date();
+      var next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 2);
+      window.setTimeout(function () { rolloverCheck(); scheduleRollover(); }, Math.max(1000, next - now));
+    }
+    scheduleRollover();
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) rolloverCheck(); });
   }
 })();
