@@ -35,7 +35,9 @@ From them this script writes, next to the page's other images:
       the figure, so the glow stays behind the head.
 
 Keep srcset/sizes in index.html and the background rules in style.css in step if
-you change the sizes or the crop.
+you change the sizes or the crop. After changing DARK_BASE, DARK_GAIN or the
+masters, copy the average colours this script prints into --panel (light and dark)
+in style.css: that plain colour shows for a moment before a background arrives.
 """
 import argparse
 import os
@@ -145,6 +147,8 @@ def main():
         path = os.path.join(args.out, f"ataullha-bg-{name}.webp")
         Image.fromarray(arr).save(path, "WEBP", lossless=True, quality=100, method=6)
         report(path, BG_SIZE)
+        r, g, b = (int(round(v)) for v in arr.reshape(-1, 3).mean(axis=0))
+        print(f"    average colour #{r:02x}{g:02x}{b:02x}  (keep --panel in style.css, {name} theme, within a few levels of this)")
 
 
 if __name__ == "__main__":

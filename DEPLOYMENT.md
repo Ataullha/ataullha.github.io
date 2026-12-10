@@ -131,7 +131,8 @@ keep it that way when adding styles.
 
   which rewrites all eight WebP files. The dark background's colour and how much of
   the light one's glow it keeps are the `DARK_BASE` and `DARK_GAIN` constants at the
-  top of that script. If the new picture sits differently in the frame, adjust the
+  top of that script; it prints each backdrop's average colour when it runs, and
+  `--panel` in `style.css` (light and dark) should be set to those values. If the new picture sits differently in the frame, adjust the
   crop rows in the script, the `object-position` rules on `.art-frame img` and the
   matching `background-position` on `.art-frame` in `style.css` (8% from the top on
   wide screens; below 960px the image is at 0% and the background at 9.1%, which
