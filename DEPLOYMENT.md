@@ -100,31 +100,50 @@ keep it that way when adding styles.
   are simply left out).
 - `cv/Md_Ataullha_CV.pdf` is the file behind the Download CV button. Replace it to
   update the CV.
-- **The portrait** is an illustration, not a photograph. `images/ataullha.png` is the
-  full-size master (2:3, transparent background). The page loads two sets of WebP
-  files cut from it: `ataullha-480.webp`, `-800.webp` and `-1024.webp` (the whole
-  portrait, shown from 960px up in a tall 3:4 card) and `ataullha-wide-512.webp`,
-  `-768.webp` and `-1024.webp` (a head-and-shoulders crop, shown below 960px in a
-  short 5:4 window). The crop roughly halves the download on phones with sharp
-  screens. The flat tan panel behind the portrait is drawn by `.art-frame` in the
-  stylesheet, which is why the image can stay transparent in both themes. To change
-  the portrait, replace `images/ataullha.png` with a new 2:3 master and run
+- **The portrait** is an illustration, not a photograph, and it keeps its own soft
+  background in both themes. Two master files live in `images/source/`, the same
+  drawing at the same size (2:3): `ataullha-cutout.webp` (the figure alone, on a
+  transparent background) and `ataullha-background.webp` (the figure on its
+  background). The page shows the figure over a background that follows the colour
+  scheme:
+  - `ataullha-480.webp`, `-800.webp` and `-1024.webp` are the whole figure, shown
+    from 960px up in a tall 3:4 card; `ataullha-wide-512.webp`, `-768.webp` and
+    `-1024.webp` are a head-and-shoulders crop, shown below 960px in a short 5:4
+    window (it cuts the download on phones with sharp screens by almost half). All are
+    transparent, so one set serves both themes.
+  - `ataullha-bg-light.webp` is the drawing's real background, continued smoothly
+    behind the figure. `ataullha-bg-dark.webp` is the same background re-toned for
+    dark mode (the same soft glow behind the head, laid over a dark sage). They are
+    small lossless files that `.art-frame` in the stylesheet paints behind the
+    figure through the `--portrait-bg` variable, which the light and dark theme
+    blocks set. This follows the system setting and the Dark mode button alike, and
+    the other theme's background is fetched in the background after the page loads
+    (`main.js`) so a switch is instant. `--panel` is the plain colour shown for a
+    moment before a background arrives.
+
+  To change the portrait, replace the two files in `images/source/` with a new pair
+  (same size, 2:3, drawn identically) and run
 
   ```bash
-  pip install pillow
+  pip install pillow numpy
   python3 scripts/make-portrait-sizes.py
   ```
 
-  which rewrites all six WebP files. If the new picture sits differently in the frame,
-  adjust the crop rows at the top of that script and the `object-position` rules on
-  `.art-frame img` in `style.css` (8% from the top on wide screens, 0% below 960px, so
-  the hair is never cut off). The `<picture>` in the introduction, the two preload
-  links in the `<head>` and the `image` field in the JSON-LD block name these files, so
-  only touch them if you change the file names or sizes. The earlier real photograph
-  is no longer used or shipped; it only survives in the Git history.
+  which rewrites all eight WebP files. The dark background's colour and how much of
+  the light one's glow it keeps are the `DARK_BASE` and `DARK_GAIN` constants at the
+  top of that script. If the new picture sits differently in the frame, adjust the
+  crop rows in the script, the `object-position` rules on `.art-frame img` and the
+  matching `background-position` on `.art-frame` in `style.css` (8% from the top on
+  wide screens; below 960px the image is at 0% and the background at 9.1%, which
+  lines the glow up with the head in the cropped window). The `<picture>` in the
+  introduction, the preload links in the `<head>` and the `image` field in the
+  JSON-LD block (which names `images/source/ataullha-background.webp`, so search
+  engines get the avatar with its backdrop) name these files, so only touch them if
+  you change the file names or sizes. The earlier real photograph and the previous olive-toned version of the
+  drawing are no longer shipped; they only survive in the Git history.
 - `images/og-image.jpg` (1200 × 630) is the preview shown when the site is shared:
-  the name in the serif face beside the portrait on a plain panel, with a green bar
-  across the top. It is a finished picture; replace the file to change it.
+  the name in the serif face beside the portrait on its own light background, with a
+  green bar across the top. It is a finished picture; replace the file to change it.
   `favicon.svg`, `favicon.ico` and `apple-touch-icon.png` are the icons: a white "A"
   with a green crossbar on a near-black square (the SVG switches to a light square in
   dark mode). All of them have square corners.

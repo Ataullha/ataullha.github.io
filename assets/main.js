@@ -52,6 +52,24 @@
     onMedia('(prefers-color-scheme: dark)', syncThemeButton);
   }
 
+  /* ---------- Portrait background ---------- */
+  /* The portrait frame paints a light or a dark background behind the figure
+     (images/ataullha-bg-light.webp and -dark.webp, chosen in style.css). Fetch both
+     while the browser is idle so that switching theme does not flash the plain
+     fallback colour; the one already in use comes from the cache. */
+  function warmPortraitBackgrounds() {
+    var fetchBoth = function () {
+      ['light', 'dark'].forEach(function (name) { new Image().src = 'images/ataullha-bg-' + name + '.webp'; });
+    };
+    var idle = function () {
+      if (window.requestIdleCallback) window.requestIdleCallback(fetchBoth);
+      else window.setTimeout(fetchBoth, 1000);
+    };
+    if (document.readyState === 'complete') idle();
+    else window.addEventListener('load', idle);
+  }
+  if (document.querySelector('.art-frame')) warmPortraitBackgrounds();
+
   /* ---------- Mobile menu ---------- */
   var menuBtn = $('menu-toggle');
   var nav = $('site-nav');
