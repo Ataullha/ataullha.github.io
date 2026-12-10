@@ -59,7 +59,8 @@
   --rule-strong: #121212; /* structural lines */
   --accent: #0b6b4b;      /* the one colour: bars, markers, links on hover */
   --accent-ink: #ffffff;  /* text on an accent fill */
-  --panel: #e5e2d7;       /* flat backing for the portrait */
+  --panel: #d3dcd0;       /* behind the portrait until its background has loaded */
+  --portrait-bg: url("../images/ataullha-bg-light.webp");  /* the drawing's own background */
 
   --serif: "IBM Plex Serif", "IBM Plex Serif Fallback", Georgia, "Times New Roman", serif;
   --sans: "IBM Plex Sans", "IBM Plex Sans Fallback", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
@@ -87,6 +88,8 @@
     --rule-strong: #d9d8d1;
     --accent: #52c796;
     --accent-ink: #0b0d0c;
+    --panel: #28322e;
+    --portrait-bg: url("../images/ataullha-bg-dark.webp");
   }
 }
 :root[data-theme="dark"] {
@@ -100,6 +103,8 @@
   --rule-strong: #d9d8d1;
   --accent: #52c796;
   --accent-ink: #0b0d0c;
+  --panel: #28322e;
+  --portrait-bg: url("../images/ataullha-bg-dark.webp");
 }
 
 /* ---------- 3. Base ---------- */
@@ -251,15 +256,18 @@ h1 {
   -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat;
 }
 
-/* The portrait is an illustration on a flat panel. Below 960px the frame is a
-   short 5:4 window and the page loads the matching crop; from 960px up it is a
-   tall 3:4 card. */
+/* The portrait is a figure with a transparent background, painted over the
+   drawing's own background (a light one, and a dark one for dark mode), so the
+   avatar keeps its backdrop and follows the theme without a second copy of the
+   figure. Below 960px the frame is a short 5:4 window and the page loads the
+   matching crop; from 960px up it is a tall 3:4 card. */
 .hero-art { width: 100%; max-width: 32rem; }
 .art-frame {
   position: relative; overflow: hidden;
   aspect-ratio: 5 / 4;
-  background: var(--panel);
-  border: 1px solid var(--rule-strong);
+  /* 9.1% puts the background at the same place as the wide crop of the figure. */
+  background: var(--panel) var(--portrait-bg) 50% 9.1% / cover no-repeat;
+  border: 1px solid var(--rule);
 }
 .art-frame img {
   position: absolute; inset: 0; width: 100%; height: 100%;
@@ -279,7 +287,7 @@ h1 {
   .hero-top { grid-area: top; }
   .hero-art { grid-area: art; justify-self: end; max-width: 27.5rem; }
   .hero-body { grid-area: body; padding-top: 1.75rem; }
-  .art-frame { aspect-ratio: 3 / 4; }
+  .art-frame { aspect-ratio: 3 / 4; background-position: 50% 8%; }
   .art-frame img { object-position: 50% 8%; }
 }
 
