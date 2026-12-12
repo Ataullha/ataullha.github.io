@@ -214,7 +214,7 @@ a:hover { color: var(--accent); text-decoration-thickness: 2px; }
 }
 .brand:hover { color: var(--accent); text-decoration: none; }
 
-.nav-list { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.nav-list { display: flex; flex-wrap: wrap; gap: 0 clamp(1rem, 1.7vw, 1.5rem); }   /* a little tighter just above the menu breakpoint, so nine links stay on one line */
 .nav-list a {
   display: block; padding: 0.5rem 0;
   font: 500 0.9375rem/1 var(--sans); color: var(--ink); text-decoration: none;
@@ -465,6 +465,16 @@ html:not(.js) .verse { display: none; }
 .pub[data-type="preprint"] .tag { border-color: var(--muted); color: var(--muted); }
 .pub-empty { margin-top: 1.5rem; padding: 1rem 1.25rem; border: 1px solid var(--ink); }
 
+/* ---------- 9b. Student supervision ---------- */
+/* Rows are the same ruled entries as Experience. A team whose paper has been
+   published carries a green label under its type; the key above the list says
+   what the colour means, and the label says it in words as well. */
+.sup-key { display: flex; align-items: flex-start; gap: 0.6rem; margin-top: 1rem; font-size: 0.9375rem; color: var(--ink-2); }
+.sup-swatch { flex: none; width: 0.75rem; height: 0.75rem; margin-top: 0.5em; background: var(--accent); }
+.entry-meta .tag { display: block; width: max-content; margin-top: 0.6rem; }
+.person { display: inline-block; max-width: 100%; }   /* a name wraps to the next line whole, not in the middle */
+.tag-published { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
 /* ---------- 10. Projects and lists ---------- */
 .cards { display: grid; }
 .cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0 1px 1px 0; margin-top: 1.25rem; }
@@ -601,6 +611,7 @@ html:not(.js) .verse { display: none; }
 @media (max-width: 639px) {
   .entry, .cards-2 > .card { grid-template-columns: minmax(0, 1fr); }
   .entry-meta { padding-top: 0; margin-bottom: 0.35rem; }
+  .entry-meta .tag { display: inline-block; margin: 0 0 0 0.6rem; }
   .entry-main { grid-column: 1; }
   .cards-2 > .card .card-label { margin-bottom: 0.6rem; }
   .glance dl > div, .skills > .card { grid-template-columns: minmax(0, 1fr); }
@@ -631,13 +642,14 @@ html:not(.js) .verse { display: none; }
   .ext::after, .link-card::after, .quick-links a::after { background-color: CanvasText; }
   .tag, .btn, .sq-btn, .filter { border-color: ButtonText; }
   .pub[data-type="journal"] .tag { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  .tag-published, .sup-swatch { forced-color-adjust: none; background: Highlight; color: HighlightText; }
 }
 
 @media print {
   :root { --paper: #fff; --fill: #fff; --ink: #000; --ink-2: #222; --muted: #444; --rule: #bbb; --rule-strong: #000; --accent: #000; }
   html { font-size: 12px; }
   body { line-height: 1.45; }
-  .site-header, .verse, .menu-btn, .theme-btn, .pub-tools, .pub-count, .actions, .quick-links, .hero-art, .link-btn, .skip, .back-top { display: none !important; }
+  .site-header, .verse, .menu-btn, .theme-btn, .pub-tools, .pub-count, .sup-key, .actions, .quick-links, .hero-art, .link-btn, .skip, .back-top { display: none !important; }
   .hero-grid { padding-block: 0 1rem; }
   h1 { font-size: 2.5rem; }
   .section { break-inside: auto; padding-block: 1rem; }
@@ -652,6 +664,6 @@ html:not(.js) .verse { display: none; }
   .section-title::before, .interests li::before, .bullets li::before, .rich li::before {
     -webkit-print-color-adjust: exact; print-color-adjust: exact;
   }
-  .pub[data-type="journal"] .tag { background: none; color: #000; border-color: #000; }
+  .pub[data-type="journal"] .tag, .tag-published { background: none; color: #000; border-color: #000; }
   .js .verse-body { opacity: 1; }
 }

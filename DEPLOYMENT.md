@@ -156,6 +156,24 @@ keep it that way when adding styles.
   up automatically. Put an accepted but unpublished paper's status at the end of its
   venue line, for example `(to appear)`. A note that should show on the page but stay
   out of the copied citation goes in a `<span class="pub-note">` beside the tag.
+- To add a supervised team, copy an `<article class="entry">` in the Student
+  Supervision section (`#supervision`) into its cohort. Each cohort is an
+  `<h3 class="group-title">` followed by a `<div class="timeline">`, newest cohort
+  first, so a new cohort is a copy of that pair placed above the others. Put
+  `Thesis` or `Project` in `.entry-meta`, the students' names in `.entry-title`
+  (each name in a `<span class="person">`, with the comma that follows it inside
+  the span so a wrapped line never starts with a comma; the last name has none) and
+  `Supervisor`, or `Co-supervisor with <span class="person">Name</span>`, in
+  `.entry-org`. Leave student ID numbers out. When the team's paper is published,
+  add `<span class="tag tag-published">Paper published</span>` straight after the
+  type, inside `.entry-meta`: that is the green label, and the key at the top of the
+  section ("Green means a paper from the team's work has been published") refers to
+  it. The label says so in words, so colour is never the only signal; in print it
+  becomes a black outline.
+- The header holds nine links on one line from 1080px up, because the gap between
+  links narrows a little near that width (`.nav-list` in `style.css`). A tenth link
+  would need a wider breakpoint for the menu button: `1079px` and `1080px` appear in
+  `style.css` and in `main.js`.
 - To preview locally, run `python3 -m http.server` in this folder and open
   `http://localhost:8000`.
 
