@@ -6,9 +6,6 @@
   <title>Md. Ataullha | Lecturer in Computer Science and Engineering</title>
   <meta name="description" content="Md. Ataullha, Lecturer in Computer Science and Engineering at Green University of Bangladesh. Speech and language technology for low-resource languages.">
   <meta name="author" content="Md. Ataullha">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0f1110" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://ataullha.github.io/">
 
   <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -31,945 +28,771 @@
   <meta name="twitter:image" content="https://ataullha.github.io/images/og-image.jpg">
   <meta name="twitter:image:alt" content="Md. Ataullha, Lecturer in Computer Science and Engineering at Green University of Bangladesh. Illustrated portrait.">
 
-  <link rel="preload" href="assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/plex-serif-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" type="image/webp" media="(max-width: 959px)" href="images/ataullha-wide-768.webp"
-    imagesrcset="images/ataullha-wide-512.webp 512w, images/ataullha-wide-768.webp 768w, images/ataullha-wide-1024.webp 1024w"
-    imagesizes="(min-width: 600px) 32rem, calc(100vw - 2.5rem)" fetchpriority="high">
-  <link rel="preload" as="image" type="image/webp" media="(min-width: 960px)" href="images/ataullha-800.webp"
-    imagesrcset="images/ataullha-480.webp 480w, images/ataullha-800.webp 800w, images/ataullha-1024.webp 1024w"
-    imagesizes="440px" fetchpriority="high">
-  <link rel="preload" as="image" type="image/webp" media="(prefers-color-scheme: light)" href="images/ataullha-bg-light.webp" fetchpriority="high">
-  <link rel="preload" as="image" type="image/webp" media="(prefers-color-scheme: dark)" href="images/ataullha-bg-dark.webp" fetchpriority="high">
-  <!-- <link rel="stylesheet" href="assets/style.css"> -->
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-  <script>
-    /* Runs before first paint: mark JS as available and restore a saved theme. */
-    (function () {
-      var d = document.documentElement;
-      d.classList.add('js');
-      try {
-        var t = localStorage.getItem('theme');
-        if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
-      } catch (e) { /* storage unavailable */ }
-    })();
-  </script>
+    body {
+      width: min(56rem, calc(100% - 2.5rem));
+      margin: 0 auto;
+      background: #fff;
+      color: #232323;
+      font: 1.0625rem/1.6 Georgia, "Times New Roman", serif;
+      overflow-wrap: anywhere;
+    }
 
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Md. Ataullha",
-    "url": "https://ataullha.github.io/",
-    "image": "https://ataullha.github.io/images/source/ataullha-background.webp",
-    "jobTitle": "Lecturer, Department of Computer Science and Engineering",
-    "description": "Lecturer in Computer Science and Engineering working on speech synthesis, speech recognition and language technology for low-resource languages.",
-    "worksFor": {
-      "@type": "CollegeOrUniversity",
-      "name": "Green University of Bangladesh",
-      "address": { "@type": "PostalAddress", "addressLocality": "Dhaka", "addressCountry": "BD" }
-    },
-    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Shahjalal University of Science and Technology" },
-    "knowsAbout": ["Text-to-speech synthesis", "Automatic speech recognition", "Natural language processing", "Low-resource languages", "Large language model evaluation", "Machine learning"],
-    "sameAs": [
-      "https://scholar.google.com/citations?user=N2dzzwsAAAAJ",
-      "https://github.com/Ataullha",
-      "https://www.linkedin.com/in/ataullha/",
-      "https://www.kaggle.com/ataullhasaim"
-    ]
-  }
-  </script>
+    a {
+      color: #174d82;
+      text-underline-offset: 0.17em;
+    }
+
+    a:hover {
+      color: #0c335b;
+    }
+
+    a:focus-visible {
+      outline: 2px solid #174d82;
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: 0;
+      padding: 0.4rem 0.6rem;
+      background: #fff;
+      transform: translateY(-150%);
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    h1, h2, h3, h4 {
+      color: #161616;
+      line-height: 1.25;
+    }
+
+    h1 {
+      margin: 0 0 0.6rem;
+      font-size: clamp(2.2rem, 7vw, 3.15rem);
+    }
+
+    h2 {
+      margin: 0 0 1.1rem;
+      font-size: 1.65rem;
+    }
+
+    h3 {
+      margin: 1.45rem 0 0.6rem;
+      font-size: 1.16rem;
+    }
+
+    h4 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    p, ul, ol, dl {
+      margin: 0 0 0.8rem;
+    }
+
+    ul, ol {
+      padding-left: 1.4rem;
+    }
+
+    li + li {
+      margin-top: 0.25rem;
+    }
+
+    dl div + div {
+      margin-top: 0.65rem;
+    }
+
+    dt {
+      font-weight: bold;
+    }
+
+    dd {
+      margin-left: 0;
+    }
+
+    .masthead {
+      padding-top: 3rem;
+    }
+
+    .profile {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 9.75rem;
+      align-items: start;
+      gap: 2rem;
+    }
+
+    .portrait {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid #dedede;
+    }
+
+    .affiliation, .link-list, .entry-meta, .pub-details, .site-footer {
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .affiliation {
+      color: #404040;
+      font-size: 0.95rem;
+    }
+
+    .link-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1.2rem;
+      padding: 0;
+      list-style: none;
+      font-size: 0.9rem;
+    }
+
+    .link-list li {
+      margin: 0;
+    }
+
+    .profile-links {
+      margin-top: 1rem;
+      margin-bottom: 0;
+    }
+
+    .site-nav {
+      margin-top: 2rem;
+      padding: 0.7rem 0;
+      border-top: 1px solid #d4d4d4;
+      border-bottom: 1px solid #d4d4d4;
+    }
+
+    .site-nav ul {
+      margin-bottom: 0;
+    }
+
+    section {
+      padding: 1.85rem 0;
+    }
+
+    section + section, .site-footer {
+      border-top: 1px solid #d4d4d4;
+    }
+
+    section > :last-child, .entry > :last-child {
+      margin-bottom: 0;
+    }
+
+    .entry + .entry, .reference + .reference {
+      margin-top: 1.2rem;
+    }
+
+    .reference p, .grade {
+      margin: 0;
+    }
+
+    .entry-org {
+      margin: 0.15rem 0;
+      color: #454545;
+    }
+
+    .entry-meta, .pub-details {
+      margin: 0.2rem 0 0;
+      color: #494949;
+      font-size: 0.875rem;
+    }
+
+    .entry ul {
+      margin-top: 0.4rem;
+    }
+
+    #about > p, .profile p {
+      max-width: 70ch;
+    }
+
+    .publications li {
+      margin-bottom: 0.9rem;
+      padding-left: 0.2rem;
+    }
+
+    .publication-title {
+      font-weight: bold;
+    }
+
+    .publication-title, .publication-authors, .publication-venue {
+      margin: 0;
+    }
+
+    .publication-venue {
+      font-style: italic;
+    }
+
+    .site-footer {
+      padding: 1.35rem 0 2.2rem;
+      color: #494949;
+      font-size: 0.875rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.25rem 1rem;
+    }
+
+    .verse summary {
+      width: fit-content;
+      cursor: pointer;
+    }
+
+    .verse figure {
+      margin: 0.75rem 0 0;
+      max-width: 44rem;
+    }
+
+    .verse blockquote {
+      margin: 0;
+      padding-left: 0.85rem;
+      border-left: 2px solid #d4d4d4;
+      color: #232323;
+      font: 1.0625rem/1.6 Georgia, "Times New Roman", serif;
+    }
+
+    .verse [lang="ar"] {
+      font-size: 1.35rem;
+    }
+
+    @media (max-width: 38rem) {
+      .masthead {
+        padding-top: 1.75rem;
+      }
+
+      .profile {
+        grid-template-columns: minmax(0, 1fr) 6rem;
+        gap: 1rem;
+      }
+
+      .site-nav {
+        margin-top: 1.25rem;
+      }
+    }
+
+    @media (max-width: 23rem) {
+      .profile {
+        display: block;
+      }
+
+      .portrait {
+        width: 6rem;
+        margin-top: 1rem;
+      }
+    }
+  </style>
 </head>
 
 <body id="top">
-  <a class="skip" href="#main">Skip to content</a>
-  <div id="live" class="sr-only" role="status" aria-live="polite"></div>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="#top" aria-label="Md. Ataullha, back to the top">Md. Ataullha</a>
-
-      <nav class="nav" id="site-nav" aria-label="Sections">
-        <ul class="nav-list">
-          <li><a href="#about">About</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#education">Education</a></li>
-          <li><a href="#publications">Publications</a></li>
-          <li><a href="#supervision">Supervision</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#service">Service</a></li>
-          <li><a href="#honors">Honors</a></li>
-          <li><a href="#contact">Contact</a></li>
+  <header class="masthead">
+    <div class="profile">
+      <div>
+        <h1>Md. Ataullha</h1>
+        <p class="affiliation">
+          Lecturer, Department of Computer Science and Engineering<br>
+          Green University of Bangladesh, Dhaka
+        </p>
+        <p>I work on speech and language technology for low-resource languages. My M.Eng. research at Shahjalal University of Science and Technology focuses on expressive Bangla–English text-to-speech and code-mixed text normalization.</p>
+        <ul class="link-list profile-links" aria-label="Academic profiles and resources">
+          <li><a href="cv/Md_Ataullha_CV.pdf" download="Md_Ataullha_CV.pdf">Download CV</a></li>
+          <li><a href="mailto:ataullha00@gmail.com">Email</a></li>
+          <li><a href="https://scholar.google.com/citations?user=N2dzzwsAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
+          <li><a href="https://github.com/Ataullha" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/ataullha/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://drive.google.com/drive/folders/1QbEy4uw0_rb6Ky7zBQwojZA8cfYV_0Xj?usp=sharing" target="_blank" rel="noopener">Classroom resources</a></li>
+          <li><a href="/FreeBoard/" target="_blank" rel="noopener">FreeBoard</a></li>
+          <li><a href="https://www.kaggle.com/ataullhasaim" target="_blank" rel="noopener">Kaggle</a></li>
         </ul>
-      </nav>
-
-      <button class="sq-btn theme-btn" id="theme-toggle" type="button" aria-pressed="false" title="Switch between light and dark">Dark mode</button>
-      <button class="sq-btn menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
+      <img class="portrait" src="images/ataullha-480.webp" width="480" height="720" alt="Illustrated portrait of Md. Ataullha">
     </div>
+
+    <nav class="site-nav" aria-label="Sections">
+      <ul class="link-list">
+        <li><a href="#about">About</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#supervision">Supervision</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#service">Service</a></li>
+        <li><a href="#honors">Honors</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
+    <section id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About</h2>
 
-    <!-- Introduction -->
-    <section class="hero" aria-label="Introduction">
-      <div class="wrap hero-grid">
-        <div class="hero-top">
-          <h1>Md. Ataullha</h1>
-          <p class="role">Lecturer, Department of Computer Science and Engineering <span class="role-org">Green University of Bangladesh, Dhaka</span></p>
-        </div>
+      <p>I am a Lecturer in the Department of Computer Science and Engineering at Green University of Bangladesh (GUB) in Dhaka, where I teach machine learning, data mining and natural language processing, and co-supervise undergraduate thesis groups. I completed my B.Sc. in Computer Science and Engineering at SUST in 2024 and am now pursuing an M.Eng. there.</p>
+      <p>My research focuses on multilingual speech technologies and accessible language tools for underrepresented communities, particularly regional and low-resource languages. My M.Eng. thesis, supervised by Prof. Dr. M. Shahidur Rahman, develops an expressive Bangla–English code-mixed text-to-speech framework with a dedicated code-mix normalization front end. My wider interests include applied machine learning, LLM evaluation, and the intersection of ecological informatics with machine learning and speech technologies.</p>
+      <p>I previously worked as an AI Engineer at Synesis IT PLC (March 2024 – February 2025), building speech and conversational systems, including a voicebot for the Bangladesh Election Commission. I aim to advance speech processing, natural language understanding and text-to-speech systems to develop accessible AI products that drive progress in technology, education, and conservation.</p>
 
-        <figure class="hero-art">
-          <div class="art-frame">
-            <picture>
-              <source media="(max-width: 959px)"
-                srcset="images/ataullha-wide-512.webp 512w, images/ataullha-wide-768.webp 768w, images/ataullha-wide-1024.webp 1024w"
-                sizes="(min-width: 600px) 32rem, calc(100vw - 2.5rem)">
-              <img src="images/ataullha-800.webp"
-                srcset="images/ataullha-480.webp 480w, images/ataullha-800.webp 800w, images/ataullha-1024.webp 1024w"
-                sizes="440px"
-                width="800" height="1200"
-                alt="Illustrated portrait of Md. Ataullha: a smiling man with glasses and a striped shirt, typing on a laptop"
-                decoding="async" fetchpriority="high">
-            </picture>
-          </div>
-        </figure>
-
-        <div class="hero-body">
-          <p class="intro">I work on speech technologies and language tools for low-resource and regional languages, currently expressive code-mixed Bangla–English text-to-speech, alongside LLM evaluation and applied machine learning. I am also an M.Eng. student at Shahjalal University of Science and Technology (SUST).</p>
-
-          <div class="actions">
-            <a class="btn" href="cv/Md_Ataullha_CV.pdf" download="Md_Ataullha_CV.pdf">Download CV</a>
-            <a class="btn btn-ghost" href="mailto:ataullha00@gmail.com">Email me</a>
-          </div>
-
-          <ul class="quick-links" role="list" aria-label="Profiles and teaching tools">
-            <li><a href="https://scholar.google.com/citations?user=N2dzzwsAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
-            <li><a href="https://github.com/Ataullha" target="_blank" rel="noopener">GitHub</a></li>
-            <li><a href="https://www.linkedin.com/in/ataullha/" target="_blank" rel="noopener">LinkedIn</a></li>
-            <li><a href="https://drive.google.com/drive/folders/1QbEy4uw0_rb6Ky7zBQwojZA8cfYV_0Xj?usp=sharing" target="_blank" rel="noopener">Classroom</a></li>
-            <li><a href="/FreeBoard/" target="_blank" rel="noopener">FreeBoard</a></li>
-          </ul>
-        </div>
-      </div>
+      <h3>Research interests</h3>
+      <ul>
+        <li>Text-to-speech synthesis for code-mixed and low-resource Bangla</li>
+        <li>Bangla automatic speech recognition and speaker diarization</li>
+        <li>Large language model (LLM) evaluation</li>
+        <li>Low-resource machine translation</li>
+        <li>Domain-specific chatbots and voicebots</li>
+        <li>Code generation from Bangla instructions</li>
+        <li>Time series forecasting</li>
+        <li>Object detection and image classification</li>
+        <li>Dataset creation</li>
+      </ul>
     </section>
 
-    <!-- Verse of the day. Filled in by assets/main.js from assets/verses.js. -->
-    <section class="verse" id="verse" aria-labelledby="verse-kicker">
-      <div class="wrap">
-        <div class="verse-inner">
-          <div class="verse-head">
-            <h2 class="verse-kicker" id="verse-kicker">Verse of the day</h2>
-            <div class="verse-nav" role="group" aria-label="Browse verses">
-              <button class="sq-btn sq-icon" id="verse-prev" type="button" aria-label="Previous day" title="Previous day">
-                <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m12 4-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"></path></svg>
-              </button>
-              <p class="verse-date"><time id="verse-date"></time></p>
-              <button class="sq-btn sq-icon" id="verse-next" type="button" aria-label="Next day" title="Next day">
-                <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m8 4 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"></path></svg>
-              </button>
-            </div>
-          </div>
+    <section id="publications" aria-labelledby="publications-title">
+      <h2 id="publications-title">Publications</h2>
+      <p>For citation information, see my <a href="https://scholar.google.com/citations?user=N2dzzwsAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar profile</a>.</p>
 
-          <div class="verse-body" id="verse-body">
-            <figure class="verse-fig">
-              <blockquote id="verse-quote">
-                <p class="verse-ar" id="verse-ar" lang="ar" dir="rtl"></p>
-                <p class="verse-en" id="verse-en" lang="en"></p>
-              </blockquote>
-              <figcaption>
-                <p class="verse-ref" id="verse-ref"></p>
-                <p class="verse-src">Arabic text: <a href="https://tanzil.net/" target="_blank" rel="noopener">Tanzil Project</a>. Translation: Saheeh International.</p>
-              </figcaption>
-            </figure>
+      <h3>Journal articles</h3>
+      <ul class="publications">
+        <li>
+          <p class="publication-title">End-to-End Variational Speech Synthesis for the Endangered Sylheti Nagri Language</p>
+          <p class="publication-authors"><strong>Md. Ataullha</strong>, Soumik Paul Jisun, and M. Shahidur Rahman</p>
+          <p class="publication-venue">Systems and Soft Computing, Elsevier, 2026, Article 200496</p>
+          <p class="pub-details"><a href="https://doi.org/10.1016/j.sasc.2026.200496" target="_blank" rel="noopener">DOI: 10.1016/j.sasc.2026.200496</a></p>
+        </li>
+        <li>
+          <p class="publication-title">Mathematical Analysis and Prediction of Future Outbreak of Dengue on Time-Varying Contact Rates Using a Machine Learning Approach</p>
+          <p class="publication-authors">Md Shahidul Islam, Pabel Shahrear, Goutam Saha, <strong>Md. Ataullha</strong>, and M. Shahidur Rahman</p>
+          <p class="publication-venue">Computers in Biology and Medicine, Elsevier, 2024</p>
+          <p class="pub-details"><a href="https://doi.org/10.1016/j.compbiomed.2024.108707" target="_blank" rel="noopener">DOI: 10.1016/j.compbiomed.2024.108707</a></p>
+        </li>
+      </ul>
 
-            <div class="verse-tools" role="group" aria-label="Verse actions">
-              <button class="btn btn-ghost btn-sm" id="verse-today" type="button" hidden>Today</button>
-              <button class="btn btn-ghost btn-sm" id="verse-copy" type="button">Copy</button>
-              <a class="btn btn-ghost btn-sm ext" id="verse-link" href="https://quran.com/" target="_blank" rel="noopener">Read in context</a>
-            </div>
-          </div>
-        </div>
-      </div>
+      <h3>Conference papers</h3>
+      <ul class="publications">
+        <li>
+          <p class="publication-title">BanApparelNet: Fine-Grained Classification of 27 Bangladeshi Garment Categories with Two-Phase EfficientNet Transfer Learning</p>
+          <p class="publication-authors">Fahad Sarker, Md. Mahmudul Hasan Rifat, <strong>Md. Ataullha</strong>, and M. Shahidur Rahman</p>
+          <p class="publication-venue">IEEE ICREST 2027, Dhaka, Bangladesh (to appear)</p>
+          <p class="pub-details"><span>Principal contributor and corresponding author</span></p>
+        </li>
+        <li>
+          <p class="publication-title">ShrutoLipii: An End-to-End System for Agenda-Wise Meeting Minutes Generation from Long-Form Code-Mixed Bangla Recordings</p>
+          <p class="publication-authors">Niloy Chakraborty, Saleh Uddin, Md. Ruhan Azad, Sharifur Rahman, and <strong>Md. Ataullha</strong></p>
+          <p class="publication-venue">IEEE ICREST 2027, Dhaka, Bangladesh (to appear)</p>
+        </li>
+        <li>
+          <p class="publication-title">FieldBridge: Field-Aggregated Arbitration Between a Topic Classifier and a Citation-Aware Retriever for Research-Domain Tagging</p>
+          <p class="publication-authors">Mofasser Hossain, Sabuj Patowary, <strong>Md. Ataullha</strong>, and Saiful Azad</p>
+          <p class="publication-venue">IEEE ICREST 2027, Dhaka, Bangladesh (to appear)</p>
+        </li>
+        <li>
+          <p class="publication-title">BnEn-CS: A Script-Aware Bengali–English Code-Switched Speech Dataset and Benchmark for Casual Bangladeshi Speech</p>
+          <p class="publication-authors">Fardows Alam Kayes, <strong>Md. Ataullha</strong>, and M. Shahidur Rahman</p>
+          <p class="publication-venue">IEEE ICREST 2027, Dhaka, Bangladesh (to appear)</p>
+        </li>
+        <li>
+          <p class="publication-title">BnMathLem: Enhancing Bangla Mathematical Problem-Solving Capabilities of LLMs through Mathematical Term-Driven Lemmatization</p>
+          <p class="publication-authors">Ismatul Islam Pranto, Mezbah Uddin Maruf, Mitu Akter, <strong>Md. Ataullha</strong>, and Saiful Azad</p>
+          <p class="publication-venue">IEEE ICCIT 2026, Cox’s Bazar, Bangladesh (to appear)</p>
+        </li>
+        <li>
+          <p class="publication-title">BECPE: Shared-Encoder Multi-Task Learning for Span-Level Emotion-Cause Pair Extraction in Bengali</p>
+          <p class="publication-authors">Tanvir Ahammed, Ferdous Ahmed, <strong>Md. Ataullha</strong>, and Tarek Mohammad</p>
+          <p class="publication-venue">IEEE ICCIT 2026, Cox’s Bazar, Bangladesh (to appear)</p>
+        </li>
+        <li>
+          <p class="publication-title">BASQP: A Benchmark for Explicit-Aspect Sentiment Quad Prediction in Bengali Restaurant and E-Commerce Reviews</p>
+          <p class="publication-authors">Tanvir Ahammed, <strong>Md. Ataullha</strong>, Mamunur Rashid Alex, and Tarek Mohammad</p>
+          <p class="publication-venue">IEEE ICCIT 2026, Cox’s Bazar, Bangladesh (to appear)</p>
+        </li>
+        <li>
+          <p class="publication-title">BHPD-220: A Novel Dataset and EfficientNet-B0 Framework for Comprehensive Historical Place Classification in Bangladesh</p>
+          <p class="publication-authors">Md. Shajahan Apurba, Nadira Jahan Ony, Sarwar Hosen, Hasimunnahar Shanta, <strong>Md. Ataullha</strong>, and M. Shahidur Rahman</p>
+          <p class="publication-venue">IEEE QPAIN 2026</p>
+          <p class="pub-details"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=N2dzzwsAAAAJ&amp;citation_for_view=N2dzzwsAAAAJ:2P1L_qKh6hAC" target="_blank" rel="noopener">Google Scholar</a></p>
+        </li>
+        <li>
+          <p class="publication-title">PyBangla at BLP-2025 Task 2: Enhancing Bangla-to-Python Code Generation with Iterative Self-Correction and Multilingual Agents</p>
+          <p class="publication-authors">Jahidul Islam, <strong>Md. Ataullha</strong>, and Saiful Azad</p>
+          <p class="publication-venue">IJCNLP-AACL 2025</p>
+        </li>
+        <li>
+          <p class="publication-title">Evaluating and Enhancing Large Language Models for Islamic Question Answering</p>
+          <p class="publication-authors">Md. Naimul Haque, Mostahid Hasan Fahim, M. Reza Selim, Md. Minhajul Haque, Md. Fuad Al Amin, <strong>Md. Ataullha</strong>, and M. Shahidur Rahman</p>
+          <p class="publication-venue">ICCIT 2025</p>
+        </li>
+        <li>
+          <p class="publication-title">Structured Prompting and a Heterogeneous LLM Multi-Agent Framework for Financial Sentiment Analysis</p>
+          <p class="publication-authors">Adnan Sami Pavel, Sraboni Akhter, Asha Mony, <strong>Md. Ataullha</strong>, and Muhammad Aminur Rahaman</p>
+          <p class="publication-venue">IEEE i-COSTE 2025</p>
+        </li>
+        <li>
+          <p class="publication-title">CXR-Next: An Explainable Multi-Class Deep Learning Framework for Thoracic Disease Classification from Chest X-Rays</p>
+          <p class="publication-authors">Md Faisal Hasan, Mst Rokshanara Toma, <strong>Md. Ataullha</strong>, Sharifur Rahman, and M. Shahidur Rahman</p>
+          <p class="publication-venue">IDAA 2025</p>
+        </li>
+        <li>
+          <p class="publication-title">Enhancing Code Synthesis with Bangla Instructions via Fine-Tuned Gemma-3</p>
+          <p class="publication-authors">Md. Muzahidul Islam, <strong>Md. Ataullha</strong>, Sharifur Rahman, and M. Shahidur Rahman</p>
+          <p class="publication-venue">IDAA 2025</p>
+        </li>
+        <li>
+          <p class="publication-title">D-D3N: Dropout-Regularized Deep Neural Networks for Android Malware Detection</p>
+          <p class="publication-authors">Md. Hasibul Hasan, Sourav Podder, Syed Abdullah, Saiful Azad, Saurav Chandra Das, and <strong>Md. Ataullha</strong></p>
+          <p class="publication-venue">IEEE RAAICON 2025</p>
+        </li>
+        <li>
+          <p class="publication-title">BanFish: A Dataset for Classifying Common Bangladeshi Fish Species</p>
+          <p class="publication-authors"><strong>Md. Ataullha</strong>, Soumik Paul Jisun, Ishrat Jahan, and Mushfiqur Rahman</p>
+          <p class="publication-venue">IEEE ICEEICT 2024</p>
+          <p class="pub-details"><a href="https://doi.org/10.1109/ICEEICT62016.2024.10534462" target="_blank" rel="noopener">DOI: 10.1109/ICEEICT62016.2024.10534462</a></p>
+        </li>
+        <li>
+          <p class="publication-title">PakhiderChobi: A Comprehensive Dataset for Real-Time Detection of Bangladeshi Birds</p>
+          <p class="publication-authors"><strong>Md. Ataullha</strong>, Mushfiqur Rahman, and M. Shahidur Rahman</p>
+          <p class="publication-venue">IEEE ICCIT 2023</p>
+          <p class="pub-details"><a href="https://doi.org/10.1109/ICCIT60459.2023.10441421" target="_blank" rel="noopener">DOI: 10.1109/ICCIT60459.2023.10441421</a></p>
+        </li>
+      </ul>
+
+      <h3>Preprints</h3>
+      <ul class="publications">
+        <li>
+          <p class="publication-title">IsharaKotha: A Comprehensive Avatar-based Bangla Sign Language Corpus</p>
+          <p class="publication-authors">MD. Ashikul Islam, Prato Dewan, Md Fuadul Islam, <strong>Md. Ataullha</strong>, and M. Shahidur Rahman</p>
+          <p class="publication-venue">arXiv preprint, 2025</p>
+          <p class="pub-details"><a href="https://arxiv.org/abs/2511.16896" target="_blank" rel="noopener">arXiv:2511.16896</a></p>
+        </li>
+        <li>
+          <p class="publication-title">Bengali Document Layout Analysis with Detectron2</p>
+          <p class="publication-authors"><strong>Md. Ataullha</strong>, Mahedi Hassan Rabby, Mushfiqur Rahman, and Tahsina Bintay Azam</p>
+          <p class="publication-venue">arXiv preprint, 2023</p>
+          <p class="pub-details"><a href="https://arxiv.org/abs/2308.13769" target="_blank" rel="noopener">arXiv:2308.13769</a></p>
+        </li>
+      </ul>
     </section>
 
-    <!-- About -->
-    <section class="section" id="about" aria-labelledby="about-title">
-      <div class="wrap">
-        <div class="section-head"><h2 class="section-title" id="about-title">About</h2></div>
+    <section id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">Experience</h2>
 
-        <div class="about-text">
-          <p class="lead">I am a Lecturer in the Department of Computer Science and Engineering at Green University of Bangladesh (GUB) in Dhaka, where I teach machine learning, data mining and natural language processing, and co-supervise undergraduate thesis groups. I completed my B.Sc. in Computer Science and Engineering at SUST in 2024 and am now pursuing an M.Eng. there.</p>
-          <p>My research focuses on multilingual speech technologies and accessible language tools for underrepresented communities, particularly regional and low-resource languages. My M.Eng. thesis, supervised by Prof. Dr. M. Shahidur Rahman, develops an expressive Bangla–English code-mixed text-to-speech framework with a dedicated code-mix normalization front end. My wider interests include applied machine learning, LLM evaluation, and the intersection of ecological informatics with machine learning and speech technologies.</p>
-          <p>I previously worked as an AI Engineer at Synesis IT PLC (March 2024 – February 2025), building speech and conversational systems, including a voicebot for the Bangladesh Election Commission. I aim to advance speech processing, natural language understanding and text-to-speech systems to develop accessible AI products that drive progress in technology, education, and conservation.</p>
-        </div>
-
-        <div class="glance">
-          <h3 class="group-title" id="glance-title">At a glance</h3>
-          <dl>
-            <div><dt>Position</dt><dd>Lecturer, Department of CSE, Green University of Bangladesh</dd></div>
-            <div><dt>Studying</dt><dd>M.Eng. in CSE, SUST (since Oct 2025)</dd></div>
-            <div><dt>Degree</dt><dd>B.Sc. in CSE, SUST (2024)</dd></div>
-            <div><dt>Before</dt><dd>AI Engineer, Synesis IT PLC (Mar 2024 – Feb 2025)</dd></div>
-            <div><dt>Focus</dt><dd>Speech technology and language tools for low-resource languages</dd></div>
-            <div><dt>Based in</dt><dd>Dhaka, Bangladesh</dd></div>
-          </dl>
-        </div>
-
-        <h3 class="group-title">Research interests</h3>
-        <ul class="chips interests">
-          <li>Text-to-speech synthesis for code-mixed and low-resource Bangla</li>
-          <li>Bangla automatic speech recognition and speaker diarization</li>
-          <li>Large language model (LLM) evaluation</li>
-          <li>Low-resource machine translation</li>
-          <li>Domain-specific chatbots and voicebots</li>
-          <li>Code generation from Bangla instructions</li>
-          <li>Time series forecasting</li>
-          <li>Object detection and image classification</li>
-          <li>Dataset creation</li>
+      <h3>Work</h3>
+      <article class="entry">
+        <h4>Lecturer, Department of CSE</h4>
+        <p class="entry-meta">Jan 2025 – Present</p>
+        <p class="entry-org">Green University of Bangladesh</p>
+        <ul>
+          <li>Teaching Machine Learning, Data Mining, Natural Language Processing, Object-Oriented Programming, Operating Systems, Integrated Design Project, and Computational Thinking.</li>
+          <li>Co-supervising 10+ undergraduate thesis groups on NLP, speech processing, LLM evaluation, and applied artificial intelligence.</li>
+          <li>Advising project teams on applied AI, including development of a medical image diagnosis system.</li>
+          <li>Served as a member of the Departmental Internship Coordination Board for five consecutive semesters, supporting internship planning, coordination, and student-industry engagement.</li>
         </ul>
-      </div>
+      </article>
+
+      <article class="entry">
+        <h4>AI Engineer</h4>
+        <p class="entry-meta">Mar 2024 – Feb 2025</p>
+        <p class="entry-org">Synesis IT PLC</p>
+        <ul>
+          <li>Designed an AI voicebot for the Bangladesh Election Commission (Project 105).</li>
+          <li>Enhanced Bangla-English ASR for out-of-vocabulary word handling and speaker diarization using Pyannote.</li>
+          <li>Built Azure-hosted MLM- and LLM-based conversational chatbots.</li>
+          <li>Integrated real-time Bangla-English closed captioning using ASR.</li>
+          <li>Contributed to SIT Convay denoiser improvements for speech-quality enhancement.</li>
+        </ul>
+      </article>
+
+      <h3>Research</h3>
+      <article class="entry">
+        <h4>Expressive Code-Mixed Bangla TTS with Code-Mix Normalization <span>(M.Eng. Thesis)</span></h4>
+        <p class="entry-meta">Ongoing</p>
+        <ul>
+          <li>Supervisor: Prof. Dr. M. Shahidur Rahman, Department of CSE, Shahjalal University of Science and Technology (SUST).</li>
+          <li>Developing an expressive Bangla-English code-mixed TTS framework that integrates a dedicated code-mix normalization front end with speech synthesis to improve handling of mixed-language text.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <h4>UGC-Funded Code-Mixed Bangla TTS Project</h4>
+        <p class="entry-meta">2025 – 2026</p>
+        <p class="entry-org">Research Assistant, SUST</p>
+        <ul>
+          <li>Completed the UGC-funded research project as a Research Assistant under Prof. Dr. M. Shahidur Rahman.</li>
+          <li>Contributed to the research and development of a Bangla-English code-mixed TTS pipeline, including language normalization and speech-synthesis components.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <h4>Low-Resource Machine Translation</h4>
+        <ul>
+          <li>Implemented Transformer and Seq2Seq+LSTM models for Hajong ↔ Bangla machine translation.</li>
+        </ul>
+      </article>
     </section>
 
-    <!-- Experience -->
-    <section class="section" id="experience" aria-labelledby="experience-title">
-      <div class="wrap">
-        <div class="section-head"><h2 class="section-title" id="experience-title">Experience</h2></div>
+    <section id="education" aria-labelledby="education-title">
+      <h2 id="education-title">Education</h2>
 
-        <div class="split">
-          <div class="split-col">
-            <h3 class="group-title">Work</h3>
-            <div class="timeline">
-              <article class="entry is-current">
-                <p class="entry-meta">Jan 2025 – Present</p>
-                <div class="entry-main">
-                  <h4 class="entry-title">Lecturer, Department of CSE</h4>
-                  <p class="entry-org">Green University of Bangladesh</p>
-                  <ul class="bullets">
-                    <li>Teaching Machine Learning, Data Mining, Natural Language Processing, Object-Oriented Programming, Operating Systems, Integrated Design Project, and Computational Thinking.</li>
-                    <li>Co-supervising 10+ undergraduate thesis groups on NLP, speech processing, LLM evaluation, and applied artificial intelligence.</li>
-                    <li>Advising project teams on applied AI, including development of a medical image diagnosis system.</li>
-                    <li>Served as a member of the Departmental Internship Coordination Board for five consecutive semesters, supporting internship planning, coordination, and student-industry engagement.</li>
-                  </ul>
-                </div>
-              </article>
+      <h3>University</h3>
+      <article class="entry">
+        <h4>Shahjalal University of Science and Technology</h4>
+        <p class="entry-meta">Oct 2025 – Ongoing</p>
+        <p class="entry-org">M.Eng. in Computer Science and Engineering</p>
+      </article>
 
-              <article class="entry">
-                <p class="entry-meta">Mar 2024 – Feb 2025</p>
-                <div class="entry-main">
-                  <h4 class="entry-title">AI Engineer</h4>
-                  <p class="entry-org">Synesis IT PLC</p>
-                  <ul class="bullets">
-                    <li>Designed an AI voicebot for the Bangladesh Election Commission (Project 105).</li>
-                    <li>Enhanced Bangla-English ASR for out-of-vocabulary word handling and speaker diarization using Pyannote.</li>
-                    <li>Built Azure-hosted MLM- and LLM-based conversational chatbots.</li>
-                    <li>Integrated real-time Bangla-English closed captioning using ASR.</li>
-                    <li>Contributed to SIT Convay denoiser improvements for speech-quality enhancement.</li>
-                  </ul>
-                </div>
-              </article>
-            </div>
-          </div>
+      <article class="entry">
+        <h4>Shahjalal University of Science and Technology</h4>
+        <p class="entry-meta">Feb 2019 – Feb 2024</p>
+        <p class="entry-org">B.Sc. in Computer Science and Engineering</p>
+        <p class="grade">CGPA: 3.74/4.00</p>
+      </article>
 
-          <div class="split-col">
-            <h3 class="group-title">Research</h3>
-            <div class="timeline">
-              <article class="entry is-current">
-                <p class="entry-meta">Ongoing</p>
-                <div class="entry-main">
-                  <h4 class="entry-title">Expressive Code-Mixed Bangla TTS with Code-Mix Normalization <span class="qualifier">(M.Eng. Thesis)</span></h4>
-                  <ul class="bullets">
-                    <li>Supervisor: Prof. Dr. M. Shahidur Rahman, Department of CSE, Shahjalal University of Science and Technology (SUST).</li>
-                    <li>Developing an expressive Bangla-English code-mixed TTS framework that integrates a dedicated code-mix normalization front end with speech synthesis to improve handling of mixed-language text.</li>
-                  </ul>
-                </div>
-              </article>
+      <h3>School and college</h3>
+      <article class="entry">
+        <h4>Notre Dame College, Dhaka</h4>
+        <p class="entry-meta">Jun 2016 – Jan 2018</p>
+        <p class="entry-org">Higher Secondary Certificate</p>
+        <p class="grade">GPA: 5.00/5.00 (Scholarship)</p>
+      </article>
 
-              <article class="entry">
-                <p class="entry-meta">2025 – 2026</p>
-                <div class="entry-main">
-                  <h4 class="entry-title">UGC-Funded Code-Mixed Bangla TTS Project</h4>
-                  <p class="entry-org">Research Assistant, SUST</p>
-                  <ul class="bullets">
-                    <li>Completed the UGC-funded research project as a Research Assistant under Prof. Dr. M. Shahidur Rahman.</li>
-                    <li>Contributed to the research and development of a Bangla-English code-mixed TTS pipeline, including language normalization and speech-synthesis components.</li>
-                  </ul>
-                </div>
-              </article>
-
-              <article class="entry">
-                <div class="entry-main">
-                  <h4 class="entry-title">Low-Resource Machine Translation</h4>
-                  <ul class="bullets">
-                    <li>Implemented Transformer and Seq2Seq+LSTM models for Hajong ↔ Bangla machine translation.</li>
-                  </ul>
-                </div>
-              </article>
-            </div>
-          </div>
-        </div>
-      </div>
+      <article class="entry">
+        <h4>Shamsul Hoque Khan School and College, Dhaka</h4>
+        <p class="entry-meta">Jan 2009 – Feb 2016</p>
+        <p class="entry-org">Secondary School Certificate</p>
+        <p class="grade">GPA: 5.00/5.00</p>
+      </article>
     </section>
 
-    <!-- Education -->
-    <section class="section" id="education" aria-labelledby="education-title">
-      <div class="wrap">
-        <div class="section-head"><h2 class="section-title" id="education-title">Education</h2></div>
+    <section id="supervision" aria-labelledby="supervision-title">
+      <h2 id="supervision-title">Student Supervision</h2>
 
-        <div class="split">
-          <div class="split-col">
-            <h3 class="group-title">University</h3>
-            <div class="timeline">
-              <article class="entry is-current">
-                <p class="entry-meta">Oct 2025 – Ongoing</p>
-                <div class="entry-main">
-                  <h4 class="entry-title">Shahjalal University of Science and Technology</h4>
-                  <p class="entry-org">M.Eng. in Computer Science and Engineering</p>
-                </div>
-              </article>
+      <p>Undergraduate thesis and project teams at Green University of Bangladesh that I have supervised, or co-supervised with colleagues.</p>
 
-              <article class="entry">
-                <p class="entry-meta">Feb 2019 – Feb 2024</p>
-                <div class="entry-main">
-                  <h4 class="entry-title">Shahjalal University of Science and Technology</h4>
-                  <p class="entry-org">B.Sc. in Computer Science and Engineering</p>
-                  <p class="grade">CGPA: 3.74/4.00</p>
-                </div>
-              </article>
-            </div>
-          </div>
+      <h3>Fall 2025</h3>
+      <article class="entry">
+        <h4>Md. Shaon Howlader, Md. Asadul Islam, and Samiya Akter</h4>
+        <p class="entry-meta">Thesis</p>
+        <p class="entry-org">Supervisor</p>
+      </article>
 
-          <div class="split-col">
-            <h3 class="group-title">School and college</h3>
-            <div class="timeline">
-              <article class="entry">
-                <p class="entry-meta">Jun 2016 – Jan 2018</p>
-                <div class="entry-main">
-                  <h4 class="entry-title">Notre Dame College, Dhaka</h4>
-                  <p class="entry-org">Higher Secondary Certificate</p>
-                  <p class="grade">GPA: 5.00/5.00 (Scholarship)</p>
-                </div>
-              </article>
+      <article class="entry">
+        <h4>Md Ruhan Azad, Md. Saleh Uddin, and Niloy Chakraborty</h4>
+        <p class="entry-meta">Project · Paper published</p>
+        <p class="entry-org">Co-supervisor with Sarifur Rahman</p>
+      </article>
 
-              <article class="entry">
-                <p class="entry-meta">Jan 2009 – Feb 2016</p>
-                <div class="entry-main">
-                  <h4 class="entry-title">Shamsul Hoque Khan School and College, Dhaka</h4>
-                  <p class="entry-org">Secondary School Certificate</p>
-                  <p class="grade">GPA: 5.00/5.00</p>
-                </div>
-              </article>
-            </div>
-          </div>
-        </div>
-      </div>
+      <article class="entry">
+        <h4>Ashraful Amin, Fauzia Akther, and Md Ahashan Habib Shekh Jibon</h4>
+        <p class="entry-meta">Thesis</p>
+        <p class="entry-org">Supervisor</p>
+      </article>
+
+      <article class="entry">
+        <h4>Mofasser Hossain and Sabuj Patowary</h4>
+        <p class="entry-meta">Thesis · Paper published</p>
+        <p class="entry-org">Co-supervisor with Prof. Dr. M. Saiful Azad</p>
+      </article>
+
+      <h3>Summer 2025</h3>
+      <article class="entry">
+        <h4>Fahad Sarkar and Md. Mahmudul Hasan Rifat</h4>
+        <p class="entry-meta">Thesis · Paper published</p>
+        <p class="entry-org">Supervisor</p>
+      </article>
+
+      <article class="entry">
+        <h4>Fahmida Akter Nupur, Md. Din Islam, and Md. Maruf Ahmmed</h4>
+        <p class="entry-meta">Thesis</p>
+        <p class="entry-org">Co-supervisor with Prof. Dr. M. Saiful Azad</p>
+      </article>
+
+      <article class="entry">
+        <h4>Minha Akter, Mubassiratul Jannat Esha, and Surma Akter</h4>
+        <p class="entry-meta">Thesis · Paper published</p>
+        <p class="entry-org">Supervisor</p>
+      </article>
+
+      <article class="entry">
+        <h4>Ismatul Islam Pranto, Mezbah Uddin Maruf, and Mitu Akter</h4>
+        <p class="entry-meta">Thesis · Paper published</p>
+        <p class="entry-org">Co-supervisor with Prof. Dr. M. Saiful Azad</p>
+      </article>
+
+      <article class="entry">
+        <h4>Dulal Mondal and Tanvir Ahammed</h4>
+        <p class="entry-meta">Thesis · Paper published</p>
+        <p class="entry-org">Supervisor</p>
+      </article>
+
+      <h3>Spring 2025</h3>
+      <article class="entry">
+        <h4>Aunika Farzana, Md. Yazuddin, and Mohammad Noman</h4>
+        <p class="entry-meta">Project</p>
+        <p class="entry-org">Co-supervisor with Md. Riad Hasan</p>
+      </article>
     </section>
 
-    <!-- Publications -->
-    <section class="section" id="publications" aria-labelledby="publications-title">
-      <div class="wrap">
-        <div class="section-head"><h2 class="section-title" id="publications-title">Publications</h2></div>
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects &amp; Skills</h2>
 
-        <div class="pub-wrap">
-          <p class="pub-intro">Journal articles, conference papers and preprints. My <a class="ext" href="https://scholar.google.com/citations?user=N2dzzwsAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a> profile lists citations.</p>
+      <h3>Featured projects</h3>
+      <article class="entry">
+        <h4><a href="https://github.com/Ataullha/Freshman-Utilities" target="_blank" rel="noopener">Freshman Utilities</a></h4>
+        <p class="entry-meta">Java, Firebase, Google Directions API</p>
+        <ul>
+          <li>Android app to facilitate campus navigation and info sharing for freshmen.</li>
+          <li>Implemented signup, verification, profile management, FAQ, map navigation, and media uploads.</li>
+        </ul>
+      </article>
 
-          <div class="pub-tools">
-            <div class="search">
-              <label class="sr-only" for="pub-search">Search publications</label>
-              <input id="pub-search" type="search" placeholder="Search by title, author or venue" autocomplete="off" spellcheck="false">
-            </div>
-            <div class="filters" role="group" aria-label="Filter publications by type">
-              <button class="filter" type="button" data-filter="all" aria-pressed="true">All <span class="n"></span></button>
-              <button class="filter" type="button" data-filter="journal" aria-pressed="false">Journal <span class="n"></span></button>
-              <button class="filter" type="button" data-filter="conference" aria-pressed="false">Conference <span class="n"></span></button>
-              <button class="filter" type="button" data-filter="preprint" aria-pressed="false">Preprint <span class="n"></span></button>
-            </div>
-          </div>
-          <p class="pub-count" id="pub-count" aria-live="polite"></p>
+      <article class="entry">
+        <h4><a href="https://github.com/Ataullha/CourseTrackr-online_course_management_system" target="_blank" rel="noopener">CourseTrackr</a></h4>
+        <p class="entry-meta">Java, Servlet, JSP, MySQL</p>
+        <ul>
+          <li>Web-based course management system with admin, teacher, and student roles.</li>
+          <li>Implemented course registration, listing, and management modules.</li>
+        </ul>
+      </article>
 
-          <ol class="pubs" id="pub-list" role="list">
-            <li class="pub" data-type="journal">
-              <p class="pub-year">2026</p>
-              <div>
-                <p class="pub-title">End-to-End Variational Speech Synthesis for the Endangered Sylheti Nagri Language</p>
-                <p class="pub-authors"><strong>Md. Ataullha</strong>, Soumik Paul Jisun, and M. Shahidur Rahman</p>
-                <p class="pub-venue">Systems and Soft Computing, Elsevier, 2026, Article 200496</p>
-                <div class="pub-meta">
-                  <span class="tag">Journal</span>
-                  <a class="pub-id" href="https://doi.org/10.1016/j.sasc.2026.200496" target="_blank" rel="noopener">DOI: 10.1016/j.sasc.2026.200496</a>
-                  <button class="link-btn" type="button" data-cite>Copy citation</button>
-                </div>
-              </div>
-            </li>
+      <article class="entry">
+        <h4><a href="https://github.com/Ataullha/QuesTek-Pro" target="_blank" rel="noopener">QuesTek Pro</a></h4>
+        <p class="entry-meta">Java, JavaFX, Text Files</p>
+        <ul>
+          <li>Desktop quiz application with admin verification and CSV result export.</li>
+        </ul>
+      </article>
 
-            <li class="pub" data-type="journal">
-              <p class="pub-year">2024</p>
-              <div>
-                <p class="pub-title">Mathematical Analysis and Prediction of Future Outbreak of Dengue on Time-Varying Contact Rates Using a Machine Learning Approach</p>
-                <p class="pub-authors">Md Shahidul Islam, Pabel Shahrear, Goutam Saha, <strong>Md. Ataullha</strong>, and M. Shahidur Rahman</p>
-                <p class="pub-venue">Computers in Biology and Medicine, Elsevier, 2024</p>
-                <div class="pub-meta">
-                  <span class="tag">Journal</span>
-                  <a class="pub-id" href="https://doi.org/10.1016/j.compbiomed.2024.108707" target="_blank" rel="noopener">DOI: 10.1016/j.compbiomed.2024.108707</a>
-                  <button class="link-btn" type="button" data-cite>Copy citation</button>
-                </div>
-              </div>
-            </li>
-
-            <li class="pub" data-type="conference">
-              <p class="pub-year">2027</p>
-              <div>
-                <p class="pub-title">BanApparelNet: Fine-Grained Classification of 27 Bangladeshi Garment Categories with Two-Phase EfficientNet Transfer Learning</p>
-                <p class="pub-authors">Fahad Sarker, Md. Mahmudul Hasan Rifat, <strong>Md. Ataullha</strong>, and M. Shahidur Rahman</p>
-                <p class="pub-venue">IEEE ICREST 2027, Dhaka, Bangladesh (to appear)</p>
-                <div class="pub-meta">
-                  <span class="tag">Conference</span>
-                  <span class="pub-note">Principal contributor and corresponding author</span>
-                  <button class="link-btn" type="button" data-cite>Copy citation</button>
-                </div>
-              </div>
-            </li>
-
-            <li class="pub" data-type="conference">
-              <p class="pub-year">2027</p>
-              <div>
-                <p class="pub-title">ShrutoLipii: An End-to-End System for Agenda-Wise Meeting Minutes Generation from Long-Form Code-Mixed Bangla Recordings</p>
-                <p class="pub-authors">Niloy Chakraborty, Saleh Uddin, Md. Ruhan Azad, Sharifur Rahman, and <strong>Md. Ataullha</strong></p>
-                <p class="pub-venue">IEEE ICREST 2027, Dhaka, Bangladesh (to appear)</p>
-                <div class="pub-meta">
-                  <span class="tag">Conference</span>
-                  <button class="link-btn" type="button" data-cite>Copy citation</button>
-                </div>
-              </div>
-            </li>
-
-            <li class="pub" data-type="conference">
-              <p class="pub-year">2027</p>
-              <div>
-                <p class="pub-title">FieldBridge: Field-Aggregated Arbitration Between a Topic Classifier and a Citation-Aware Retriever for Research-Domain Tagging</p>
-                <p class="pub-authors">Mofasser Hossain, Sabuj Patowary, <strong>Md. Ataullha</strong>, and Saiful Azad</p>
-                <p class="pub-venue">IEEE ICREST 2027, Dhaka, Bangladesh (to appear)</p>
-                <div class="pub-meta">
-                  <span class="tag">Conference</span>
-                  <button class="link-btn" type="button" data-cite>Copy citation</button>
-                </div>
-              </div>
-            </li>
-
-            <li class="pub" data-type="conference">
-              <p class="pub-year">2027</p>
-              <div>
-                <p class="pub-title">BnEn-CS: A Script-Aware Bengali–English Code-Switched Speech Dataset and Benchmark for Casual Bangladeshi Speech</p>
-                <p class="pub-authors">Fardows Alam Kayes, <strong>Md. Ataullha</strong>, and M. Shahidur Rahman</p>
-                <p class="pub-venue">IEEE ICREST 2027, Dhaka, Bangladesh (to appear)</p>
-                <div class="pub-meta">
-                  <span class="tag">Conference</span>
-                  <button class="link-btn" type="button" data-cite>Copy citation</button>
-                </div>
-              </div>
-            </li>
-
-            <li class="pub" data-type="conference">
-              <p class="pub-year">2026</p>
-              <div>
-                <p class="pub-title">BnMathLem: Enhancing Bangla Mathematical Problem-Solving Capabilities of LLMs through Mathematical Term-Driven Lemmatization</p>
-                <p class="pub-authors">Ismatul Islam Pranto, Mezbah Uddin Maruf, Mitu Akter, <strong>Md. Ataullha</strong>, and Saiful Azad</p>
-                <p class="pub-venue">IEEE ICCIT 2026, Cox’s Bazar, Bangladesh (to appear)</p>
-                <div class="pub-meta">
-                  <span class="tag">Conference</span>
-                  <button class="link-btn" type="button" data-cite>Copy citation</button>
-                </div>
-              </div>
-            </li>
-
-            <li class="pub" data-type="conference">
-              <p class="pub-year">2026</p>
-              <div>
-                <p class="pub-title">BECPE: Shared-Encoder Multi-Task Learning for Span-Level Emotion-Cause Pair Extraction in Bengali</p>
-                <p class="pub-authors">Tanvir Ahammed, Ferdous Ahmed, <strong>Md. Ataullha</strong>, and Tarek Mohammad</p>
-                <p class="pub-venue">IEEE ICCIT 2026, Cox’s Bazar, Bangladesh (to appear)</p>
-                <div class="pub-meta">
-                  <span class="tag">Conference</span>
-                  <button class="link-btn" type="button" data-cite>Copy citation</button>
-                </div>
-              </div>
-            </li>
-
-            <li class="pub" data-type="conference">
-              <p class="pub-year">2026</p>
-              <div>
-                <p class="pub-title">BASQP: A Benchmark for Explicit-Aspect Sentiment Quad Prediction in Bengali Restaurant and E-Commerce Reviews</p>
-                <p class="pub-authors">Tanvir Ahammed, <strong>Md. Ataullha</strong>, Mamunur Rashid Alex, and Tarek Mohammad</p>
-                <p class="pub-venue">IEEE ICCIT 2026, Cox’s Bazar, Bangladesh (to appear)</p>
-                <div class="pub-meta">
-                  <span class="tag">Conference</span>
-                  <button class="link-btn" type="button" data-cite>Copy citation</button>
-                </div>
-              </div>
-            </li>
-
-            <li class="pub" data-type="conference">
-              <p class="pub-year">2026</p>
-              <div>
-                <p class="pub-title">BHPD-220: A Novel Dataset and EfficientNet-B0 Framework for Comprehensive Historical Place Classification in Bangladesh</p>
-                <p class="pub-authors">Md. Shajahan Apurba, Nadira Jahan Ony, Sarwar Hosen, Hasimunnahar Shanta, <strong>Md. Ataullha</strong>, and M. Shahidur Rahman</p>
-                <p class="pub-venue">IEEE QPAIN 2026</p>
-                <div class="pub-meta">
-                  <span class="tag">Conference</span>
-                  <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=N2dzzwsAAAAJ&amp;citation_for_view=N2dzzwsAAAAJ:2P1L_qKh6hAC" target="_blank" rel="noopener">Google Scholar</a>
-                  <button class="link-btn" type="button" data-cite>Copy citation</button>
-                </div>
-              </div>
-            </li>
-
-            <li class="pub" data-type="conference">
-              <p class="pub-year">2025</p>
-              <div>
-                <p class="pub-title">PyBangla at BLP-2025 Task 2: Enhancing Bangla-to-Python Code Generation with Iterative Self-Correction and Multilingual Agents</p>
-                <p class="pub-authors">Jahidul Islam, <strong>Md. Ataullha</strong>, and Saiful Azad</p>
-                <p class="pub-venue">IJCNLP-AACL 2025</p>
-                <div class="pub-meta">
-                  <span class="tag">Conference</span>
-                  <button class="link-btn" type="button" data-cite>Copy citation</button>
-                </div>
-              </div>
-            </li>
-
-            <li class="pub" data-type="conference">
-              <p class="pub-year">2025</p>
-              <div>
-                <p class="pub-title">Evaluating and Enhancing Large Language Models for Islamic Question Answering</p>
-                <p class="pub-authors">Md. Naimul Haque, Mostahid Hasan Fahim, M. Reza Selim, Md. Minhajul Haque, Md. Fuad Al Amin, <strong>Md. Ataullha</strong>, and M. Shahidur Rahman</p>
-                <p class="pub-venue">ICCIT 2025</p>
-                <div class="pub-meta">
-                  <span class="tag">Conference</span>
-                  <button class="link-btn" type="button" data-cite>Copy citation</button>
-                </div>
-              </div>
-            </li>
-
-            <li class="pub" data-type="conference">
-              <p class="pub-year">2025</p>
-              <div>
-                <p class="pub-title">Structured Prompting and a Heterogeneous LLM Multi-Agent Framework for Financial Sentiment Analysis</p>
-                <p class="pub-authors">Adnan Sami Pavel, Sraboni Akhter, Asha Mony, <strong>Md. Ataullha</strong>, and Muhammad Aminur Rahaman</p>
-                <p class="pub-venue">IEEE i-COSTE 2025</p>
-                <div class="pub-meta">
-                  <span class="tag">Conference</span>
-                  <button class="link-btn" type="button" data-cite>Copy citation</button>
-                </div>
-              </div>
-            </li>
-
-            <li class="pub" data-type="conference">
-              <p class="pub-year">2025</p>
-              <div>
-                <p class="pub-title">CXR-Next: An Explainable Multi-Class Deep Learning Framework for Thoracic Disease Classification from Chest X-Rays</p>
-                <p class="pub-authors">Md Faisal Hasan, Mst Rokshanara Toma, <strong>Md. Ataullha</strong>, Sharifur Rahman, and M. Shahidur Rahman</p>
-                <p class="pub-venue">IDAA 2025</p>
-                <div class="pub-meta">
-                  <span class="tag">Conference</span>
-                  <button class="link-btn" type="button" data-cite>Copy citation</button>
-                </div>
-              </div>
-            </li>
-
-            <li class="pub" data-type="conference">
-              <p class="pub-year">2025</p>
-              <div>
-                <p class="pub-title">Enhancing Code Synthesis with Bangla Instructions via Fine-Tuned Gemma-3</p>
-                <p class="pub-authors">Md. Muzahidul Islam, <strong>Md. Ataullha</strong>, Sharifur Rahman, and M. Shahidur Rahman</p>
-                <p class="pub-venue">IDAA 2025</p>
-                <div class="pub-meta">
-                  <span class="tag">Conference</span>
-                  <button class="link-btn" type="button" data-cite>Copy citation</button>
-                </div>
-              </div>
-            </li>
-
-            <li class="pub" data-type="conference">
-              <p class="pub-year">2025</p>
-              <div>
-                <p class="pub-title">D-D3N: Dropout-Regularized Deep Neural Networks for Android Malware Detection</p>
-                <p class="pub-authors">Md. Hasibul Hasan, Sourav Podder, Syed Abdullah, Saiful Azad, Saurav Chandra Das, and <strong>Md. Ataullha</strong></p>
-                <p class="pub-venue">IEEE RAAICON 2025</p>
-                <div class="pub-meta">
-                  <span class="tag">Conference</span>
-                  <button class="link-btn" type="button" data-cite>Copy citation</button>
-                </div>
-              </div>
-            </li>
-
-            <li class="pub" data-type="conference">
-              <p class="pub-year">2024</p>
-              <div>
-                <p class="pub-title">BanFish: A Dataset for Classifying Common Bangladeshi Fish Species</p>
-                <p class="pub-authors"><strong>Md. Ataullha</strong>, Soumik Paul Jisun, Ishrat Jahan, and Mushfiqur Rahman</p>
-                <p class="pub-venue">IEEE ICEEICT 2024</p>
-                <div class="pub-meta">
-                  <span class="tag">Conference</span>
-                  <a class="pub-id" href="https://doi.org/10.1109/ICEEICT62016.2024.10534462" target="_blank" rel="noopener">DOI: 10.1109/ICEEICT62016.2024.10534462</a>
-                  <button class="link-btn" type="button" data-cite>Copy citation</button>
-                </div>
-              </div>
-            </li>
-
-            <li class="pub" data-type="conference">
-              <p class="pub-year">2023</p>
-              <div>
-                <p class="pub-title">PakhiderChobi: A Comprehensive Dataset for Real-Time Detection of Bangladeshi Birds</p>
-                <p class="pub-authors"><strong>Md. Ataullha</strong>, Mushfiqur Rahman, and M. Shahidur Rahman</p>
-                <p class="pub-venue">IEEE ICCIT 2023</p>
-                <div class="pub-meta">
-                  <span class="tag">Conference</span>
-                  <a class="pub-id" href="https://doi.org/10.1109/ICCIT60459.2023.10441421" target="_blank" rel="noopener">DOI: 10.1109/ICCIT60459.2023.10441421</a>
-                  <button class="link-btn" type="button" data-cite>Copy citation</button>
-                </div>
-              </div>
-            </li>
-
-            <li class="pub" data-type="preprint">
-              <p class="pub-year">2025</p>
-              <div>
-                <p class="pub-title">IsharaKotha: A Comprehensive Avatar-based Bangla Sign Language Corpus</p>
-                <p class="pub-authors">MD. Ashikul Islam, Prato Dewan, Md Fuadul Islam, <strong>Md. Ataullha</strong>, and M. Shahidur Rahman</p>
-                <p class="pub-venue">arXiv preprint, 2025</p>
-                <div class="pub-meta">
-                  <span class="tag">Preprint</span>
-                  <a class="pub-id" href="https://arxiv.org/abs/2511.16896" target="_blank" rel="noopener">arXiv:2511.16896</a>
-                  <button class="link-btn" type="button" data-cite>Copy citation</button>
-                </div>
-              </div>
-            </li>
-
-            <li class="pub" data-type="preprint">
-              <p class="pub-year">2023</p>
-              <div>
-                <p class="pub-title">Bengali Document Layout Analysis with Detectron2</p>
-                <p class="pub-authors"><strong>Md. Ataullha</strong>, Mahedi Hassan Rabby, Mushfiqur Rahman, and Tahsina Bintay Azam</p>
-                <p class="pub-venue">arXiv preprint, 2023</p>
-                <div class="pub-meta">
-                  <span class="tag">Preprint</span>
-                  <a class="pub-id" href="https://arxiv.org/abs/2308.13769" target="_blank" rel="noopener">arXiv:2308.13769</a>
-                  <button class="link-btn" type="button" data-cite>Copy citation</button>
-                </div>
-              </div>
-            </li>
-          </ol>
-
-          <p class="pub-empty" id="pub-empty" hidden>No publications match your search. <button class="link-btn" type="button" id="pub-clear">Clear search and filters</button></p>
+      <h3>Technical skills</h3>
+      <dl>
+        <div>
+          <dt>Languages</dt>
+          <dd>Python, C/C++, Java, JavaScript, SQL</dd>
         </div>
-      </div>
+        <div>
+          <dt>Frameworks</dt>
+          <dd>PyTorch, TensorFlow, FastAPI, React, Android</dd>
+        </div>
+        <div>
+          <dt>Tools</dt>
+          <dd>Git, Linux, Azure, Firebase, Pandas, Scikit-learn</dd>
+        </div>
+        <div>
+          <dt>Soft skills</dt>
+          <dd>Project Management, Time Management</dd>
+        </div>
+      </dl>
     </section>
 
-    <!-- Student supervision -->
-    <section class="section" id="supervision" aria-labelledby="supervision-title">
-      <div class="wrap">
-        <div class="section-head"><h2 class="section-title" id="supervision-title">Student Supervision</h2></div>
+    <section id="service" aria-labelledby="service-title">
+      <h2 id="service-title">Academic Leadership &amp; Service</h2>
 
-        <p class="pub-intro">Undergraduate thesis and project teams at Green University of Bangladesh that I have supervised, or co-supervised with colleagues.</p>
-        <p class="sup-key"><span class="sup-swatch" aria-hidden="true"></span>Green means a paper from the team’s work has been published.</p>
+      <h3>Leadership and coaching</h3>
+      <ul>
+        <li><strong>Founding Deputy Moderator</strong>, Green University Competitive Programming Community (GUBCPC). Built and led the university’s competitive programming training through regular problem-solving sessions and contest preparation, helping GUB rank <strong>2nd among private universities</strong> and <strong>11th nationally</strong> on the July 2026 Bangladesh programming leaderboard.</li>
+        <li><strong>ICPC Coach</strong>, 2025 ICPC Asia Dhaka Regional Contest. Coached a GUB team that qualified for the <strong>onsite regional round</strong> and earned an <strong>Honorable Mention</strong> (December 2025).</li>
+      </ul>
 
-        <h3 class="group-title">Fall 2025</h3>
-        <div class="timeline">
-          <article class="entry">
-            <p class="entry-meta">Thesis</p>
-            <div class="entry-main">
-              <h4 class="entry-title"><span class="person">Md. Shaon Howlader,</span> <span class="person">Md. Asadul Islam,</span> and <span class="person">Samiya Akter</span></h4>
-              <p class="entry-org">Supervisor</p>
-            </div>
-          </article>
+      <h3>Organizing and judging</h3>
+      <ul>
+        <li><strong>Workshop Organizer</strong>, STI 2026 (International Conference on Sustainable Technologies for Industry 5.0).</li>
+        <li><strong>Co-organizer</strong>, co-located workshop at STI 2025.</li>
+        <li><strong>Organizer</strong>, Deep Learning Enigma 1.0 Competition, SUST CSE Carnival 2024.</li>
+        <li><strong>Judge</strong>, Hack The AI National Hackathon.</li>
+      </ul>
 
-          <article class="entry">
-            <p class="entry-meta">Project<span class="tag tag-published">Paper published</span></p>
-            <div class="entry-main">
-              <h4 class="entry-title"><span class="person">Md Ruhan Azad,</span> <span class="person">Md. Saleh Uddin,</span> and <span class="person">Niloy Chakraborty</span></h4>
-              <p class="entry-org">Co-supervisor with <span class="person">Sarifur Rahman</span></p>
-            </div>
-          </article>
+      <h3>Reviewing</h3>
+      <ul>
+        <li><strong>Journal Reviewer</strong>, SUST Journal of Science and Technology (SUST JST).</li>
+        <li><strong>Conference Reviewer</strong>, ICCIT (2024, 2025, 2026) and ICECTE 2026.</li>
+      </ul>
 
-          <article class="entry">
-            <p class="entry-meta">Thesis</p>
-            <div class="entry-main">
-              <h4 class="entry-title"><span class="person">Ashraful Amin,</span> <span class="person">Fauzia Akther,</span> and <span class="person">Md Ahashan Habib Shekh Jibon</span></h4>
-              <p class="entry-org">Supervisor</p>
-            </div>
-          </article>
-
-          <article class="entry">
-            <p class="entry-meta">Thesis<span class="tag tag-published">Paper published</span></p>
-            <div class="entry-main">
-              <h4 class="entry-title"><span class="person">Mofasser Hossain</span> and <span class="person">Sabuj Patowary</span></h4>
-              <p class="entry-org">Co-supervisor with <span class="person">Prof. Dr. M. Saiful Azad</span></p>
-            </div>
-          </article>
-        </div>
-
-        <h3 class="group-title">Summer 2025</h3>
-        <div class="timeline">
-          <article class="entry">
-            <p class="entry-meta">Thesis<span class="tag tag-published">Paper published</span></p>
-            <div class="entry-main">
-              <h4 class="entry-title"><span class="person">Fahad Sarkar</span> and <span class="person">Md. Mahmudul Hasan Rifat</span></h4>
-              <p class="entry-org">Supervisor</p>
-            </div>
-          </article>
-
-          <article class="entry">
-            <p class="entry-meta">Thesis</p>
-            <div class="entry-main">
-              <h4 class="entry-title"><span class="person">Fahmida Akter Nupur,</span> <span class="person">Md. Din Islam,</span> and <span class="person">Md. Maruf Ahmmed</span></h4>
-              <p class="entry-org">Co-supervisor with <span class="person">Prof. Dr. M. Saiful Azad</span></p>
-            </div>
-          </article>
-
-          <article class="entry">
-            <p class="entry-meta">Thesis<span class="tag tag-published">Paper published</span></p>
-            <div class="entry-main">
-              <h4 class="entry-title"><span class="person">Minha Akter,</span> <span class="person">Mubassiratul Jannat Esha,</span> and <span class="person">Surma Akter</span></h4>
-              <p class="entry-org">Supervisor</p>
-            </div>
-          </article>
-
-          <article class="entry">
-            <p class="entry-meta">Thesis<span class="tag tag-published">Paper published</span></p>
-            <div class="entry-main">
-              <h4 class="entry-title"><span class="person">Ismatul Islam Pranto,</span> <span class="person">Mezbah Uddin Maruf,</span> and <span class="person">Mitu Akter</span></h4>
-              <p class="entry-org">Co-supervisor with <span class="person">Prof. Dr. M. Saiful Azad</span></p>
-            </div>
-          </article>
-
-          <article class="entry">
-            <p class="entry-meta">Thesis<span class="tag tag-published">Paper published</span></p>
-            <div class="entry-main">
-              <h4 class="entry-title"><span class="person">Dulal Mondal</span> and <span class="person">Tanvir Ahammed</span></h4>
-              <p class="entry-org">Supervisor</p>
-            </div>
-          </article>
-        </div>
-
-        <h3 class="group-title">Spring 2025</h3>
-        <div class="timeline">
-          <article class="entry">
-            <p class="entry-meta">Project</p>
-            <div class="entry-main">
-              <h4 class="entry-title"><span class="person">Aunika Farzana,</span> <span class="person">Md. Yazuddin,</span> and <span class="person">Mohammad Noman</span></h4>
-              <p class="entry-org">Co-supervisor with <span class="person">Md. Riad Hasan</span></p>
-            </div>
-          </article>
-        </div>
-      </div>
+      <h3>Projects, grants and mentorship</h3>
+      <ul>
+        <li><strong>Project Member</strong>, HEAT Project, Green University of Bangladesh (BDResNET).</li>
+        <li><strong>Research Assistant</strong>, Code-Mixed Bangla TTS Project, SUST.</li>
+        <li><strong>Grant Writing:</strong> Contributed to multiple research-grant proposals submitted to <strong>UGC</strong> and <strong>RTP</strong> as a research assistant and project member.</li>
+        <li><strong>Student Mentorship:</strong> Currently mentoring 3+ undergraduate research teams on TTS, LLM evaluation, and low-resource NMT; previously mentored teams on regional audio classification and ethnic-language TTS.</li>
+      </ul>
     </section>
 
-    <!-- Projects and skills -->
-    <section class="section" id="projects" aria-labelledby="projects-title">
-      <div class="wrap">
-        <div class="section-head"><h2 class="section-title" id="projects-title">Projects &amp; Skills</h2></div>
+    <section id="honors" aria-labelledby="honors-title">
+      <h2 id="honors-title">Certifications &amp; Achievements</h2>
 
-        <h3 class="group-title">Featured projects</h3>
-        <div class="cards cards-3">
-          <article class="project card">
-            <p class="project-stack">Java, Firebase, Google Directions API</p>
-            <h4 class="entry-title"><a class="ext" href="https://github.com/Ataullha/Freshman-Utilities" target="_blank" rel="noopener">Freshman Utilities</a></h4>
-            <ul class="bullets">
-              <li>Android app to facilitate campus navigation and info sharing for freshmen.</li>
-              <li>Implemented signup, verification, profile management, FAQ, map navigation, and media uploads.</li>
-            </ul>
-          </article>
+      <h3>Professional certification</h3>
+      <p><strong>Certificate in Teaching and Learning (CTL)</strong>, Center of Excellence for Teaching &amp; Learning (CETL), Green University of Bangladesh, Spring 2026. Professional development program on course design, outcome-based education, assessment, and student-centered teaching. <em>(Cert. No. CETL/CTL29/2026/021)</em></p>
 
-          <article class="project card">
-            <p class="project-stack">Java, Servlet, JSP, MySQL</p>
-            <h4 class="entry-title"><a class="ext" href="https://github.com/Ataullha/CourseTrackr-online_course_management_system" target="_blank" rel="noopener">CourseTrackr</a></h4>
-            <ul class="bullets">
-              <li>Web-based course management system with admin, teacher, and student roles.</li>
-              <li>Implemented course registration, listing, and management modules.</li>
-            </ul>
-          </article>
-
-          <article class="project card">
-            <p class="project-stack">Java, JavaFX, Text Files</p>
-            <h4 class="entry-title"><a class="ext" href="https://github.com/Ataullha/QuesTek-Pro" target="_blank" rel="noopener">QuesTek Pro</a></h4>
-            <ul class="bullets">
-              <li>Desktop quiz application with admin verification and CSV result export.</li>
-            </ul>
-          </article>
-        </div>
-
-        <h3 class="group-title">Technical skills</h3>
-        <dl class="skills">
-          <div class="card"><dt>Languages</dt><dd><ul class="chips"><li>Python</li><li>C/C++</li><li>Java</li><li>JavaScript</li><li>SQL</li></ul></dd></div>
-          <div class="card"><dt>Frameworks</dt><dd><ul class="chips"><li>PyTorch</li><li>TensorFlow</li><li>FastAPI</li><li>React</li><li>Android</li></ul></dd></div>
-          <div class="card"><dt>Tools</dt><dd><ul class="chips"><li>Git</li><li>Linux</li><li>Azure</li><li>Firebase</li><li>Pandas</li><li>Scikit-learn</li></ul></dd></div>
-          <div class="card"><dt>Soft skills</dt><dd><ul class="chips"><li>Project Management</li><li>Time Management</li></ul></dd></div>
-        </dl>
-      </div>
+      <h3>Achievements</h3>
+      <ul>
+        <li>Kaggle Notebook Expert (1×). <a href="https://www.kaggle.com/ataullhasaim" target="_blank" rel="noopener">Kaggle Profile</a></li>
+        <li>Top 6% in DL Sprint 3.0, BUET CSE Fest 2024; Top 10% in DL Sprint 2.0, BUET CSE Fest 2023.</li>
+        <li>Top 28% in the Bengali.AI Speech Recognition Competition.</li>
+        <li>Awarded General Grade Government Scholarship for HSC excellence.</li>
+        <li>Participated in ICT Ministry-sponsored training on UE4-based mobile game and app development.</li>
+      </ul>
     </section>
 
-    <!-- Leadership and service -->
-    <section class="section" id="service" aria-labelledby="service-title">
-      <div class="wrap">
-        <div class="section-head"><h2 class="section-title" id="service-title">Academic Leadership &amp; Service</h2></div>
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
 
-        <div class="cards cards-2">
-          <div class="card">
-            <h3 class="card-label">Leadership and coaching</h3>
-            <ul class="rich">
-              <li><strong>Founding Deputy Moderator</strong>, Green University Competitive Programming Community (GUBCPC). Built and led the university’s competitive programming training through regular problem-solving sessions and contest preparation, helping GUB rank <strong>2nd among private universities</strong> and <strong>11th nationally</strong> on the July 2026 Bangladesh programming leaderboard.</li>
-              <li><strong>ICPC Coach</strong>, 2025 ICPC Asia Dhaka Regional Contest. Coached a GUB team that qualified for the <strong>onsite regional round</strong> and earned an <strong>Honorable Mention</strong> (December 2025).</li>
-            </ul>
-          </div>
+      <p>I’m always interested in discussing research collaborations, academic opportunities, or innovative AI projects in low-resource language technologies.</p>
 
-          <div class="card">
-            <h3 class="card-label">Organizing and judging</h3>
-            <ul class="rich">
-              <li><strong>Workshop Organizer</strong>, STI 2026 (International Conference on Sustainable Technologies for Industry 5.0).</li>
-              <li><strong>Co-organizer</strong>, co-located workshop at STI 2025.</li>
-              <li><strong>Organizer</strong>, Deep Learning Enigma 1.0 Competition, SUST CSE Carnival 2024.</li>
-              <li><strong>Judge</strong>, Hack The AI National Hackathon.</li>
-            </ul>
-          </div>
+      <p><a href="mailto:ataullha00@gmail.com">ataullha00@gmail.com</a></p>
 
-          <div class="card">
-            <h3 class="card-label">Reviewing</h3>
-            <ul class="rich">
-              <li><strong>Journal Reviewer</strong>, SUST Journal of Science and Technology (SUST JST).</li>
-              <li><strong>Conference Reviewer</strong>, ICCIT (2024, 2025, 2026) and ICECTE 2026.</li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <h3 class="card-label">Projects, grants and mentorship</h3>
-            <ul class="rich">
-              <li><strong>Project Member</strong>, HEAT Project, Green University of Bangladesh (BDResNET).</li>
-              <li><strong>Research Assistant</strong>, Code-Mixed Bangla TTS Project, SUST.</li>
-              <li><strong>Grant Writing:</strong> Contributed to multiple research-grant proposals submitted to <strong>UGC</strong> and <strong>RTP</strong> as a research assistant and project member.</li>
-              <li><strong>Student Mentorship:</strong> Currently mentoring 3+ undergraduate research teams on TTS, LLM evaluation, and low-resource NMT; previously mentored teams on regional audio classification and ethnic-language TTS.</li>
-            </ul>
-          </div>
+      <dl>
+        <div>
+          <dt>Phone</dt>
+          <dd><a href="tel:+8801879093418">+880-1879-093418</a></dd>
         </div>
+        <div>
+          <dt>Location</dt>
+          <dd>Dhaka, Bangladesh</dd>
+        </div>
+      </dl>
+
+      <h3>References</h3>
+      <div class="reference">
+        <p><strong>Dr. Mohammad Shahidur Rahman</strong></p>
+        <p>Professor, Department of CSE</p>
+        <p>Shahjalal University of Science and Technology</p>
+        <p>Thesis supervisor and mentor</p>
+        <p><a href="mailto:rahmanms@sust.edu">rahmanms@sust.edu</a></p>
+      </div>
+      <div class="reference">
+        <p><strong>Dr. Md. Saiful Azad</strong></p>
+        <p>Professor, Department of CSE</p>
+        <p>United International University</p>
+        <p><a href="mailto:saiful@cse.uiu.ac.bd">saiful@cse.uiu.ac.bd</a></p>
       </div>
     </section>
-
-    <!-- Certifications and achievements -->
-    <section class="section" id="honors" aria-labelledby="honors-title">
-      <div class="wrap">
-        <div class="section-head"><h2 class="section-title" id="honors-title">Certifications &amp; Achievements</h2></div>
-
-        <div class="cards cards-2">
-          <div class="card">
-            <h3 class="card-label">Professional certification</h3>
-            <p class="cert"><strong>Certificate in Teaching and Learning (CTL)</strong>, Center of Excellence for Teaching &amp; Learning (CETL), Green University of Bangladesh, Spring 2026. Professional development program on course design, outcome-based education, assessment, and student-centered teaching. <em>(Cert. No. CETL/CTL29/2026/021)</em></p>
-          </div>
-
-          <div class="card">
-            <h3 class="card-label">Achievements</h3>
-            <ul class="rich">
-              <li>Kaggle Notebook Expert (1×). <a class="ext" href="https://www.kaggle.com/ataullhasaim" target="_blank" rel="noopener">Kaggle Profile</a></li>
-              <li>Top 6% in DL Sprint 3.0, BUET CSE Fest 2024; Top 10% in DL Sprint 2.0, BUET CSE Fest 2023.</li>
-              <li>Top 28% in the Bengali.AI Speech Recognition Competition.</li>
-              <li>Awarded General Grade Government Scholarship for HSC excellence.</li>
-              <li>Participated in ICT Ministry-sponsored training on UE4-based mobile game and app development.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact and references -->
-    <section class="section" id="contact" aria-labelledby="contact-title">
-      <div class="wrap">
-        <div class="section-head"><h2 class="section-title" id="contact-title">Contact</h2></div>
-
-        <div class="contact-grid">
-          <div class="contact-main">
-            <p class="contact-lead lead">I’m always interested in discussing research collaborations, academic opportunities, or innovative AI projects in low-resource language technologies.</p>
-
-            <p class="contact-email">
-              <a href="mailto:ataullha00@gmail.com">ataullha00@gmail.com</a>
-              <button class="link-btn" type="button" data-copy="ataullha00@gmail.com">Copy address</button>
-            </p>
-
-            <dl class="contact">
-              <div>
-                <dt>Phone</dt>
-                <dd><a href="tel:+8801879093418">+880-1879-093418</a></dd>
-              </div>
-              <div>
-                <dt>Location</dt>
-                <dd>Dhaka, Bangladesh</dd>
-              </div>
-            </dl>
-          </div>
-
-          <ul class="link-cards" role="list" aria-label="Profiles and teaching tools">
-            <li>
-              <a class="link-card" href="https://scholar.google.com/citations?user=N2dzzwsAAAAJ&amp;hl=en" target="_blank" rel="noopener">
-                <strong>Google Scholar</strong>
-                <small>Citations and full publication list</small>
-              </a>
-            </li>
-            <li>
-              <a class="link-card" href="https://github.com/Ataullha" target="_blank" rel="noopener">
-                <strong>GitHub</strong>
-                <small>Code and projects</small>
-              </a>
-            </li>
-            <li>
-              <a class="link-card" href="https://www.linkedin.com/in/ataullha/" target="_blank" rel="noopener">
-                <strong>LinkedIn</strong>
-                <small>Professional profile</small>
-              </a>
-            </li>
-            <li>
-              <a class="link-card" href="https://www.kaggle.com/ataullhasaim" target="_blank" rel="noopener">
-                <strong>Kaggle</strong>
-                <small>Notebooks and competitions</small>
-              </a>
-            </li>
-            <li>
-              <a class="link-card" href="https://drive.google.com/drive/folders/1QbEy4uw0_rb6Ky7zBQwojZA8cfYV_0Xj?usp=sharing" target="_blank" rel="noopener">
-                <strong>Classroom resources</strong>
-                <small>Teaching material on Google Drive</small>
-              </a>
-            </li>
-            <li>
-              <a class="link-card" href="/FreeBoard/" target="_blank" rel="noopener">
-                <strong>FreeBoard whiteboard</strong>
-                <small>Offline-first whiteboard for learning and thinking</small>
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <h3 class="group-title">References</h3>
-        <div class="refs">
-          <div class="ref card">
-            <p class="ref-name">Dr. Mohammad Shahidur Rahman</p>
-            <p class="ref-role">Professor, Department of CSE</p>
-            <p>Shahjalal University of Science and Technology</p>
-            <p>Thesis supervisor and mentor</p>
-            <p><a href="mailto:rahmanms@sust.edu">rahmanms@sust.edu</a></p>
-          </div>
-          <div class="ref card">
-            <p class="ref-name">Dr. Md. Saiful Azad</p>
-            <p class="ref-role">Professor, Department of CSE</p>
-            <p>United International University</p>
-            <p><a href="mailto:saiful@cse.uiu.ac.bd">saiful@cse.uiu.ac.bd</a></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <p>&copy; <span id="year">2025–2026</span> Md. Ataullha. All rights reserved.</p>
-      <p>Built by hand with plain HTML, CSS and JavaScript.</p>
-      <p class="back-top"><a href="#top">Back to top</a></p>
+    <div class="footer-links">
+      <p>&copy; 2025–2026 Md. Ataullha</p>
+      <p><a href="#top">Back to top</a></p>
     </div>
+    <details class="verse" id="verse">
+      <summary>A verse from the Qur’an</summary>
+      <figure>
+        <blockquote>
+          <p lang="ar" dir="rtl">ٱلَّذِينَ ءَامَنُوا۟ وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ ٱللَّهِ ۗ أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ</p>
+          <p>Those who have believed and whose hearts are assured by the remembrance of Allah. Unquestionably, by the remembrance of Allah hearts are assured.</p>
+        </blockquote>
+        <figcaption>
+          <a href="https://quran.com/13/28">Ar-Ra’d 13:28</a><br>
+          Arabic text &copy; 2007–2025 <a href="https://tanzil.net/">Tanzil Project</a>
+          (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>).
+          English translation by Saheeh International.
+        </figcaption>
+      </figure>
+    </details>
   </footer>
-
-  <script src="assets/verses.js" defer></script>
-  <script src="assets/main.js" defer></script>
 </body>
 </html>
