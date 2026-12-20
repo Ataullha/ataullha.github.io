@@ -61,6 +61,7 @@
       top: 0;
       padding: 0.4rem 0.6rem;
       background: #fff;
+      z-index: 2;
       transform: translateY(-150%);
     }
 
@@ -75,7 +76,7 @@
 
     h1 {
       margin: 0 0 0.6rem;
-      font-size: clamp(2.2rem, 7vw, 3.15rem);
+      font-size: clamp(1.84rem, 6.5vw, 3.15rem);
     }
 
     h2 {
@@ -118,17 +119,24 @@
     }
 
     .masthead {
-      padding-top: 3rem;
+      padding: 2.25rem 0 1.75rem;
     }
 
     .profile {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 9.75rem;
+      grid-template-columns: minmax(0, 1fr) 9rem;
+      grid-template-rows: auto 1fr;
+      column-gap: 2rem;
       align-items: start;
-      gap: 2rem;
+    }
+
+    .profile-heading, .profile-bio {
+      grid-column: 1;
     }
 
     .portrait {
+      grid-column: 2;
+      grid-row: 1 / span 2;
       display: block;
       width: 100%;
       height: auto;
@@ -163,14 +171,36 @@
     }
 
     .site-nav {
-      margin-top: 2rem;
-      padding: 0.7rem 0;
-      border-top: 1px solid #d4d4d4;
+      padding: 0.35rem 0;
+      background: #fff;
       border-bottom: 1px solid #d4d4d4;
     }
 
     .site-nav ul {
-      margin-bottom: 0;
+      margin: 0;
+      gap: 0 1.25rem;
+    }
+
+    .site-nav a {
+      display: block;
+      padding: 0.4rem 0;
+      text-decoration: none;
+    }
+
+    .site-nav a:hover, .site-nav a:focus-visible {
+      text-decoration: underline;
+    }
+
+    @media (min-width: 48rem) {
+      .site-nav {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+      }
+
+      main, main section {
+        scroll-margin-top: 3rem;
+      }
     }
 
     section {
@@ -242,51 +272,65 @@
       gap: 0.25rem 1rem;
     }
 
-    .verse summary {
-      width: fit-content;
-      cursor: pointer;
+    .verse {
+      padding: 0.9rem 1.15rem;
+      background: #f6f8fa;
+      border-left: 3px solid #56718b;
     }
 
-    .verse figure {
-      margin: 0.75rem 0 0;
-      max-width: 44rem;
+    .verse h2 {
+      margin-bottom: 0.45rem;
+      font-size: 1.12rem;
     }
 
-    .verse blockquote {
+    .verse figure, .verse blockquote {
       margin: 0;
-      padding-left: 0.85rem;
-      border-left: 2px solid #d4d4d4;
-      color: #232323;
-      font: 1.0625rem/1.6 Georgia, "Times New Roman", serif;
+    }
+
+    .verse blockquote p {
+      margin-bottom: 0.45rem;
     }
 
     .verse [lang="ar"] {
-      font-size: 1.35rem;
+      font: 1.45rem/1.75 "Times New Roman", serif;
+      overflow-wrap: normal;
+    }
+
+    .verse figcaption {
+      color: #494949;
+      font: 0.83rem/1.55 Arial, Helvetica, sans-serif;
+    }
+
+    .verse-attribution {
+      display: block;
+    }
+
+    #about {
+      border-top: 0;
     }
 
     @media (max-width: 38rem) {
       .masthead {
-        padding-top: 1.75rem;
+        padding: 1.5rem 0;
       }
 
       .profile {
-        grid-template-columns: minmax(0, 1fr) 6rem;
-        gap: 1rem;
-      }
-
-      .site-nav {
-        margin-top: 1.25rem;
-      }
-    }
-
-    @media (max-width: 23rem) {
-      .profile {
-        display: block;
+        grid-template-columns: minmax(0, 1fr) 5.25rem;
+        grid-template-rows: auto auto;
+        gap: 0.65rem 1rem;
       }
 
       .portrait {
-        width: 6rem;
-        margin-top: 1rem;
+        grid-row: 1;
+        align-self: center;
+      }
+
+      .profile-bio {
+        grid-column: 1 / -1;
+      }
+
+      .profile-heading p {
+        margin-bottom: 0;
       }
     }
   </style>
@@ -295,14 +339,30 @@
 <body id="top">
   <a class="skip-link" href="#main">Skip to main content</a>
 
+  <nav class="site-nav" aria-label="Sections">
+    <ul class="link-list">
+      <li><a href="#about">About</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#supervision">Supervision</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#service">Service</a></li>
+      <li><a href="#honors">Honors</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
   <header class="masthead">
     <div class="profile">
-      <div>
+      <div class="profile-heading">
         <h1>Md. Ataullha</h1>
         <p class="affiliation">
           Lecturer, Department of Computer Science and Engineering<br>
           Green University of Bangladesh, Dhaka
         </p>
+      </div>
+      <div class="profile-bio">
         <p>I work on speech and language technology for low-resource languages. My M.Eng. research at Shahjalal University of Science and Technology focuses on expressive Bangla–English text-to-speech and code-mixed text normalization.</p>
         <ul class="link-list profile-links" aria-label="Academic profiles and resources">
           <li><a href="cv/Md_Ataullha_CV.pdf" download="Md_Ataullha_CV.pdf">Download CV</a></li>
@@ -317,23 +377,26 @@
       </div>
       <img class="portrait" src="images/ataullha-480.webp" width="480" height="720" alt="Illustrated portrait of Md. Ataullha">
     </div>
-
-    <nav class="site-nav" aria-label="Sections">
-      <ul class="link-list">
-        <li><a href="#about">About</a></li>
-        <li><a href="#publications">Publications</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#supervision">Supervision</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#service">Service</a></li>
-        <li><a href="#honors">Honors</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
   </header>
 
   <main id="main" tabindex="-1">
+    <section class="verse" id="verse" aria-labelledby="verse-title">
+      <h2 id="verse-title">From the Qur’an</h2>
+      <figure>
+        <blockquote>
+          <p lang="ar" dir="rtl">ٱلَّذِينَ ءَامَنُوا۟ وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ ٱللَّهِ ۗ أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ</p>
+          <p>Those who have believed and whose hearts are assured by the remembrance of Allah. Unquestionably, by the remembrance of Allah hearts are assured.</p>
+        </blockquote>
+        <figcaption>
+          <a href="https://quran.com/13/28">Ar-Ra’d 13:28</a><span class="verse-attribution">
+            Arabic text &copy; 2007–2025 <a href="https://tanzil.net/">Tanzil Project</a>
+            (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>).
+            English translation by Saheeh International.
+          </span>
+        </figcaption>
+      </figure>
+    </section>
+
     <section id="about" aria-labelledby="about-title">
       <h2 id="about-title">About</h2>
 
@@ -778,21 +841,6 @@
       <p>&copy; 2025–2026 Md. Ataullha</p>
       <p><a href="#top">Back to top</a></p>
     </div>
-    <details class="verse" id="verse">
-      <summary>A verse from the Qur’an</summary>
-      <figure>
-        <blockquote>
-          <p lang="ar" dir="rtl">ٱلَّذِينَ ءَامَنُوا۟ وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ ٱللَّهِ ۗ أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ</p>
-          <p>Those who have believed and whose hearts are assured by the remembrance of Allah. Unquestionably, by the remembrance of Allah hearts are assured.</p>
-        </blockquote>
-        <figcaption>
-          <a href="https://quran.com/13/28">Ar-Ra’d 13:28</a><br>
-          Arabic text &copy; 2007–2025 <a href="https://tanzil.net/">Tanzil Project</a>
-          (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>).
-          English translation by Saheeh International.
-        </figcaption>
-      </figure>
-    </details>
   </footer>
 </body>
 </html>
