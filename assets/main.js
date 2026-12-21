@@ -190,6 +190,11 @@
     if (btn) copyWithFeedback(btn, btn.getAttribute('data-copy'));
   });
 
+  /* "Print this page": the print style sheet turns the page into a plain A4 CV. */
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('[data-print]')) window.print();
+  });
+
   /* ---------- Publications: search, filter, copy citation ---------- */
   var list = $('pub-list');
   if (list) {
