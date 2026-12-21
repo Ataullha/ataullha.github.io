@@ -31,7 +31,7 @@ and `/FreeBoard/` was missing. FreeBoard is now committed here as a finished bui
 FreeBoard is an offline-first whiteboard (React and Excalidraw) that runs entirely in
 the browser: no backend and no runtime CDN. Its relative asset URLs, manifest and
 service worker are scoped to `/FreeBoard/`. It is linked from the introduction (the
-row of profile links) and from the Contact section.
+row of profile links) and from the Teaching section, under "Teaching resources".
 
 The copy in `FreeBoard/` is a production build of
 [`Ataullha/FreeBoard`](https://github.com/Ataullha/FreeBoard), commit `bdf2d2f`
@@ -79,6 +79,23 @@ The portfolio is plain HTML, CSS and a little JavaScript. Nothing needs installi
 The page makes no third-party requests: fonts, scripts and images are all served from
 this repository.
 
+**How the page is organised.** It is ordered for someone deciding whether to hire or
+shortlist: the introduction (name, role, a short summary, the Download CV and Email
+buttons, an "Open to academic opportunities" line and the profile links), then **At a
+glance** (the facts a committee looks for, with the **Recent** list beside it), the
+verse of the day, **Research**, **Publications**, **Teaching** (courses, the teaching
+certificate, student supervision and teaching resources), **Experience**, **Education**,
+**Service and honors** and **Contact** (with references). Four things are typed by
+hand and go stale, so check them whenever you change something else:
+
+- the "At a glance" list (`<div class="glance">`), which holds counts (publications,
+  supervised teams and students) and the current position;
+- the **Recent** list (`<ol class="news-list">`): add the newest item at the top and
+  drop the oldest once there are more than six;
+- the line "Open to academic opportunities and research collaboration." in the
+  introduction (`<p class="open-to">`): delete it when it stops being true;
+- "Last updated" in the footer.
+
 **The look.** It is deliberately plain: a flat, ruled layout on warm off-white (a
 near-black in dark mode), one green accent, serif headings and every corner square.
 There are no shadows, gradients, blur, pills, badges, icons, counters or animated
@@ -95,11 +112,23 @@ keep it that way when adding styles.
   high contrast and forced-colour modes.
 - `assets/main.js` holds the behaviour: the theme toggle, the phone menu, the
   current-section highlight, the publication search, filters and Copy citation
-  buttons, the Copy address button and the verse of the day. Everything except the
-  verse of the day also works without JavaScript (the search, filters and copy buttons
-  are simply left out).
-- `cv/Md_Ataullha_CV.pdf` is the file behind the Download CV button. Replace it to
-  update the CV.
+  buttons, the Copy address button, the Print this page button and the verse of the
+  day. Everything except the verse of the day also works without JavaScript (the
+  search, filters and the copy and print buttons are simply left out).
+- `cv/Md_Ataullha_CV.pdf` is the file behind the Download CV button (in the header, the
+  introduction, the phone menu and the Contact section). Replace it to update the CV.
+  It is a separate document, typeset outside this repository, so it does not change
+  when the page does: update it after changing publications, positions or teaching. It
+  does not include the student supervision list. It also carries a home address and a
+  referee's phone number that the web page deliberately leaves out; check what you are
+  publishing before you replace it.
+- **Printing.** The Print this page button (Contact section) and the browser's own Print
+  command use the print stylesheet at the end of `style.css`, which turns the page
+  into a plain A4 CV of about seven pages: it hides the header, the verse of the day,
+  At a glance, Recent, the buttons and the link cards, shows a one-line contact
+  header under the name (`<p class="print-contact">` in the introduction, hidden on
+  screen) and keeps each entry together on a page. Give anything that should appear
+  on screen only the class `no-print`.
 - **The portrait** is an illustration, not a photograph, and it keeps its own soft
   background in both themes. Two master files live in `images/source/`, the same
   drawing at the same size (2:3): `ataullha-cutout.webp` (the figure alone, on a
@@ -153,33 +182,37 @@ keep it that way when adding styles.
 - To add a publication, copy an existing `<li class="pub">` in the publications
   list, set `data-type` to `journal`, `conference` or `preprint`, set the year in
   `.pub-year`, and edit the text. Search, the filter counts and Copy citation pick it
-  up automatically. Put an accepted but unpublished paper's status at the end of its
-  venue line, for example `(to appear)`. A note that should show on the page but stay
-  out of the copied citation goes in a `<span class="pub-note">` beside the tag.
-- To add a supervised team, copy an `<article class="entry">` in the Student
-  Supervision section (`#supervision`) into its cohort. Each cohort is an
-  `<h3 class="group-title">` followed by a `<div class="timeline">`, newest cohort
-  first, so a new cohort is a copy of that pair placed above the others. Put
-  `Thesis` or `Project` in `.entry-meta`, the students' names in `.entry-title`
-  (each name in a `<span class="person">`, with the comma that follows it inside
-  the span so a wrapped line never starts with a comma; the last name has none) and
-  `Supervisor`, or `Co-supervisor with <span class="person">Name</span>`, in
+  up automatically. For an accepted but unpublished paper, put `(to appear)` at the end
+  of its venue line and add `<span class="tag tag-soft">To appear</span>` after the type
+  tag; remove both when it is published. A note that should show on the page but stay
+  out of the copied citation goes in a `<span class="pub-note">` beside the tags. Then
+  correct the publication counts in "At a glance" and the Recent list.
+- To add a supervised team, copy an `<article class="entry">` in "Student
+  supervision" (`#supervision`, inside the Teaching section) into its semester. Each
+  semester is an `<h4 class="sem-title">` followed by a `<div class="timeline">`,
+  newest semester first, so a new semester is a copy of that pair placed above the
+  others. Put `Thesis` or `Project` in `.entry-meta`, the students' names in
+  `.entry-title` (each name in a `<span class="person">`, with the comma that follows
+  it inside the span so a wrapped line never starts with a comma; the last name has
+  none) and `Supervisor`, or `Co-supervisor with <span class="person">Name</span>`, in
   `.entry-org`. Leave student ID numbers out. When the team's paper is published,
   add `<span class="tag tag-published">Paper published</span>` straight after the
-  type, inside `.entry-meta`: that is the green label, and the key at the top of the
-  section ("Green means a paper from the team's work has been published") refers to
-  it. The label says so in words, so colour is never the only signal; in print it
-  becomes a black outline.
-- The header holds nine links on one line from 1080px up, because the gap between
-  links narrows a little near that width (`.nav-list` in `style.css`). A tenth link
-  would need a wider breakpoint for the menu button: `1079px` and `1080px` appear in
-  `style.css` and in `main.js`.
+  type, inside `.entry-meta` (`Thesis<span class="tag tag-published">Paper
+  published</span>`): that is the green label, and the key at the top of the section
+  ("Green means a paper from the team's work has been published") refers to it. The
+  label says so in words, so colour is never the only signal; in print it becomes a
+  black outline. Then correct the team, student and published counts in "At a glance".
+- The header holds the brand, seven section links, the Download CV button and the
+  theme toggle on one line from 1080px up, because the gap between links narrows a
+  little near that width (`.nav-list` in `style.css`); below that a Menu button opens
+  a panel, which also lists Download CV. Another link would need a wider breakpoint
+  for the menu button: `1079px` and `1080px` appear in `style.css` and in `main.js`.
 - To preview locally, run `python3 -m http.server` in this folder and open
   `http://localhost:8000`.
 
 ## Verse of the day
 
-The band under the introduction shows one Quran verse a day: the Arabic text, an
+The band between At a glance and the Research section shows one Quran verse a day: the Arabic text, an
 English translation, the reference, and buttons to browse the previous or next
 day, copy the verse, or read it in context on quran.com. Without JavaScript the
 band is hidden and the rest of the page is unchanged.

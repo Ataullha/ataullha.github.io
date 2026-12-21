@@ -6,9 +6,9 @@
    two-pixel rules instead of boxes, flat colour (no gradients, shadows or
    blur), one accent colour, and type doing the work.
 
-   Sections: 1 Fonts, 2 Tokens, 3 Base, 4 Header, 5 Hero, 6 Verse of the day,
-   7 Sections, 8 Entries, 9 Publications, 10 Projects and lists, 11 Contact,
-   12 Footer, responsive, print and accessibility modes. */
+   Sections: 1 Fonts, 2 Tokens, 3 Base, 4 Header, 5 Hero and summary, 6 Verse
+   of the day, 7 Sections, 8 Entries, 9 Publications, 9b Supervision, 10 Projects
+   and lists, 11 Contact, 12 Footer, responsive, print and accessibility modes. */
 
 /* ---------- 1. Fonts ---------- */
 @font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/plex-sans-400.woff2") format("woff2"); }
@@ -214,7 +214,7 @@ a:hover { color: var(--accent); text-decoration-thickness: 2px; }
 }
 .brand:hover { color: var(--accent); text-decoration: none; }
 
-.nav-list { display: flex; flex-wrap: wrap; gap: 0 clamp(1rem, 1.7vw, 1.5rem); }   /* a little tighter just above the menu breakpoint, so nine links stay on one line */
+.nav-list { display: flex; flex-wrap: wrap; gap: 0 clamp(1rem, 1.7vw, 1.5rem); }   /* a little tighter just above the menu breakpoint, so the links, the CV button and the theme button stay on one line */
 .nav-list a {
   display: block; padding: 0.5rem 0;
   font: 500 0.9375rem/1 var(--sans); color: var(--ink); text-decoration: none;
@@ -227,6 +227,11 @@ a:hover { color: var(--accent); text-decoration-thickness: 2px; }
 html:not(.js) .theme-btn { display: none; }
 /* Search, filters and copy buttons need JavaScript, so without it they are left out. */
 html:not(.js) .pub-tools, html:not(.js) .pub-count, html:not(.js) .link-btn { display: none; }
+
+/* The CV button stays in view in the header. It is the same size as the other
+   header buttons. On a phone it moves into the menu instead (see below). */
+.header-cv { flex: none; min-height: 2.25rem; height: 2.25rem; padding: 0 0.9rem; font-size: 0.8125rem; }
+.nav-cv { display: none; }
 
 /* ---------- 5. Hero ---------- */
 .hero-grid {
@@ -243,6 +248,12 @@ h1 {
 
 .intro { max-width: 38rem; font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem); line-height: 1.65; color: var(--ink-2); text-wrap: pretty; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+
+/* One plain line that says what the page is for. */
+.open-to { display: flex; align-items: baseline; gap: 0.6rem; max-width: 38rem; margin-top: 1.5rem; font: 600 1rem/1.45 var(--sans); color: var(--ink); }
+.open-mark { flex: none; width: 0.6rem; height: 0.6rem; background: var(--accent); }
+.open-to + .actions { margin-top: 1.25rem; }
+.print-contact { display: none; }
 
 .quick-links {
   display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem;
@@ -289,6 +300,23 @@ h1 {
   .hero-body { grid-area: body; padding-top: 1.75rem; }
   .art-frame { aspect-ratio: 3 / 4; background-position: 50% 8%; }
   .art-frame img { object-position: 50% 8%; }
+}
+
+/* ---------- 5b. Summary: the facts a hiring committee looks for, and what is new ---------- */
+.facts { padding-bottom: clamp(2.75rem, 6vw, 4.5rem); }
+.facts-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+.facts .group-title { margin-top: 0; }
+
+.news-list li {
+  display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); column-gap: 1.25rem;
+  padding-block: 0.8rem; border-bottom: 1px solid var(--rule);
+}
+.news-when { font: 600 0.9375rem/1.5 var(--sans); font-variant-numeric: tabular-nums; color: var(--muted); }
+.news-what { color: var(--ink-2); line-height: 1.5; }
+.news-what em { font-style: italic; }
+
+@media (min-width: 960px) {
+  .facts-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); column-gap: clamp(2.5rem, 5vw, 5rem); }
 }
 
 /* ---------- 6. Verse of the day ---------- */
@@ -378,19 +406,20 @@ html:not(.js) .verse { display: none; }
   font: 600 0.75rem/1 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink);
   border-bottom: 2px solid var(--ink);
 }
-.group-title:first-child { margin-top: 0; }
+.group-title:first-child, .section-head + .group-title { margin-top: 0; }
 
 /* Definition lists as ruled rows */
-.glance { margin-top: 3rem; }
 .glance dl > div, .skills > .card {
-  display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); column-gap: 1.5rem;
+  display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); column-gap: 1.5rem;
   padding-block: 0.8rem; border-bottom: 1px solid var(--rule);
 }
 .glance dt, .skills dt { font: 400 0.9375rem/1.5 var(--sans); color: var(--muted); }
-.glance dd { color: var(--ink); }
+.glance dd { color: var(--ink); line-height: 1.5; }
+.group-title + .pub-intro, .group-title + .cert { margin-top: 1.1rem; }
 
 /* Short lists: square markers */
-.interests { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem 2rem; margin-top: 1.25rem; }
+.interests { columns: 2; column-gap: 2rem; margin-top: 1.25rem; }   /* columns, not a grid: the rows do not have to line up */
+.interests li { break-inside: avoid; margin-bottom: 0.55rem; }
 .interests li, .bullets li, .rich li { position: relative; padding-left: 1.1rem; }
 .interests li::before, .bullets li::before, .rich li::before {
   content: ""; position: absolute; left: 0; top: 0.62em; width: 0.4rem; height: 0.4rem; background: var(--accent);
@@ -462,7 +491,7 @@ html:not(.js) .verse { display: none; }
   font: 600 0.6875rem/1 var(--sans); letter-spacing: 0.06em; text-transform: uppercase;
 }
 .pub[data-type="journal"] .tag { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-.pub[data-type="preprint"] .tag { border-color: var(--muted); color: var(--muted); }
+.pub[data-type="preprint"] .tag, .tag-soft { border-color: var(--muted); color: var(--muted); }
 .pub-empty { margin-top: 1.5rem; padding: 1rem 1.25rem; border: 1px solid var(--ink); }
 
 /* ---------- 9b. Student supervision ---------- */
@@ -471,6 +500,11 @@ html:not(.js) .verse { display: none; }
    what the colour means, and the label says it in words as well. */
 .sup-key { display: flex; align-items: flex-start; gap: 0.6rem; margin-top: 1rem; font-size: 0.9375rem; color: var(--ink-2); }
 .sup-swatch { flex: none; width: 0.75rem; height: 0.75rem; margin-top: 0.5em; background: var(--accent); }
+.sem-title {
+  margin-top: 2.25rem; padding-bottom: 0.6rem;
+  font: 600 1.0625rem/1.3 var(--serif); color: var(--ink);
+  border-bottom: 1px solid var(--rule-strong);
+}
 .entry-meta .tag { display: block; width: max-content; margin-top: 0.6rem; }
 .person { display: inline-block; max-width: 100%; }   /* a name wraps to the next line whole, not in the middle */
 .tag-published { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
@@ -509,7 +543,7 @@ html:not(.js) .verse { display: none; }
 .rich li { color: var(--ink-2); line-height: 1.6; }
 .rich li + li { margin-top: 0.65rem; }
 .rich strong, .cert strong { font-weight: 600; color: var(--ink); }
-.cert { color: var(--ink-2); }
+.cert { max-width: 46rem; color: var(--ink-2); }
 .cert em { font-style: normal; color: var(--muted); }
 
 /* ---------- 11. Contact ---------- */
@@ -520,8 +554,11 @@ html:not(.js) .verse { display: none; }
 .contact { margin-top: 1.5rem; }
 .contact > div { display: grid; grid-template-columns: 6rem minmax(0, 1fr); padding-block: 0.6rem; border-bottom: 1px solid var(--rule); }
 .contact dt { color: var(--muted); font-size: 0.9375rem; }
+.contact a[href^="tel:"] { white-space: nowrap; }
+.print-btn { margin-left: 1.25rem; }
 
 .link-cards { border-top: 2px solid var(--ink); }
+.group-title + .link-cards { margin-top: 0; border-top: 0; }   /* the group title already draws the rule */
 .link-cards li { border-bottom: 1px solid var(--rule); }
 .link-card {
   position: relative; display: block; margin-inline: -0.75rem; padding: 0.9rem 2.5rem 0.9rem 0.75rem;
@@ -560,9 +597,11 @@ html:not(.js) .verse { display: none; }
   }
   .js .nav.open { display: block; }
   .js .nav-list { flex-direction: column; gap: 0; }
-  .js .nav-list a { padding: 0.9rem 0; border-bottom: 1px solid var(--rule); font-size: 1rem; }
-  .js .nav-list li:last-child a { border-bottom: 0; }
-  .js .nav-list a[aria-current="true"] { border-bottom-color: var(--rule); box-shadow: none; color: var(--accent); }
+  .js .nav-list a { padding: 0.9rem 0; border-bottom: 0; border-top: 1px solid var(--rule); font-size: 1rem; }
+  .js .nav-list li:first-child a { border-top: 0; }
+  .js .nav-list a:hover { color: var(--accent); }
+  .js .nav-list .nav-cv a { font-weight: 600; }
+  .js .nav-list a[aria-current="true"] { color: var(--accent); }
 
   /* Without JavaScript there is no menu button: the links wrap under the name
      and the header scrolls away with the page. */
@@ -601,7 +640,7 @@ html:not(.js) .verse { display: none; }
   .verse-head { margin-bottom: 1rem; }
   .verse-nav { grid-template-columns: 2.5rem minmax(0, 1fr) 2.5rem; grid-template-areas: "prev date next"; align-items: center; }
   .verse-date { text-align: center; }
-  .interests { grid-template-columns: minmax(0, 1fr); }
+  .interests { columns: 1; }
   .contact-grid, .refs { grid-template-columns: minmax(0, 1fr); }
 }
 @media (min-width: 760px) {
@@ -609,6 +648,10 @@ html:not(.js) .verse { display: none; }
 }
 
 @media (max-width: 639px) {
+  .header-cv { display: none; }       /* on a phone the CV link is the last item in the menu */
+  .nav-cv { display: block; }
+  .news-list li { grid-template-columns: minmax(0, 1fr); }
+  .news-when { margin-bottom: 0.1rem; }
   .entry, .cards-2 > .card { grid-template-columns: minmax(0, 1fr); }
   .entry-meta { padding-top: 0; margin-bottom: 0.35rem; }
   .entry-meta .tag { display: inline-block; margin: 0 0 0 0.6rem; }
@@ -643,21 +686,46 @@ html:not(.js) .verse { display: none; }
   .tag, .btn, .sq-btn, .filter { border-color: ButtonText; }
   .pub[data-type="journal"] .tag { forced-color-adjust: none; background: Highlight; color: HighlightText; }
   .tag-published, .sup-swatch { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  .open-mark { forced-color-adjust: none; background: Highlight; }
 }
+
+/* Printing the page, or saving it as a PDF, gives a plain A4 CV: the header, the
+   verse, the summary band and every button are left out, the contact line under
+   the name is shown, and the sections run one after the other. */
+@page { size: A4; margin: 14mm 15mm; }
 
 @media print {
   :root { --paper: #fff; --fill: #fff; --ink: #000; --ink-2: #222; --muted: #444; --rule: #bbb; --rule-strong: #000; --accent: #000; }
   html { font-size: 12px; }
-  body { line-height: 1.45; }
-  .site-header, .verse, .menu-btn, .theme-btn, .pub-tools, .pub-count, .sup-key, .actions, .quick-links, .hero-art, .link-btn, .skip, .back-top { display: none !important; }
-  .hero-grid { padding-block: 0 1rem; }
+  body { line-height: 1.4; }
+  .site-header, .verse, .facts, .menu-btn, .theme-btn, .pub-tools, .pub-count, .sup-key, .actions, .quick-links, .open-to,
+  .hero-art, .link-btn, .link-cards, .no-print, .skip, .back-top { display: none !important; }
+  .hero-grid { display: block; padding-block: 0 0.75rem; }
+  .hero-body { padding-top: 0.75rem; }
+  .print-contact { display: block; margin-top: 0.75rem; font-size: 0.9375rem; color: #222; }
   h1 { font-size: 2.5rem; }
-  .section { break-inside: auto; padding-block: 1rem; }
+  .section { break-inside: auto; padding-block: 0.6rem; }
   .section > .wrap { display: block; }          /* plain flow, so a heading is never left alone at the foot of a page */
-  .section-head { position: static; margin-bottom: 0.75rem; }
-  .section-head, .group-title, .entry-title, .pub-title { break-after: avoid; }
-  .entry, .pub, .project, .card { break-inside: avoid; }
+  .section-head { position: static; margin-bottom: 0.6rem; }
+  .section-head, .group-title, .sem-title, .entry-title, .pub-title, .pub-intro { break-after: avoid; }
+  .entry, .pub, .project, .card, .news-list li, .rich li { break-inside: avoid; }
+  .cards-2 > .card { break-inside: auto; }      /* a long card may start at the foot of a page, so a section title is never left alone */
+  .ext::after, .link-card::after, .quick-links a::after { display: none; }   /* the arrow is a background, which is not printed */
   .project { border-color: #000; }
+  .lead { font-size: 1.0625rem; }
+  .group-title { margin-top: 1.1rem; padding-bottom: 0.4rem; }
+  .sem-title { margin-top: 1rem; padding-bottom: 0.35rem; font-size: 1rem; }
+  .entry, .cards-2 > .card { padding-block: 0.45rem; }
+  .entry-title { font-size: 1.0625rem; }
+  .pub { padding-block: 0.45rem; }
+  .pub-title { font-size: 1.0625rem; }
+  .pub-authors, .pub-venue { margin-top: 0.15rem; }
+  .pub-meta { margin-top: 0.4rem; }
+  .interests li { margin-bottom: 0.15rem; }
+  .skills > .card { padding-block: 0.4rem; }
+  .ref { padding-top: 0.5rem; }
+  .refs { break-inside: avoid; }
+  .site-footer { padding-block: 0.75rem 0; }
   a { text-decoration: none; }
   /* Backgrounds are not printed unless asked for: keep the square markers and bullets,
      and print the journal label as an outline so its text stays readable. */
