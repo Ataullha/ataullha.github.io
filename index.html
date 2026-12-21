@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Md. Ataullha | Lecturer in Computer Science and Engineering</title>
-  <meta name="description" content="Md. Ataullha, Lecturer in Computer Science and Engineering at Green University of Bangladesh. Speech and language technology for low-resource languages.">
+  <meta name="description" content="Academic profile and curriculum vitae of Md. Ataullha, Lecturer in Computer Science and Engineering at Green University of Bangladesh. Research in low-resource speech and language technology.">
   <meta name="author" content="Md. Ataullha">
   <link rel="canonical" href="https://ataullha.github.io/">
 
@@ -191,6 +191,20 @@
       text-decoration: underline;
     }
 
+    .print-button {
+      padding: 0.4rem 0.65rem;
+      border: 1px solid #174d82;
+      border-radius: 0.2rem;
+      background: #fff;
+      color: #174d82;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .print-button:hover, .print-button:focus-visible {
+      background: #f1f5f8;
+    }
+
     @media (min-width: 48rem) {
       .site-nav {
         position: sticky;
@@ -333,6 +347,92 @@
         margin-bottom: 0;
       }
     }
+
+    @page {
+      size: A4;
+      margin: 16mm;
+    }
+
+    @media print {
+      body {
+        width: 100%;
+        margin: 0;
+        color: #111;
+        background: #fff;
+        font: 10pt/1.45 Arial, Helvetica, sans-serif;
+      }
+
+      .site-nav, .skip-link, .verse, .site-footer {
+        display: none !important;
+      }
+
+      .masthead {
+        padding: 0 0 0.8rem;
+      }
+
+      .profile {
+        grid-template-columns: minmax(0, 1fr) 2.5cm;
+        column-gap: 0.8cm;
+      }
+
+      .portrait {
+        border: 0;
+      }
+
+      h1 {
+        font-size: 24pt;
+      }
+
+      h2 {
+        margin-bottom: 0.45rem;
+        font-size: 15pt;
+      }
+
+      h3 {
+        margin: 0.8rem 0 0.35rem;
+        font-size: 11pt;
+      }
+
+      h4 {
+        font-size: 10pt;
+      }
+
+      section {
+        padding: 0.65rem 0;
+      }
+
+      section + section {
+        border-top: 1px solid #aaa;
+      }
+
+      .entry + .entry, .reference + .reference {
+        margin-top: 0.65rem;
+      }
+
+      .entry, .reference, h2, h3 {
+        break-inside: avoid;
+      }
+
+      .publications li {
+        break-inside: avoid;
+      }
+
+      .profile-links {
+        display: flex;
+        gap: 0.15rem 0.55rem;
+        margin-top: 0.35rem;
+        font-size: 8.5pt;
+      }
+
+      a, a:hover {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      a[href^="mailto:"] {
+        text-decoration: underline;
+      }
+    }
   </style>
 </head>
 
@@ -341,16 +441,18 @@
 
   <nav class="site-nav" aria-label="Sections">
     <ul class="link-list">
-      <li><a href="#about">About</a></li>
+      <li><a href="#about">Profile</a></li>
       <li><a href="#publications">Publications</a></li>
-      <li><a href="#experience">Experience</a></li>
+      <li><a href="#experience">Experience &amp; Research</a></li>
       <li><a href="#education">Education</a></li>
       <li><a href="#supervision">Supervision</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#service">Service</a></li>
       <li><a href="#honors">Honors</a></li>
       <li><a href="#contact">Contact</a></li>
+      <li><button class="print-button" type="button" onclick="window.print()">Print CV</button></li>
     </ul>
+
   </nav>
 
   <header class="masthead">
@@ -359,19 +461,16 @@
         <h1>Md. Ataullha</h1>
         <p class="affiliation">
           Lecturer, Department of Computer Science and Engineering<br>
-          Green University of Bangladesh, Dhaka
+          Green University of Bangladesh · Dhaka, Bangladesh
         </p>
       </div>
       <div class="profile-bio">
-        <p>I work on speech and language technology for low-resource languages. My M.Eng. research at Shahjalal University of Science and Technology focuses on expressive Bangla–English text-to-speech and code-mixed text normalization.</p>
+        <p class="profile-summary">Lecturer and early-career researcher working on speech and language technologies for underrepresented languages. My research connects low-resource and code-mixed Bangla speech synthesis, language resources, and applied machine learning, with a focus on practical tools for communities underserved by mainstream technology.</p>
         <ul class="link-list profile-links" aria-label="Academic profiles and resources">
-          <li><a href="cv/Md_Ataullha_CV.pdf" download="Md_Ataullha_CV.pdf">Download CV</a></li>
           <li><a href="mailto:ataullha00@gmail.com">Email</a></li>
           <li><a href="https://scholar.google.com/citations?user=N2dzzwsAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
           <li><a href="https://github.com/Ataullha" target="_blank" rel="noopener">GitHub</a></li>
           <li><a href="https://www.linkedin.com/in/ataullha/" target="_blank" rel="noopener">LinkedIn</a></li>
-          <li><a href="https://drive.google.com/drive/folders/1QbEy4uw0_rb6Ky7zBQwojZA8cfYV_0Xj?usp=sharing" target="_blank" rel="noopener">Classroom resources</a></li>
-          <li><a href="/FreeBoard/" target="_blank" rel="noopener">FreeBoard</a></li>
           <li><a href="https://www.kaggle.com/ataullhasaim" target="_blank" rel="noopener">Kaggle</a></li>
         </ul>
       </div>
@@ -398,23 +497,19 @@
     </section>
 
     <section id="about" aria-labelledby="about-title">
-      <h2 id="about-title">About</h2>
+      <h2 id="about-title">Academic Profile</h2>
 
-      <p>I am a Lecturer in the Department of Computer Science and Engineering at Green University of Bangladesh (GUB) in Dhaka, where I teach machine learning, data mining and natural language processing, and co-supervise undergraduate thesis groups. I completed my B.Sc. in Computer Science and Engineering at SUST in 2024 and am now pursuing an M.Eng. there.</p>
-      <p>My research focuses on multilingual speech technologies and accessible language tools for underrepresented communities, particularly regional and low-resource languages. My M.Eng. thesis, supervised by Prof. Dr. M. Shahidur Rahman, develops an expressive Bangla–English code-mixed text-to-speech framework with a dedicated code-mix normalization front end. My wider interests include applied machine learning, LLM evaluation, and the intersection of ecological informatics with machine learning and speech technologies.</p>
-      <p>I previously worked as an AI Engineer at Synesis IT PLC (March 2024 – February 2025), building speech and conversational systems, including a voicebot for the Bangladesh Election Commission. I aim to advance speech processing, natural language understanding and text-to-speech systems to develop accessible AI products that drive progress in technology, education, and conservation.</p>
+      <p>I am a Lecturer in the Department of Computer Science and Engineering at Green University of Bangladesh (GUB), and an M.Eng. candidate in Computer Science and Engineering at Shahjalal University of Science and Technology (SUST). My work brings together university teaching, undergraduate research supervision, and applied research in speech and language technology.</p>
+      <p>My current thesis investigates expressive Bangla–English code-mixed text-to-speech, including a dedicated text-normalization front end. My publication record includes research on speech synthesis for endangered Sylheti Nagri, language resources, machine learning, and applied AI. I have also contributed to a UGC-funded code-mixed Bangla TTS project and previously developed speech and conversational AI systems in industry.</p>
+      <p>I welcome academic and research collaboration in low-resource language technology, speech processing, and responsible evaluation of language models.</p>
 
-      <h3>Research interests</h3>
+      <h3>Research areas</h3>
       <ul>
         <li>Text-to-speech synthesis for code-mixed and low-resource Bangla</li>
-        <li>Bangla automatic speech recognition and speaker diarization</li>
-        <li>Large language model (LLM) evaluation</li>
-        <li>Low-resource machine translation</li>
-        <li>Domain-specific chatbots and voicebots</li>
-        <li>Code generation from Bangla instructions</li>
-        <li>Time series forecasting</li>
-        <li>Object detection and image classification</li>
-        <li>Dataset creation</li>
+        <li>Bangla speech recognition, speaker diarization, and speech datasets</li>
+        <li>Low-resource machine translation and language resources</li>
+        <li>Large language model evaluation and Bangla-language applications</li>
+        <li>Applied machine learning for health, ecology, and computer vision</li>
       </ul>
     </section>
 
@@ -422,7 +517,7 @@
       <h2 id="publications-title">Publications</h2>
       <p>For citation information, see my <a href="https://scholar.google.com/citations?user=N2dzzwsAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar profile</a>.</p>
 
-      <h3>Journal articles</h3>
+      <h3>Peer-reviewed journal articles</h3>
       <ul class="publications">
         <li>
           <p class="publication-title">End-to-End Variational Speech Synthesis for the Endangered Sylheti Nagri Language</p>
@@ -438,7 +533,7 @@
         </li>
       </ul>
 
-      <h3>Conference papers</h3>
+      <h3>Accepted / forthcoming conference papers</h3>
       <ul class="publications">
         <li>
           <p class="publication-title">BanApparelNet: Fine-Grained Classification of 27 Bangladeshi Garment Categories with Two-Phase EfficientNet Transfer Learning</p>
@@ -476,6 +571,10 @@
           <p class="publication-authors">Tanvir Ahammed, <strong>Md. Ataullha</strong>, Mamunur Rashid Alex, and Tarek Mohammad</p>
           <p class="publication-venue">IEEE ICCIT 2026, Cox’s Bazar, Bangladesh (to appear)</p>
         </li>
+      </ul>
+
+      <h3>Conference proceedings</h3>
+      <ul class="publications">
         <li>
           <p class="publication-title">BHPD-220: A Novel Dataset and EfficientNet-B0 Framework for Comprehensive Historical Place Classification in Bangladesh</p>
           <p class="publication-authors">Md. Shajahan Apurba, Nadira Jahan Ony, Sarwar Hosen, Hasimunnahar Shanta, <strong>Md. Ataullha</strong>, and M. Shahidur Rahman</p>
@@ -544,9 +643,9 @@
     </section>
 
     <section id="experience" aria-labelledby="experience-title">
-      <h2 id="experience-title">Experience</h2>
+      <h2 id="experience-title">Academic &amp; Industry Experience</h2>
 
-      <h3>Work</h3>
+      <h3>Academic appointment</h3>
       <article class="entry">
         <h4>Lecturer, Department of CSE</h4>
         <p class="entry-meta">Jan 2025 – Present</p>
@@ -703,7 +802,7 @@
     </section>
 
     <section id="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title">Projects &amp; Skills</h2>
+      <h2 id="projects-title">Selected Projects &amp; Technical Skills</h2>
 
       <h3>Featured projects</h3>
       <article class="entry">
@@ -756,6 +855,13 @@
     <section id="service" aria-labelledby="service-title">
       <h2 id="service-title">Academic Leadership &amp; Service</h2>
 
+      <h3>Research funding and project contributions</h3>
+      <ul>
+        <li><strong>Research Assistant</strong>, UGC-funded Code-Mixed Bangla TTS Project, SUST; contributed to language normalization and speech-synthesis components.</li>
+        <li><strong>Project Member</strong>, HEAT Project, Green University of Bangladesh (BDResNET).</li>
+        <li><strong>Grant proposal development:</strong> Contributed to research-grant proposals submitted to UGC and RTP as a research assistant and project member.</li>
+      </ul>
+
       <h3>Leadership and coaching</h3>
       <ul>
         <li><strong>Founding Deputy Moderator</strong>, Green University Competitive Programming Community (GUBCPC). Built and led the university’s competitive programming training through regular problem-solving sessions and contest preparation, helping GUB rank <strong>2nd among private universities</strong> and <strong>11th nationally</strong> on the July 2026 Bangladesh programming leaderboard.</li>
@@ -776,11 +882,8 @@
         <li><strong>Conference Reviewer</strong>, ICCIT (2024, 2025, 2026) and ICECTE 2026.</li>
       </ul>
 
-      <h3>Projects, grants and mentorship</h3>
+      <h3>Mentorship</h3>
       <ul>
-        <li><strong>Project Member</strong>, HEAT Project, Green University of Bangladesh (BDResNET).</li>
-        <li><strong>Research Assistant</strong>, Code-Mixed Bangla TTS Project, SUST.</li>
-        <li><strong>Grant Writing:</strong> Contributed to multiple research-grant proposals submitted to <strong>UGC</strong> and <strong>RTP</strong> as a research assistant and project member.</li>
         <li><strong>Student Mentorship:</strong> Currently mentoring 3+ undergraduate research teams on TTS, LLM evaluation, and low-resource NMT; previously mentored teams on regional audio classification and ethnic-language TTS.</li>
       </ul>
     </section>
