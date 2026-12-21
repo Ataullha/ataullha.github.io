@@ -407,6 +407,7 @@ html:not(.js) .verse { display: none; }
   border-bottom: 2px solid var(--ink);
 }
 .group-title:first-child, .section-head + .group-title { margin-top: 0; }
+.group-title[id], .card[id] { scroll-margin-top: 1.5rem; }   /* a link to a sub-heading lands level with the sticky section title */
 
 /* Definition lists as ruled rows */
 .glance dl > div, .skills > .card {
